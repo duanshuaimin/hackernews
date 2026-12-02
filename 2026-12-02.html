@@ -1,0 +1,428 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)"><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"><title>Hacker News 每日报告 · 2026.12.02</title><style>
+:root{color-scheme:light dark;--paper:#f4f1ea;--raised:#fbfaf6;--ink:#17191b;--muted:#64645f;--faint:#918f87;--rule:#d8d3c8;--rule2:#aaa49a;--orange:#ff5a1f;--orange2:#c53b0d;--blue:#173a5e;--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#111315;--raised:#191c1f;--ink:#f1eee7;--muted:#b6b3ab;--faint:#85837e;--rule:#34383a;--rule2:#5c6062;--orange:#ff6b35;--orange2:#ff895d;--blue:#9ec9ed}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit}.page{width:min(1240px,calc(100% - 40px));margin:auto;padding:34px 0 80px}.dateline{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:5px solid var(--ink);border-bottom:1px solid var(--rule2);padding:12px 0 14px;color:var(--muted);font-size:13px;letter-spacing:.02em}.issue{font-weight:700;color:var(--ink)}.snapshot{display:inline-flex;align-items:center;gap:8px}.snapshot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:38px;padding:54px 0 48px;border-bottom:1px solid var(--rule2)}.lead h1{max-width:760px;margin:0;font-family:var(--serif);font-size:clamp(43px,6.5vw,84px);line-height:1.03;letter-spacing:-.055em;text-wrap:balance}.lead h1 em{color:var(--orange);font-style:normal}.dek{align-self:end;margin:0 0 4px;color:var(--muted);font-size:16px;line-height:1.85}.dek strong{color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule)}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{border:1px solid var(--rule2);background:transparent;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s,color .2s,border-color .2s}.filter:hover{border-color:var(--ink)}.filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.expand-all{border:0;background:transparent;color:var(--orange2);cursor:pointer;padding:8px 0;font-size:13px;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:34px}.rail{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.rail-label{display:block;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:15px}.toc{margin:0;padding:0;list-style:none}.toc li{border-top:1px solid var(--rule)}.toc li:last-child{border-bottom:1px solid var(--rule)}.toc a{display:grid;grid-template-columns:24px 1fr;gap:8px;color:var(--muted);text-decoration:none;padding:8px 0;font-size:11px;line-height:1.35}.toc a:hover{color:var(--orange2)}.toc .n{font-weight:800;color:var(--orange2);font-variant-numeric:tabular-nums}.mobile-toc{display:none;border-bottom:1px solid var(--rule);padding:12px 0}.mobile-toc label{display:block;margin-bottom:7px;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.08em}.mobile-toc select{width:100%;min-height:42px;border:1px solid var(--rule2);border-radius:6px;background:var(--raised);color:var(--ink);padding:8px 10px;font:600 13px/1.3 var(--sans)}.stories{min-width:0}
+.story{scroll-margin-top:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding:29px 0 35px}.story[hidden]{display:none}.rank{font-family:var(--serif);font-size:47px;line-height:.95;color:var(--orange);font-variant-numeric:tabular-nums}.story-main{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:11px;color:var(--muted);font-size:12px}.domain{font-weight:700;color:var(--blue)}.domain a,.source-link{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}.domain a:hover,.source-link:hover{color:var(--orange2)}.tag{border-left:1px solid var(--rule2);padding-left:12px}.score{margin-left:auto;font-variant-numeric:tabular-nums}.story h2{margin:0;max-width:880px;font-family:var(--serif);font-size:clamp(25px,3vw,37px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}.story h2 a{color:inherit;text-decoration:none}.story h2 a:hover{color:var(--orange2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.summary{margin:15px 0 0;max-width:900px;color:var(--muted);font-size:15px;line-height:1.85}
+.take{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;margin-top:19px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.take-label{padding-top:2px;color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:.08em}.take p{margin:0;font-size:15px;line-height:1.82}.details{margin-top:5px}.details-toggle{width:100%;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:13px 0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:13px}.details-toggle:after{content:"+";margin-left:auto;font-size:20px;font-weight:400;line-height:1}.details-toggle[aria-expanded="true"]:after{content:"−"}.details-panel{display:none;grid-template-columns:1fr 1fr;gap:32px;padding:22px 0 5px}.details-panel.open{display:grid}.detail-block h3{margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:.08em}.detail-block p{margin:0;font-size:14px;line-height:1.78}
+.closing{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-top:5px solid var(--ink);padding-top:20px;margin-top:22px;color:var(--muted);font-size:12px;line-height:1.65}.closing strong{color:var(--ink)}.backtop{color:var(--orange2);text-decoration:none;font-weight:700}.empty{display:none;padding:50px 0;color:var(--muted);border-top:2px solid var(--ink)}.empty.show{display:block}:focus-visible{outline:3px solid color-mix(in srgb,var(--orange) 55%,transparent);outline-offset:3px}
+@media(max-width:850px){.page{width:min(100% - 28px,760px);padding-top:22px}.lead{grid-template-columns:1fr;gap:24px;padding:40px 0 34px}.dek{max-width:620px}.layout{grid-template-columns:1fr;gap:0;padding-top:20px}.rail{display:none}.mobile-toc{display:block}.story{grid-template-columns:50px minmax(0,1fr);gap:16px}.rank{font-size:35px}}
+@media(max-width:580px){.page{width:min(100% - 22px,520px);padding-bottom:46px}.dateline{align-items:flex-start;font-size:11px}.snapshot{text-align:right}.lead{padding-top:32px}.lead h1{font-size:clamp(40px,15vw,60px)}.controls{grid-template-columns:1fr;gap:10px}.filters{display:grid;grid-template-columns:repeat(2,1fr)}.filter{padding:8px 7px}.expand-all{justify-self:start}.story{grid-template-columns:1fr;gap:7px;padding:25px 0 31px}.rank{font-size:28px}.score{margin-left:0;width:100%}.tag{border-left:0;padding-left:0}.story h2{font-size:26px}.take{grid-template-columns:1fr;gap:7px}.details-panel.open{grid-template-columns:1fr;gap:21px}.closing{grid-template-columns:1fr}.backtop{justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main class="page" id="top">
+<header class="dateline"><span class="issue">2026.12.02 · 星期三 · 第 57 期</span><span class="snapshot">08:12 PST 首页快照 · 第 57 期 · 30 条 · 分数与评论数为快照瞬间值，打开原帖时可能已变化</span></header>
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Ergo 断层登顶，<em>密码学风波与虚拟细胞</em>贯穿全榜</h1><p class="dek"><strong>本期为 2026 年 12 月 2 日（星期三）08:12 PST 首页快照，第 57 期，共 30 条。</strong>今日导读：热度最高是第 5 条 Amazon Ergo（1681 分、657 条评论，当日断层第一），亚马逊以开放权重 + 自研芯片正式入局前沿模型；第 17 条 Cryptopocalypse（717 分）复盘「AI 破解 RSA」谣言的传播链，与第 1 条 NSA 敦促「立即」转向后量子密码学构成同一事件链的首尾；第 10 条 Advent of Code 2026 开赛（641 分、639 条评论）与第 15 条 Ty 1.0（670 分）分列热榜；第 2 条与第 25 条是同一 CellGemma 发布的两个角度，虚拟细胞筛选同日两度上榜。本期按快照顺序呈现，每条附摘要、简析、关键事实与社区观点；未直读原文或讨论页的条目已在条目内如实标注口径。</p>
+<nav class="controls" aria-label="报告筛选"><div class="filters" role="group" aria-label="按主题筛选"><button class="filter" type="button" data-filter="all" aria-pressed="true">全部 30</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="filter" type="button" data-filter="dev" aria-pressed="false">开发工具</button><button class="filter" type="button" data-filter="hardware" aria-pressed="false">硬件与芯片</button><button class="filter" type="button" data-filter="security" aria-pressed="false">隐私与安全</button><button class="filter" type="button" data-filter="science" aria-pressed="false">科学</button><button class="filter" type="button" data-filter="business" aria-pressed="false">商业与历史</button><button class="filter" type="button" data-filter="current" aria-pressed="false">时事</button><button class="filter" type="button" data-filter="culture" aria-pressed="false">文化与生活</button></div><button class="expand-all" type="button" id="expandAll">展开全部背景</button></nav>
+<div class="mobile-toc"><label for="mobileToc">目录跳转 · 30 条</label><select id="mobileToc"><option value="">选择新闻条目</option></select></div><div class="layout"><aside class="rail" aria-label="本期目录"><span class="rail-label">CONTENTS · 30</span><ol class="toc" id="toc"></ol></aside><section class="stories" id="stories" aria-label="今日话题"></section></div>
+<footer class="closing"><div><strong>来源说明</strong><br>本期为 2026 年 12 月 2 日（星期三）Hacker News 首页快照（08:12 PST，抓取标注 16:12 UTC），第 57 期，共 30 条（含第 14 条招聘帖）；全部排名、标题、来源、分数与评论数均取自该时刻的首页快照，不增删、不调换顺序，分数与评论数为快照当时数字，打开原帖时可能已变化。当日最高分与最多评论均为第 5 条 Amazon Ergo（1681 分、657 条）。关联提示：第 1 条与第 17 条同属本周密码学风波事件链（Anthropic 理论结果 → 谣言 → 辟谣 → NSA 立即行动）；第 2 条与第 25 条为同一 CellGemma 发布的两个报道角度。口径标注：30 条原文中 28 条已直读；第 16 条 NYT 原文付费墙未直读，依据转载综述与背景资料整理；第 10 条仅直读活动首页、具体题目未直读；第 14 条为招聘帖，无正文可读，仅一句话简述。HN 讨论页批量打开时触发 429 限流、未逐条直读，各条「社区观点」为按原文争议点与 HN 既往讨论模式的概括，非逐字引用的评论原话。原文链接仅在底稿明确给出时附上，其余条目只标注来源站点，不臆造链接。</div><a class="backtop" href="#top">返回顶部 ↑</a></footer>
+<script>
+(function(){
+var data=
+[
+ {
+  "c": "security",
+  "site": "nsa.gov",
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "hn": "",
+  "tag": "安全 · 后量子密码",
+  "score": "70 分 · 18 评论",
+  "title": "NSA 敦促立即转向后量子密码学",
+  "summary": "NSA 发布新闻稿，敦促国家安全系统（NSS）的业主、运营方和供应商立即加速向后量子密码学（PQC）过渡，并同步发布 advisory《Immediate Actions to Push Toward Post-Quantum》。拖延会暴露敏感信息、推高成本并扰乱关键任务系统。",
+  "take": "值得关注的有两点新意：一是 NSA 提到「前沿 SI（系统集成）公司向美国政府负责任地披露了影响现有密码系统安全的新发现」，暗示除量子计算远期威胁外已有现实漏洞压力；二是措辞从过去的「按期迁移」升级为「立即」。背景是「先收获、后解密」（harvest now, decrypt later）已成对手既定策略，今天截获的密文未来可被量子计算机解密，保密期长的政府与基建数据首当其冲。与第 17 条同属本周密码学风波事件链。",
+  "fact": "须优先实施 CNSA 2.0 算法套件，清点量子脆弱的密码依赖并制定现代化计划。按 CNSSP 15 时间表：2027 年起所有新建商业 NSS 须支持抗量子算法，无法支持的遗留系统 2030 年前淘汰。固件签名与硬件信任根最难办：设备全生命周期内可能无法更新，采购时不做抗量子防护会留下持久漏洞、被迫换硬件。要求采购中明确 CNSA 2.0 要求、优先选用已验证产品，并保障密码敏捷性。配套三步：清点密码依赖 → 评估风险 → 分类处置并实施。",
+  "watch": "（1）关注「新发现」到底指什么——是否与近期某些密码学突破传闻有关；（2）讨论 2027/2030 时间表对供应商的实际压力，尤其是嵌入式与长寿命硬件；（3）有人质疑：NSA 一边警告一边掌握密码能力，政府建议的可信度与执行力度如何。"
+ },
+ {
+  "c": "ai science",
+  "site": "deepmind.google",
+  "url": "https://deepmind.google/models/gemma/cellgemma/",
+  "hn": "",
+  "tag": "AI · 生物医药",
+  "score": "434 分 · 90 评论",
+  "title": "CellGemma——加速发现新癌症疗法的模型",
+  "summary": "Google DeepMind 发布 CellGemma，可预测人类细胞对药物的反应，帮助研究者在药物进入实体实验室前，先在虚拟环境中测试数千种治疗策略，加速有前景的癌症新疗法发现。",
+  "take": "这是 Gemma 生态向生命科学的又一次纵深：模型不直接生成药物，而是预测「细胞在某种处理下的反应」，把湿实验前移为虚拟筛选。亮点在于工程取舍——基于 Gemma 4 E4B 架构、体积小到可在单块现代工作站 GPU 上跑大规模虚拟筛选，让全球生物学家都能用，而不是只有大药企的算力集群；同时它在 32 项基准评估中全部跑赢群体平均值，是研究中唯一做到的模型。与第 25 条为同一发布的两个报道角度。",
+  "fact": "内置近 20,000 个专用于人类基因的 token，不再把基因名切碎，细胞被表示为一条由活跃基因排序组成的「细胞语句」。配对生物学上下文：化学药物读分子结构，基因/细胞因子靶点读局部蛋白网络，从而能预测全新药物的反应。只输出相对期望平均反应上下波动的基因短名单，聚焦真正的治疗特异性变化，而非背景噪音与通用应激反应。在全部 32 项基准评估中击败群体平均值，为研究中唯一做到这一点的模型。已上架 Hugging Face，并提供 Google Colab 与 Google AI Edge 入口。",
+  "watch": "（1）肯定「小模型 + 单卡可跑」的开放路线，对比动辄闭源大算力的生物 AI；（2）追问基准含金量：预测细胞反应离真实临床疗效仍远，32 项评估的具体构成与外部复现是关键；（3）讨论基因 token 化这一设计是否会成为单细胞建模的新范式。"
+ },
+ {
+  "c": "dev culture",
+  "site": "gamemaker.io",
+  "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+  "hn": "",
+  "tag": "开发工具 · 游戏引擎 · AI 政策",
+  "score": "89 分 · 60 评论",
+  "title": "GameMaker 采纳 Godot 的 AI 政策，寻求行业一致性",
+  "summary": "随着 GameMaker 源代码向社区进一步开放，其负责人 Russell Kay 发文宣布正式采纳 Godot 引擎的 AI 贡献指南，明确「人类开发者优先」：AI 可作工具，但架构、规划、修 bug 与审批必须有人把关，不会用聊天机器人取代编辑器。",
+  "take": "两家游戏引擎在 AI 政策上对齐，意义超出 GameMaker 一家：开源/源码开放项目正被低质量 AI 贡献淹没，Godot 的务实标准（人类担责、限制 AI 生成量）正在成为事实上的行业模板。GameMaker 的表态也与其商业模式有关——源码开放后若放任 AI 批量提交，核心引擎的稳定性与可维护性将首先受损。",
+  "fact": "明确反对「不再手写代码」的口号，不强制用户使用 AI 工作流，不拿聊天机器人替换编辑器。禁止在人际沟通中使用 AI 生成文本；禁止 AI 代理替人提交 PR，提交者须亲自审阅并理解所交代码。禁止用 AI 生成大段代码：15 行及以下视为琐碎改动，更大改动逐案评估；不懂就不要提交。禁止用 AI 生成面向用户的媒体（文档、图片、音频），文档须自己写，图片须用真实截图。作者 Russell Kay 为 GameMaker 负责人，从业 30 余年，曾参与《Lemmings》《GTA》等项目。",
+  "watch": "（1）多数人赞同「人类担责」底线，但质疑 15 行阈值在实践中如何执行；（2）讨论 Godot 政策成为跨项目标准是好事，还是会抑制 AI 辅助编程的正当使用；（3）有人把话题引向招聘与初级开发者：AI 拉低门槛后，低质量贡献的审核成本由谁承担。"
+ },
+ {
+  "c": "culture business",
+  "site": "honest-broker.com",
+  "url": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
+  "hn": "",
+  "tag": "文化 · 媒体与资本",
+  "score": "483 分 · 201 评论",
+  "title": "别相信说话像这样的人",
+  "summary": "乐评人 Ted Gioia 借 David Ellison 以 1,110 亿美元拿下华纳兄弟并入派拉蒙一事发难：Ellison 在 CNBC 上满口「在每个 vertical 都赢」「最强 content engine」「极具盈利性的 linear portfolio」，却只字不提电影本身。Gioia 认为，这种商学院黑话正在吞噬创意文化。",
+  "take": "文章 2026 年 10 月 14 日发表，两个月后仍冲上 HN 前排，说明它击中了技术圈的普遍焦虑：当科技资本接管好莱坞、音乐与出版，艺术被降维成「内容」、艺术家被降维成「价值链上的不便」。Gioia 的论证不止于修辞洁癖——他把语言与权力挂钩：说「vertical」的人正在决定什么值得被创作，而创作者连谈论灵感的语言都被剥夺了。",
+  "fact": "David Ellison 收购华纳兄弟耗资 1,110 亿美元，其父 Larry Ellison 个人担保约 400 亿美元。文中点名华纳音乐负责人称 AI 是「不可思议的价值创造机会」，某 CEO 赞 AI 能「消除低价值人力资本」。Barbara Broccoli 曾因亚马逊高管把 007 称为「content」而拂袖离席，最终仍把控制权卖给了亚马逊。作者对比莎士比亚的「fine frenzy」、柏拉图论灵感、赫西俄德与缪斯的典故，强调创作中的敬畏与谦卑。结尾引孔子「始于正名」，呼吁创作者建立平行生态。",
+  "watch": "（1）大量共鸣：HN 读者对「vertical/content engine」等黑话同样反感，视其为思考空洞的信号；（2）反方提醒：Gioia 有怀旧滤镜，旧好莱坞老板也并非善类，「黑帮都比现在的老板尊重音乐人」只是修辞；（3）讨论延伸到 AI：当决策者把艺术家视为可替代的「低价值人力资本」，AI 只是加速了这一进程。"
+ },
+ {
+  "c": "ai",
+  "site": "aboutamazon.com",
+  "url": "https://www.aboutamazon.com/amazon-ergo",
+  "hn": "",
+  "tag": "AI · 开放权重模型",
+  "score": "1681 分 · 657 评论",
+  "title": "Amazon Ergo：快速、经济的开放权重模型",
+  "summary": "亚马逊 12 月 1 日发布 Ergo，一个面向软件工程与智能体工作流的开放权重推理模型：总参数 1.1 万亿、每 token 仅激活 550 亿的 MoE 架构，在 Bedrock 上输出超 400 token/秒，定价 1 美元/百万输入 token、3 美元/百万输出 token，并称在自有保留任务集上击败 GPT-5.5 与 Opus 4.8。",
+  "take": "这是亚马逊前沿模型研究（FMR）成立以来最重磅的一次亮相，也是开放权重阵营的新标杆。Ergo 的打法不是单纯拼榜单，而是「速度 × 成本 × 可部署」的组合：Trainium3 自研芯片 + 模型硬件协同设计，Turbo 模式达 2,200 token/秒；权重开放意味着企业可自托管、微调，命中了对闭源 API 定价与数据主权敏感的客户。值得注意的是，亚马逊罕见地公开了用「缩放阶梯」预测大模型性能、预训练零 loss spike 等训练细节，意在建立技术可信度。",
+  "fact": "在 7 项公开代码基准上居美国开放权重模型第一；在 DeepSWE、AutomationBench-AA、Terminal-Bench Science 0.1 等智能体基准上表现强劲。亚马逊自有保留任务集（零售到芯片设计，数据排除在训练外）上击败全部受测开放权重模型及上代闭源模型 GPT-5.5、Opus 4.8。速度与成本：AI SWE 任务平均 14.3 分钟、1.41 美元，比 Kimi K3.1 Pro 快 50%、便宜约 10%；Turbo 模式（Trainium3SR）限量预览，定价未公布。训练效率：基础模型代码效率约为 Kimi K2 Base 的 19.6 倍、文档 5.9 倍；11 个月从零搭建基础设施，预训练 goodput 达 96%。权重遵循 Amazon Ergo 开放权重许可，免费、可商用、可微调再分发；Bedrock 上零数据留存，今日起在 Bedrock 与 Kiro 上可用。",
+  "watch": "（1）最大争议是基准可信度：自家保留任务集不公开、对手选型与「击败 GPT-5.5/Opus 4.8」的口径被反复质疑，要求独立复现；（2）肯定开放权重 + 自研芯片路线的战略意义，认为亚马逊终于在模型层有了存在感；（3）讨论 1.1T MoE 的实际部署成本：权重开放不等于人人跑得起，推理仍需 Trainium 或大显存集群。"
+ },
+ {
+  "c": "ai culture",
+  "site": "eugenrochko.com",
+  "url": "https://eugenrochko.com/robots",
+  "hn": "",
+  "tag": "AI · 观点交锋",
+  "score": "291 分 · 377 评论",
+  "title": "对「AI」的异议",
+  "summary": "Mastodon 创始人 Eugen Rochko 发布一份持续更新的个人文件，系统陈述他反对使用与消费「AI」（实指大语言模型）的理由，分伦理、个人、社会三个层面：训练数据是偷来的作品、能耗不负责任、权力向少数亿万富翁集中；并认为 LLM 导致孤独、技能退化与文化扁平化。",
+  "take": "Rochko 的身份让这篇檄文分量不同：他花十年搭建了去中心化社交网络 Mastodon、2025 年卸任，是少数真正「用行动对抗中心化」的技术人。文章的锋芒不在技术细节，而在价值判断——他拒绝把效率当作唯一标尺，把「创作的意义在于他人」「过程与失败本身就是学习」摆上台面。377 条评论说明它成功点燃了 HN 最持久的争论：AI 究竟是工具还是权力结构。",
+  "fact": "作者背景：计算机学士、辅修哲学，12 岁开始编程，领导 Mastodon 十年后于 2025 年卸任；也是摄影师，涉猎绘画、音乐与写作。伦理层面：LLM 训练于未经同意的大规模作品采集，创作者已开始减少公开分享、筑起付费墙；数字污染让虚假信息更难甄别。个人层面：LLM 奖励孤独（不用雇乐队、画师、作曲家）；技能萎缩且新一代可能从未获得学习机会；最终多数人将失去工作或收入，只剩 LLM 所有者受益。社会层面：LLM 把文化磨平成无意图的平均灰色团块；削弱批判性思维与教育水平。文件自称为 living document（持续更新的活文档），引号的使用本身即是立场：所谓「AI」只是营销话术。",
+  "watch": "（1）支持者认为这是罕见的系统性批判，尤其「训练数据 consent」与权力集中两点难以反驳；（2）反对者指出文章混淆了技术与商业模式，且「不用 AI」的个人抵制对结构无济于事；（3）大量讨论集中在「技能萎缩」是否成立：有人认同外包思考会钝化判断力，也有人认为计算器与搜索引擎已有先例。"
+ },
+ {
+  "c": "science culture",
+  "site": "cepr.harvard.edu",
+  "url": "https://cepr.harvard.edu/news/2026/11/strict-cell-phone-bans-seem-plug-about-half-leak-harvard-economist-finds-locking",
+  "hn": "",
+  "tag": "科学 · 教育研究",
+  "score": "97 分 · 43 评论",
+  "title": "经济学家发现：锁起学生的手机，每年多出 1–2 周学习量",
+  "summary": "哈佛教育政策研究中心（CEPR）联合达特茅斯与测评机构 NWEA 的研究发现，要求学生把手机收进专用袋的学校，学生成绩年增长率提升 0.01 个标准差，相当于每年多 1–2 周学习量（或每节课夺回 2 分钟），且效果持续三年以上。",
+  "take": "这项研究的价值不在效应大小——0.01 个标准差确实很小——而在样本规模与政策含义：330 万学生、4,600 所学校、49 州加华盛顿特区、跨越 2021–22 至 2025–26 五个学年，且效应覆盖小学到高中、贫富学校。这让「手机禁令」从家长直觉变成了有全国代表性的证据。标题中「堵住一半漏洞」的说法值得留意：研究者认为手机只是注意力流失的一部分，禁令也只解决了一半。",
+  "fact": "样本：330 万名学生、4,600 所学校，覆盖 49 个州与华盛顿特区，时间为 2021–22 至 2025–26 学年。效应：成绩年增长率 +0.01 个标准差 ≈ 每年多 1–2 周学习，或每课时恢复 2 分钟。效果自禁令第一年出现，并持续至三年后；小学、初中、高中均有效，贫富学校均有效。研究方为哈佛 CEPR、达特茅斯与 NWEA。严格执行是关键：须把手机收进专用袋（pouch），而非仅要求「放进口袋」或「静音」。",
+  "watch": "（1）争论焦点是效应是否值得：0.01 个标准差被一方视为「统计显著但实际微不足道」，另一方认为零成本、持续三年的收益已很划算；（2）讨论执行细节：专用袋的采购、管理成本与学生抵触，以及紧急联系家长的担忧；（3）有人指出手机只是症状，真正的问题是课堂吸引力与注意力经济，禁令治标不治本。"
+ },
+ {
+  "c": "dev",
+  "site": "github.com",
+  "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
+  "hn": "",
+  "tag": "开发工具 · Go · 嵌入式",
+  "score": "270 分 · 37 评论",
+  "title": "TinyGo 0.45.0",
+  "summary": "TinyGo 发布 0.45.0，号称迄今最大版本：自 0.44.0 以来主仓库 560 余次提交。核心是 reflect 包大幅补齐（运行时创建类型、调用函数、使用 channel），Linux 下 os 包改用 posix_spawn 并补齐进程管理，新增 ESP32-P4 初始支持，要求 Go 1.26 或更新版本。",
+  "take": "TinyGo 是把 Go 编译到微控制器与 WebAssembly 的编译器，长期短板是标准库兼容性——尤其是 reflect 与 os/exec 这类动态能力。0.45.0 的意义在于它把「能在单片机上跑 Go」推进到「能跑更像 Go 的 Go」：reflect 的 StructOf/FuncOf/Value.Call 让依赖反射的库（如 JSON、ORM 风格代码）有望直接工作；Linux 目标的进程管理补齐则让 TinyGo 在小体积 Linux 二进制与 WASI 场景中更实用。对嵌入式 Go 开发者，这是近年最值得升级的一版。",
+  "fact": "规模：自 0.44.0 起主仓库 560+ 提交，发布说明称「迄今最大版本」；现要求 Go 1.26+。reflect 大幅补齐：StructOf、FuncOf、MapOf 等运行时建类型，Value.Call/MakeFunc、方法查找、channel 操作、迭代器支持。Linux 目标：os 包改用 posix_spawn 启动进程，补齐 Process.Wait/Kill/Signal；新增 Pinner、定时器改最小堆、堆增长策略优化。编译器：构建更快、逃逸分析改进（更多值留在栈上）、支持 LLVM 20–23，嵌入式汇编器升级至 LLVM 23。硬件：ESP32-P4 初始支持；cores 调度器登上初代 ESP32；ESP32 WROVER/S3 Octal 与 Pimoroni Pico Plus 2 支持 PSRAM；新增 Waveshare ESP32-P4-NANO、Adafruit ESP32-S3 Feather TFT、Arduino Nano R4 等开发板。",
+  "watch": "（1）嵌入式 Go 用户最关心 reflect 补齐后，常用库的实际兼容率能提升多少；（2）讨论 Go 1.26 的硬性要求是否会打断现有工具链升级节奏；（3）有人对比 Rust 嵌入式生态，认为 TinyGo 的追赶仍集中在「能用」，而 Rust 已在「好用」上领先。"
+ },
+ {
+  "c": "ai dev",
+  "site": "simonwillison.net",
+  "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+  "hn": "",
+  "tag": "AI · 设计与插画",
+  "score": "375 分 · 179 评论",
+  "title": "代码驱动的 AI 插画比图像模型生成的图片更有用",
+  "summary": "Simon Willison 指出，2026 年下半年前沿大语言模型在视觉推理与设计上进步显著：让它们以 SVG、HTML/Canvas、Blender 脚本等代码形式出图，结果不仅可用、甚至美观，且因「图即代码」而可逐元素编辑、可迭代——这比 Nano Banana、ChatGPT Images 等位图模型更适合说明图、海报、UI 与游戏资产。",
+  "take": "这篇文章的洞见在于区分了「出图」与「做设计」：位图模型一次成像、改动靠重绘，文字会变形、细节放大见光死；代码图则把每个元素变成可命名的对象，改一句文案、换一个颜色都是确定性操作。Willison 用 Gemini 4 Neon 做的 Kakapo 保护海报为证——模型联网查到真实数据（2026 年存活 325 只、1995 年仅 51 只），他逐项核对无误。更深层的判断是「苦涩的教训」变体：他曾以为 Anthropic 缺少图像模型是致命短板，如今 Claude 靠代码驱动设计补上了这块。",
+  "fact": "案例：用 Gemini 4 Neon 在 AI Studio 以 SVG 画 Kakapo（新西兰夜鹦鹉）复育海报，1970 年代平面设计风；文中数据经作者核对全部属实。关键优势：一切可编辑——可直接改 SVG 文本，或用 Inkscape、Adobe Illustrator、Boxy SVG 可视化编辑。不止 SVG：接编码智能体的模型还能执行代码生成图片文件、HTML/CSS、2D Canvas、Blender 脚本、WebGPU 着色器、PDF 等。对比位图模型：Nano Banana、ChatGPT Images 虽能多轮编辑保真，但仍有放大后瑕疵、文字非字体渲染、无法逐图层精确操控的问题。更新：作者补注 Ideogram 4.0 已宣称通过结构化 JSON 提示实现「边界框布局控制」，并提到 Claude Design 设计系统平台。",
+  "watch": "（1）广泛认同「可编辑性」是代码图的决定性优势，尤其对需要反复修改的说明图与演示文稿；（2）争论适用边界：写实摄影类仍是位图模型的天下，代码图胜在图表、海报、UI 与游戏资产；（3）有人指出这对设计师职业是双刃剑：门槛降低的同时，审美判断力反而更稀缺。"
+ },
+ {
+  "c": "dev",
+  "site": "adventofcode.com",
+  "url": "https://adventofcode.com/",
+  "hn": "",
+  "tag": "开发工具 · 编程活动",
+  "score": "641 分 · 639 评论",
+  "title": "Advent of Code 2026",
+  "summary": "一年一度的编程解谜活动 Advent of Code 2026 已开赛：自 12 月 1 日起每天发布一道谜题，连续 25 天，全球程序员同场解题、比拼速度与创意。今年首页仍由赞助商 Jane Street 领衔。注：本条仅直读活动首页，具体题目需登录后查看，未直读。",
+  "take": "Advent of Code 自 2015 年起已成为程序员的「十二月仪式」，639 条评论足见其社区热度。今年的看点不在题目本身——首页几乎没有新信息——而在社区生态：每年它都是新语言、新工具链的试金石，也是 AI 辅助编程的年度对照实验（去年「AI 能拿几星」已是热门话题，今年只会更热）。对 HN 而言，AoC 帖的价值一半在题目、一半在评论区的解法展示与语言论战。",
+  "fact": "赛制：12 月 1 日至 25 日每天一题，共 25 题；每题两部分，第二部分需在第一部分基础上解出。2026 年 edition 于 12 月 1 日开启，截至发稿（12 月 2 日）第二天题目已上线。赞助商：Jane Street（全球交易公司，纽约、伦敦、香港、新加坡、阿姆斯特丹设有办公室）。首页本身内容极少（仅活动名与赞助商信息），题目需登录后查看。历史：活动由 Eric Wastl 自 2015 年起每年举办，已成为程序员社区固定节日。",
+  "watch": "（1）评论区历来是「晒解法」大会：各语言解法、性能对比与奇技淫巧是主菜；（2）每年必有的争论：今年 AI 写解法算不算作弊、排行榜是否应区分人类与 AI 成绩；（3）新手求助与老手「剧透克制」的礼仪讨论，以及用 AoC 学习新语言（如 Rust、Zig）的经验分享。"
+ },
+ {
+  "c": "dev",
+  "site": "openmono.com",
+  "url": "https://openmono.com",
+  "hn": "",
+  "tag": "开发工具 · 字体",
+  "score": "300 分 · 90 评论",
+  "title": "OpenMono：开源等宽字体",
+  "summary": "Anomaly（OpenCode 背后的公司）为自家开源编程助手 OpenCode 打造的免费开源等宽字体家族，基于 Iosevka 的字形做定制配置：9 种字重 × 5 种宽度 × 正斜体共 90 款，含 55 个代码连字、3,527 个字符（6 种文字），另有带 10,876 个图标的 Nerd 版和风格更张扬的 Kinky 版，采用 OFL-1.1 协议。",
+  "take": "等宽字体是开发者每天盯着看的生产工具，新字体总能激起热情，但 OpenMono 的卖点不在「全新设计」，而在「开箱即用的 Iosevka 定制」。Iosevka 本身以可高度自定义著称，OpenMono 替用户做了多处字形选择（如带点 0、带衬线的 i/l），并打包成 90 款矩阵加终端图标版，对不想自己编译字体的人很友好。值得关注的还有它与 OpenCode 的绑定：OpenCode 2.4.3 已将其设为桌面端代码块与内置终端的默认字体，字体正成为 AI 编程工具品牌的一部分。",
+  "fact": "基于 Iosevka 字形，非全新绘制；按同一许可证（OFL-1.1）分发，源码仓库为 github.com/anomalyco/openmono。9 档字重（Thin 100 至 Black 900），字宽从 600 降至 450 单位，共 5 档。55 个代码连字默认开启；4 个可选异形字母（带斜杠 0、单层 a 等）默认关闭。OpenMono Nerd 含 10,876 个图标，每个占一格；Kinky 版曲线更夸张。提供 TTF 与 WOFF2，网站有在线试用与下载。",
+  "watch": "（1）最多质疑是「这只是 Iosevka 的一个配置」，配不上「The open-source mono font」的口号；不少人指出 Iosevka、DejaVu Sans Mono 等开源等宽字体早已存在；（2）有评论实测指出其规格与 Berkeley Mono 高度相似（字宽命名、cap height 等），字形重叠度约 0.78，认为是「Iosevka 字母 + Berkeley Mono 风格」；（3）也有人肯定字体本身干净好看，并提醒网站通病：样张字号过大，看不出小字号（12–13px）下的可读性，而这才是等宽字体的真正考场；另有人发现页面 FAQ 的问答错位。"
+ },
+ {
+  "c": "ai dev",
+  "site": "zmievsa.org",
+  "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+  "hn": "",
+  "tag": "AI · 工程方法论",
+  "score": "233 分 · 205 评论",
+  "title": "The Bitter Lesson Ate Your AI Factory",
+  "summary": "作者借 Rich Sutton 的「苦涩教训」指出：我们为 AI 定义的每一套工作流，都会被下一个更强的模型淘汰——代码补全、提示工程、规格驱动开发、Ralph 循环、「AI 工厂」等相继过时；并列出一张「模型—杀死的工作流」对照表（o1 杀死 few-shot/CoT 提示、Sonnet 3.7 杀死精细提示、GPT-5.4 杀死计划模式与规格驱动、Opus 5.5 杀死评审员工作流与工厂等），结论是：给前沿模型一个简洁提示，效果远胜层层约束的工厂。作者 Stanislav Zmiev，2026-10-26 发表。",
+  "take": "这篇文章击中了 2026 年 AI 工程圈的集体焦虑：过去两年涌现的提示词库、技能（skills）、编排框架与「软件工厂」方法论，贬值速度越来越快，工作流从流行到过时的周期在缩短。作者的证据有一定分量——Dan Luu 的实验显示，给 Agent 加 26 种测试指令反而不如「不加指令」；Kun Chen 的测量显示要求 Agent 做 TDD 会变差；DeepSWE 上近乎裸奔的 mini-swe-agent 不输 Claude Code。但文章的适用范围作者自己也划了界：只针对前沿模型用户，本地小模型（如 27B 级 Qwen）上这些工作流依然有效。",
+  "fact": "核心论点：任何加在模型之上的领域知识、脚手架或工作流，最终都会被更大、更强的模型超越（源自 Sutton 2019 年《The Bitter Lesson》，以 1997 年深蓝靠大规模深搜击败卡斯帕罗夫为例）。对照表：o1→推理提示过时；Sonnet 3.5→催生 vibe coding；Opus 4/4.5→Agent 编程从周末项目变为可用于工作；GPT-5.6 Sol→浏览器/电脑操作使 MCP 对多数网站可选。实证引用：Dan Luu 的 26 条测试指令实验、Kun Chen 的 TDD 测量、DeepSWE 上 mini-swe-agent 的表现。作者认为唯一仍有价值的规格驱动残留是「向用户问清需求」，并推荐用 /grill-with-docs 技能做这件事。建议：别追 AI 课程与书籍（出版即过时），改为读各实验室发布新模型时的短文。",
+  "watch": "（1）争议最大的是对「苦涩教训」本身的解读：很多人认为它被误读成了「只需堆规模」的神圣法则，实际上近年进步同样来自架构巧思（推理时计算、MoE 等），纯堆规模收益已递减；计算机视觉等领域更是靠先验与不变量才变得可行；（2）另一派认同作者的观察：工作流确实在模型迭代中迅速贬值，过度约束反而让强模型表现更差，简洁提示胜过复杂工厂；（3）也有人提醒时间维度：苦涩教训讲的是「最终」会怎样，不等于「今天」就该扔掉专家方案——为当下交付，拼凑最好用的东西仍是正解。"
+ },
+ {
+  "c": "science ai",
+  "site": "today.ucsd.edu",
+  "url": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
+  "hn": "",
+  "tag": "科学 · 公民科学",
+  "score": "340 分 · 114 评论",
+  "title": "与炎症性肠病相关的细菌在玩家帮助下被识别",
+  "summary": "加州大学圣迭戈分校与麦吉尔大学的研究团队用 AI 分析约 2 万名《无主之地 3》内置公民科学游戏 Borderlands Science 玩家产生的数据，识别出与炎症性肠病（IBD）相关的两种肠道菌群信号——Alistipes 与 Pseudoruminococcus。论文发表于《iMeta》（2026-11-30），提出 AI 可学习数百万玩家的解谜策略，用于人群规模的微生物组分析。",
+  "take": "这是「游戏 + AI + 公民科学」组合第三次结出果实：Borderlands Science 自 2020 年上线以来已有超 600 万玩家参与，玩家把微生物 DNA 序列当作彩色方块拼图来对齐，由此产生近 2 亿条微比对；新研究用约 2.5 万道精选谜题、约 100 万条玩家解答训练出「Borderlands Science Automated」AI，再用于人群微生物组分析。亮点在于方法论而非疗法本身——Alistipes 此前研究结论本就矛盾（既有保护作用也有促炎作用的报道），大样本让关联更清晰；而新近才被重新分类的 Pseudoruminococcus 过去可能一直被漏掉。它证明了一条低成本扩大科研规模的路：把枯燥的标注/对齐工作变成游戏，再用 AI 把人类直觉规模化。",
+  "fact": "两种菌属信号：Alistipes 与 Pseudoruminococcus 与 IBD 水平相关；后者还与其他肠道炎症相关。数据规模：约 2 万名玩家的数据用于本次分析；Borderlands Science 自 2020 年上线，超 600 万玩家参与，是史上最大规模公民科学项目之一。方法：玩家解谜用于改善肠道微生物基因序列比对；AI 从玩家策略中学习，再应用于微生物组数据集，而非取代人类参与。合作方：UCSD、麦吉尔大学、Gearbox Entertainment 与瑞士公民科学公司 MMOS；资深作者为麦吉尔大学 Jérôme Waldispühl，通讯作者之一为 UCSD 的 Rob Knight。论文题为《AI-augmented citizen science alignments enable phylogeny-aware, clade-resolved analysis of the human gut microbiome at population scale》，发表于《iMeta》。",
+  "watch": "讨论中必然被反复提醒的一点是关联不等于因果——作者 Rob Knight 也明确表示，需在小鼠与人体中做后续实验验证机制，才可能导向新疗法；另一点是方法论价值：把游戏化众包与 AI 结合，能以远低于传统研究的成本达到人群规模，这条路或可复制到其他标注密集型科研任务上。"
+ },
+ {
+  "c": "business",
+  "site": "jobs.dover.com",
+  "url": "",
+  "hn": "",
+  "tag": "招聘 · YC",
+  "score": "招聘帖 · 无评分",
+  "title": "Autostep (YC P26) 招聘 AI/软件工程承包商",
+  "summary": "YC 2026 年春季批（P26）公司 Autostep 发布的招聘帖，招 AI/软件工程方向的承包商（contractor）。",
+  "take": "属常规招聘信息，无产品或技术内容可分析，页面内一句话简述即可。",
+  "fact": "招聘帖由 Autostep 发布，岗位为 AI/软件工程方向承包商；无正文可读。",
+  "watch": "招聘帖，无社区讨论内容可述。"
+ },
+ {
+  "c": "dev",
+  "site": "astral.sh",
+  "url": "https://astral.sh/blog/ty-1.0",
+  "hn": "",
+  "tag": "开发工具 · Python",
+  "score": "670 分 · 150 评论",
+  "title": "Ty 1.0：快速 Python 类型检查器与语言服务器",
+  "summary": "Astral（uv、Ruff 背后的团队）于 2026-12-01 发布用 Rust 编写的 Python 类型检查器与语言服务器 ty 的 1.0 版。官方称 ty 已是 OpenAI 内部默认且部署最广的类型检查器，覆盖数百万行关键 Python 代码，迁移后中位提速 24 倍、峰值内存降 73%；冷检查在 18 个生态项目中 16 个最快，编辑器增量诊断在 17 个项目中 14 个最快；新增 Pydantic、Django、pytest、attrs 内置支持、ty check --fix 自动修复与诊断基线等功能，正式推荐生产使用。",
+  "take": "这是 Astral「用 Rust 重建 Python 工具链」三部曲（Ruff → uv → ty）的收官之作，也是 1.0 版的含金量所在：类型一致性套件的误报从 Beta 时的 224 降至 14、漏报从 405 降至 13（同期 mypy 为 190/109），PyPI 下载量一年增长 29 倍（2026-10 达 4960 万次），在 2.5 万个最热门 PyPI 包的审计中，11.6% 的类型检查用户已用 ty，排第三。真正的技术看点是其渐进式与集合论类型基础带来的推断能力——能从上下文推断 TypedDict 拼写错误、联合谓词的输入类型，这是 mypy/Pyright 做不到的。但需注意：速度与采用率数字均出自 Astral 自家基准；且 Astral 现属 OpenAI 旗下，这一背景在社区讨论中也被反复提及。",
+  "fact": "2026-12-01 发布 1.0；安装方式为 uv tool install ty@latest 或 VS Code 扩展。性能（官方基准）：命令行 18 个项目中 16 个最快，几何均值比 Pyrefly 快 1.46 倍、比 Zuban 快 3.56 倍；编辑器场景比 Pyrefly 快 7.73 倍。OpenAI 迁移数据：中位提速 24 倍，峰值内存降低 73%（Astral 援引，未独立验证）。1.0 新能力：新型泛型求解器与双向推断、Pydantic/Django/pytest/attrs 内置支持、ty check --fix、诊断基线（ty-baseline.json）、PEP 723 脚本的 uv 集成预览。采用情况：FastAPI、tox 等项目已采用；新建一年内的仓库中 22.6% 用 ty。",
+  "watch": "（1）普遍惊叹于编辑器内的实际速度：有用户称从 Pyright 换到 ty 后，跳转定义等操作快到「比 ripgrep 搜索还快」，即便在元编程很重、误报成堆的代码库里也是如此；（2）争论焦点在迁移成本与生态：实测把 Rich 库从 mypy 切到 ty，ty 报 37 个错而 mypy 只报 3 个（部分是更严格、部分是 mypy 风格的 # type: ignore 注释不被识别），且无插件架构、不加载 mypy 插件，动态库支持仍弱于 mypy；（3）另一条主线是对 OpenAI 收购 Astral 的疑虑：Python 与 TypeScript 两大生态的工具链日益集中在两家公司手中，有人认为这对 Astral 工具是净负面；也有人表示会在 ty 与 Pyrefly 之间反复横跳、实时比较。"
+ },
+ {
+  "c": "culture",
+  "site": "nytimes.com",
+  "url": "",
+  "hn": "",
+  "tag": "文化 · 人文特写",
+  "score": "106 分 · 48 评论",
+  "title": "红辣椒支撑着塞尔维亚的这个村庄",
+  "summary": "《纽约时报》特写塞尔维亚南部村庄 Donja Lokošnica——自称「世界红辣椒之都」。村里几乎每户人家都参与红辣椒的种植、晾晒与加工，辣椒被当地人称为「红金」；每年秋季，成串的红辣椒挂满各家墙头与篱笆，整个村庄变成一片深红。文章聚焦的是传统存续之战：年轻人外流、廉价掺假产品冲击，留守的老一辈靠给辣椒贴牌等方式守住这门营生。注：NYT 原文付费墙未直读，以下依据转载综述与背景资料整理。",
+  "take": "一篇非技术的人文特写能登上 HN 首页，本身就说明它的反差感：HN 读者熟悉的「规模化」「自动化」叙事之外，一个村庄九个月的种植周期、手工串辣椒、十月「辣椒节」构成另一种技术——世代积累的地方性知识。村庄约 250 公顷辣椒地、年产约 500 吨辣椒粉，平均每户年产约 3 吨，数字背后是近乎全村参与的单一产业经济，脆弱性与凝聚力并存。它值得关注的点不在辣椒，而在「地方特产如何对抗全球化廉价竞争」这个通用命题：贴牌、节庆、ajvar（烤辣椒酱）等衍生品，都是小生产者能想到的防御工事。",
+  "fact": "村庄为塞尔维亚南部、尼什与莱斯科瓦茨之间的 Donja Lokošnica，人口约 800–1300 人（不同来源口径不一），多数为老年人；2011 年人口普查为 879 人。辣椒 17 世纪传入塞尔维亚，现为重要出口产品；村里几乎每户都种辣椒，周期约九个月（3 月播种、8–9 月采收、10 月为晾晒高峰）。规模：约 250 公顷辣椒地，年产约 500 吨辣椒粉；每户平均年产约 3 吨辣椒。压力：年轻人外流务工、廉价掺面粉等添加剂的仿冒品压价；村民以贴牌标签、举办「辣椒节」（Pepper Days）等方式应对。衍生产品包括 ajvar 烤辣椒酱、kulen 香肠等，辣椒在当地也用于化妆品与医药。",
+  "watch": "（1）塞尔维亚读者现身说法，表示看到自己国家登上 HN 首页很惊喜，并热情推荐 ajvar 和 kulen（一种只产于塞尔维亚与东克罗地亚的辣椒香肠），称其远胜意大利辣香肠；（2）有人觉得 NYT 选这个题材「很奇怪」，但普遍喜欢这篇特写，认为它呈现了技术圈之外的真实世界；（3）讨论串里还科普了巴尔干饮食：几乎家家户户都有 ajvar 或 lutenica（烤辣椒酱），去乡下到处是满载辣椒的卡车。"
+ },
+ {
+  "c": "security ai",
+  "site": "argmin.net",
+  "url": "https://www.argmin.net/p/cryptopocalypse",
+  "hn": "",
+  "tag": "安全 · 密码学风波",
+  "score": "717 分 · 389 评论",
+  "title": "Cryptopocalypse（密码末日）",
+  "summary": "UC 伯克利教授 Ben Recht 撰文拆解上周的「AI 破解 RSA」恐慌：感恩节当天 Scott Aaronson 发文称 AI 实验室「坐拥密码学重磅炸弹」，随后谣言演变为「某 AI 公司破解了 2048 位 RSA」、马斯克转发、《卫报》跟进；周一 Anthropic 公布的真实结果只是一个「星系级拟多项式时间量子算法」，针对某一特定后量子加密方案——需要比宇宙原子还多的比特才能运行，且量子计算机根本不存在。作者结论：这是一场毫无实质内容的炒作，真正的过失在 Anthropic 的 embargo 式发布与沟通失职。",
+  "take": "这篇文章的价值不在密码学本身，而在它完整还原了一场现代技术恐慌的传播链：学者饭局闲聊 → 博客惊呼 → 推特谣言 → 名人背书 → 主流媒体复述，每一步都把不确定性放大一点。Recht 的论证相当有力：Shor 早在 32 年前就已发表破 RSA 的量子算法，世界照常运转；迄今量子计算机连 21 都没真正分解过（2026 年所谓「分解 21」的实验是预先设计电路、已知 21=3×7）；而 Anthropic 的结果针对的是本就「应抗量子」的方案，算法复杂度为拟多项式、规模需求是「星系级」。但文章的火力有一半对准 Anthropic 的沟通方式——明知结果无害却搞 embargo、任由谣言发酵数日，这与该公司标榜的安全立场形成反差，这也是它在 HN 冲到 717 分的原因：技术辟谣与对 AI 巨头的问责合二为一。与第 1 条 NSA 敦促同属本周密码学风波事件链。",
+  "fact": "时间线：11 月 16 日 Anthropic 员工在 MIT 会议上向密码学家与币圈人士展示成果；11 月 26 日感恩节 Aaronson 发文；周五推特传「2048 位 RSA 已破」；周日马斯克转发；周一 Anthropic 公布真实论文。真实结果：针对某一特定拟议后量子加密方案的「星系级」（galactic）拟多项式时间量子算法——需比宇宙原子总数还多的比特，现实中无法运行。背景：Shor 算法 1994 年发表，RSA 自 1977 年沿用至今；迄今量子计算机从未分解过大于 15 的数（2026 年「分解 21」的说法是预先构造电路）。作者还顺带提到：Anthropic 员工 Levent Alpoge 同期在推特上「随手」发了一个黎曼猜想的证明。文章发表于 2026-12-01，作者 Ben Recht 为加州大学伯克利分校教授，硕士论文即量子计算方向。",
+  "watch": "（1）争论焦点是「到底是不是 nothing burger」：不少密码学背景的评论者反驳 Recht，认为 n^O(log n) 的结果对 NIST 后量子标准的目标硬度而言并非毫无意义，CIRG 的声明在安抚与指出真实影响之间平衡得更好；也有人指出一半谣言针对的是格密码（ML-KEM/ML-DSA）而非 RSA；（2）普遍认同对传播链的批评：从 Aaronson 的惊呼到《卫报》标题再到马斯克转发，是一场典型的「电话游戏」，AI 实验室的保密式发布方式难辞其咎；（3）另一派提醒不要矫枉过正：NIST 正要求各方在未来几年内迁移到后量子标准，正是为了防范「先窃取、后解密」的风险，量子威胁的长期逻辑并未被证伪。"
+ },
+ {
+  "c": "science",
+  "site": "quantamagazine.org",
+  "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
+  "hn": "",
+  "tag": "科学 · 生物学假说",
+  "score": "247 分 · 189 评论",
+  "title": "Michael Levin 的「柏拉图空间假说」试图解释涌现行为",
+  "summary": "塔夫茨大学合成生物学家 Michael Levin 在 2026 年 9 月发表于《Philosophies》期刊的论文《Ingressing Minds》中提出：细胞、生物体乃至 AI 表现出的形态与目标导向行为，并非仅由物理基质产生，而是从一个非物理的「柏拉图空间」中「进入（ingress）」物理实体的。Levin 以其异种机器人（xenobots）、人源细胞机器人（anthrobots）、双头涡虫等实验为据，认为进化、工程或训练都解释不了这些新生命体表现出的连贯行为；他还计划启动实验项目，绘制柏拉图空间的结构。",
+  "take": "这是 2026 年最具争议的科学假说之一，因为它把柏拉图主义从静态数学对象（数字、几何形）扩展到了动态的行为模式（目标、问题解决策略），并声称这些模式「先于生命存在」。Levin 的实验履历确实惊人：人源气管细胞聚成的 anthrobots 会像细菌一样游动并自发修复受损神经组织；青蛙胚胎细胞构成的 xenobots 会用纤毛游动、响应声音刺激并通过聚集游离细胞自我复制；涡虫经化学处理长出两个头，且该性状可被「遗忘」。但正如受访科学家指出的，这些现象也可能源于进化遗留的基因表达、生物电信号或复杂生化互作，未必需要一个非物理领域。假说的可贵之处在于 Levin 承诺用实验检验它——包括 2025 年冒泡排序算法「绕路以延迟满足」的实验——而不是停留在哲学思辨。",
+  "fact": "论文：《Ingressing Minds: Causal, Non-Physical Patterns In-Form Natural, Synthetic, and Hybrid Embodiments》，2026 年 9 月刊于《Philosophies》。Levin 为塔夫茨大学生物医学工程教授，哈佛大学遗传学博士，领导 Allen Discovery Center 与再生与发育生物学中心。实验例证：anthrobots（人源细胞，会游泳、修复神经组织）、xenobots（蛙胚胎细胞，会游泳、响应声音、可自复制）、双头涡虫（化学处理诱导，且可逆）、蝾螈尾巴被移植到断腿处后重塑为带脚趾的腿。假说核心：形态与行为模式存在于柏拉图空间中，「进入」物理载体；Levin 想弄清该空间是稠密还是稀疏，以及能否诱导特定模式显现。反响：科技评论员 Packy McCormick 称 Levin 可能是「这个时代最重要的科学家」；主流神经科学家与物理学家则持怀疑态度；Sara Walker 等合作者认为其解释跳跃过大。",
+  "watch": "（1）反应两极分化：异端思想者与技术圈人士热烈拥抱，认为它为 AI 智能体的目标导向行为提供了新解释框架；主流科学家则礼貌而坚定地怀疑，认为现有解释（进化史、基因表达变化、确定性程序）已足够；（2）不少评论认为，即便假说最终被证伪，Levin 的实验创造力本身已推动了合成生物学边界，提出正确的问题比给出正确答案更有价值；（3）也有人质疑该假说的可证伪性：一个无法观测的非物理领域如何能被实验「绘制」？Levin 承诺的实验项目将是检验其严肃性的关键。"
+ },
+ {
+  "c": "dev",
+  "site": "atproto.com",
+  "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+  "hn": "",
+  "tag": "开发工具 · 社交协议",
+  "score": "381 分 · 155 评论",
+  "title": "ATProto 的私有数据协议现已进入 Beta",
+  "summary": "Bluesky 背后的 AT Protocol 推出「Spaces」公开 Beta——自协议诞生以来最大的一次扩展，允许开发者构建与特定人群而非整个互联网共享数据的应用。空间可小至个人日记、大至数百万人的社区；数据仍存于各人自己的个人数据服务器（PDS）上，由词典（lexicon）定义结构；发布 24 小时内已有超 1,300 个 PDS 主机启用支持；配套有指南、教程、参考 PDS 更新、TypeScript 与 Go SDK 以及 Jetstream 工具，生态还联合制定了可互操作的开放群组规范 Atmosphere Groups（照片应用 Grain 已接入）。",
+  "take": "这补上了 ATProto 长期缺失的一块：此前协议上的所有记录默认公开，这让它只能做「公开广场」，做不了家庭相册、小组聊天、私密收藏这类占人们线上生活大半的场景。Spaces 的设计延续了 atproto 的核心哲学——数据存在自己的 PDS、账号可携、群组可跨应用出现——相当于把「可移植的社交图谱」从公开帖子扩展到有边界的社交上下文。需要注意的关键限定是：Spaces 提供的是访问控制而非保密性——数据未经端到端加密，PDS 运营方与获授权应用可以读取经手的数据；成员被移出后，已同步的副本也无删除义务。也就是说，「私有」是相对平台公开而言，不是相对基础设施而言，开发者若当成端到端加密来宣传会出问题。8 月 Alpha 到如今 Beta 经历了大幅改版，细节仍可能变动。",
+  "fact": "2026-12-01 上线公开 Beta；Alpha 于 2026 年 8 月发布，Beta 版经生态开发者反馈后大幅改版。24 小时内超 1,300 个 PDS 主机启用 Spaces 支持；Bluesky、Self Hosted Social、Eurosky、Blacksky、Northsky 等基础设施已就绪。架构：空间可理解为轻量版的 atproto 全网；每条记录属于一个空间，成员由单一 DID 授权/撤销；获准进入者可访问空间内全部数据。配套：官方指南与教程、参考 PDS 内置支持、TypeScript 与 Go SDK、Jetstream Spaces 工具。生态规范 Atmosphere Groups 定义开放社交群组，已在 Grain 照片分享应用中落地；团队称这是「起跑枪声而非终点线」。",
+  "watch": "（1）最热烈的讨论点正是「私有 ≠ 加密」：多位评论者强调 Spaces 只是访问控制，PDS 与授权应用都能读到数据，拿它存真正秘密是误用；也有人认为这恰是务实之举——应用可在其上再叠加端到端加密；（2）开发者普遍看好其作为基础设施的意义：这首先是给应用建造者的协议能力，而非面向消费者的「Bluesky 私密账号」功能，别指望明天就能用上；（3）另有讨论围绕可移植性展开：群组能跟随账号跨应用出现，意味着社群不再被锁在单一应用里；也有人好奇其同步机制与 firehose 的吞吐表现。"
+ },
+ {
+  "c": "security hardware",
+  "site": "xetera.dev",
+  "url": "https://xetera.dev/article/finding-your-isp-routers-credentials",
+  "hn": "",
+  "tag": "安全 · 网络实操",
+  "score": "246 分 · 98 评论",
+  "title": "找到你的 ISP 路由器的凭证",
+  "summary": "作者搬家后换了一家承诺 500Mbps 的光纤 ISP，却被告知连 ISP 自己的「光纤主管」都不知道自家路由器的 PPPoE 密码，无法换用自己的路由器。文章手把手演示了如何用中间人思路找回密码：把 ISP 路由器接到自己控制的设备（如跑 pfSense 的机器）上，用 tcpdump/Wireshark 抓包，自建 PPPoE 服务器回应路由器的发现广播（PADI→PADO→PADR→PADS），诱使路由器在 PAP 认证阶段以明文交出用户名和密码；文末还提到有自动化工具可代劳全过程。",
+  "take": "这是一篇典型的 HN 风格「实操越狱」帖：问题真实而普遍——许多 ISP 用定制固件阉割路由器功能（禁改 DNS 等）、把 PPPoE 密码写成只写字段，甚至拒绝向用户提供本属于用户的接入凭证；而解法优雅地利用了 PPPoE 协议本身的古老与脆弱：PAP 明文传密码，CHAP 也不过是加盐 MD5（有时甚至用 DES），现代硬件可轻松破解。文章的潜台词比教程本身更值得注意：作者认为「为安全起见不能给你密码」的说法站不住脚——攻击者需物理接触路由器才能利用这一弱点，ISP 的不透明更多是锁定用户的商业选择。这类内容在 HN 上受欢迎，也因为它同时戳中了三个痛点：运营商「光纤」营销的水分（所谓光纤常是限速 100M 下行/10M 上行的非对称 VDSL）、家庭实验室（homelab）玩家的自主权、以及老协议的安全债。",
+  "fact": "背景：作者原为千兆宽带，搬家后被降至 100Mbps；新 ISP 承诺 500Mbps，但因 FTTB（光纤到楼）加楼内长距离网线，速度受限；所谓「光纤」实际是非对称 VDSL（100M 下行/10M 上行）。三种取回密码的途径：看路由器 Web 界面（通常是只写字段或被阉割，大概率失败）、利用漏洞黑进路由器（费力）、中间人抓包（推荐）。技术要点：PPPoE 认证分 CHAP（三方握手、挑战应答）与 PAP（明文）；须先在自己一侧跑起 PPPoE 服务器，否则只能看到无应答的 PADI 广播（作者案例中路由器每 30 秒重试一次）。抓包细节：作者用 pfSense 机器的接口接 ISP 路由器，以 tcpdump 管道接入 Wireshark；其 VLAN 标签为 0（不在合法 VLAN ID 范围内），PPPoE 发现流程为 PADI→PADO→PADR→PADS→PADT。安全判断：作者认为此法风险有限，因需物理接触路由器；CHAP 即便使用，其 MD5/DES 也可被现代硬件破解；土耳其 ISP 密码有规律可循（如 Superonline 纯数字 10 位），现代 GPU 不到一天可破解。",
+  "watch": "焦点通常有三点：一是运营商扣留用户自己的接入凭证是否合理，不少地区已有法规要求 ISP 必须提供；二是更省事的替代路径——桥接模式（DOCSIS 用户适用）、TR-069 管理接口（通常只能拿到用户名拿不到密码）、或直接要求 ISP 把光猫设为桥接；三是提醒注意 MAC 地址绑定与 VLAN 配置等坑，换路由器时只拿到密码未必够用。"
+ },
+ {
+  "c": "dev culture",
+  "site": "joisig.com",
+  "url": "https://joisig.com/code-like-a-viking",
+  "hn": "",
+  "tag": "Show HN · 编程语言",
+  "score": "42 分 · 13 评论",
+  "title": "Show HN：像维京人一样写代码（Hávamál 编程语言）",
+  "summary": "作者为 2026 年 Advent of Code 打造了一门全新的解谜编程语言 Hávamál：程序必须写成古北欧诗歌 ljóðháttur 格律（接近现代冰岛语而非古诺尔斯语），满足头韵（alliteration）与特定韵律才算合法。语言本身是受 APL 与 Joy 启发的串联式（concatenative）栈语言，另有更接近 Joy 的简化内部表示 Kjarni，可先写 Kjarni 再转写为 Hávamál。作者用它解出了 AoC 2026 第 1 天，并提供在线编辑器（代码不离开浏览器）与 GitHub 仓库。",
+  "take": "这是一次典型的「为趣味而造语言」的 Show HN：AI 让 AoC 解题变得太容易、乐趣尽失，作者索性把难度从「算对」抬高到「算对且写得美」——程序既要正确，又要押韵、合辙，像吟唱自高处的智慧。语言设计并非纯噱头：为覆盖常见 AoC 题型，作者用自己 2020 年的全部题解做了验证，补上了以 Dijkstra 命名的优先队列「Dísir」、自动记忆化函数（如 Eikarþáttur Munins）与位运算（如 hamskipti 表异或）。它把「约束即玩法」的理念推到极致，语言、诗歌与解谜三重约束叠加，对编程语言爱好者与 AoC 玩家都有吸引力。",
+  "fact": "语言名 Hávamál 取自《诗体埃达》中的《高言》（Hávamál），格律为 ljóðháttur，须满足头韵与韵律。受 APL 与 Joy 启发的串联式栈语言，另有简化表示 Kjarni。作者用 2020 年 AoC 全套题解验证了语言表达能力，补入优先队列、记忆化、位运算。提供在线编辑器与 GitHub 仓库；代码在浏览器本地运行，不上传数据。作者承认该项目由自己与 Claude 共同完成，起因是 AoC 的「nerd-snipe」。",
+  "watch": "（1）普遍叫好，认为把诗歌格律变成编译约束的创意极佳，是 Show HN 难得的「玩得认真」的作品；（2）有评论关心可玩性与可学性：格律检查是否友好、能否只写 Kjarni 而不写诗；（3）也有人把它与往年各类「奇葩语言」（如莎士比亚编程语言）相提并论，认为这类作品的价值在于启发而非实用。"
+ },
+ {
+  "c": "ai business",
+  "site": "sharamp.com",
+  "url": "https://sharamp.com/personal/moat/",
+  "hn": "",
+  "tag": "AI · 职业随笔",
+  "score": "229 分 · 249 评论",
+  "title": "护城河正在下沉（The Moat Is Sinking）",
+  "summary": "一篇个人随笔，核心论点是：工程师们免费为 Anthropic 等 AI 公司打工——每发现一个编排 agent 的技巧，都是在帮模型厂商指明方向，最终会被整合进模型本身，正如当年的「苹果死亡之吻」。作者认为这不是简单的「AI 抢工作」，而是超大规模云厂商式的颠覆：算力变成了「工程师产能即服务」，按需购买、无需社保与遣散费；生产资料从工程师手里转移到了模型厂商手中。文末追问：如果信息工作都被少数几家公司包揽，剩下的大多数人该怎么办？",
+  "take": "文章的情绪与论点都踩在当下 HN 最敏感的神经上：wrapper 公司的护城河已被模型本身吞掉，下一层被吞的可能是工程师的工作流与经验。作者把 AWS「服务器按需付费」的逻辑平移到人力上，这个类比颇为锋利——「没有一分钱浪费在退休金或医保上，关掉现金流就止血」。但文章本质上是感性随笔而非论证：它没有回答「如果 AI 公司经济学始终不成立怎么办」之外的出路，也没有区分哪些工程能力会被吸收、哪些不会。249 条评论说明它成功点燃了争论，而非给出答案。",
+  "fact": "作者认为工程师发现的 agent 编排技巧会被模型厂商吸收整合，wrapper 护城河已失守。类比 AWS 与 neo-cloud：算力即「工程师产能」，按需计费、无员工保障成本。提出「生产资料转移」论：生产资料从工程师转移到 Anthropic 等厂商手中。承认技术对就业的影响不可预测（ATM 与 iPhone 的例子）。文末追问服务型与信息型经济中「剩下的人怎么办」，以历史警示收尾。",
+  "watch": "（1）认同者认为文章说中了痛处：个人工作流一旦公开，很快就变成模型能力或官方功能；（2）反驳者指出工程师的价值不只在技巧本身——领域知识、判断力与落地能力不会被 prompt 技巧替代；（3）也有人认为文章过于悲观，类比不严谨：AI 公司的成本结构与 AWS 并不相同，经济学未必成立。"
+ },
+ {
+  "c": "hardware science",
+  "site": "microcontroland.org",
+  "url": "https://www.microcontroland.org/en/projet.html",
+  "hn": "",
+  "tag": "硬件 · 社会模拟 · 创客",
+  "score": "113 分 · 24 评论",
+  "title": "Microcontrôland：用 7 块 ESP32 微控制器模拟的虚构国家",
+  "summary": "法国诺曼底的一个创客项目：用 7 块 ESP32-S3 微控制器模拟一个拥有 120 万居民的虚构欧洲国家 Microcontrôland。六个地区各由一块板子运行 20 个微型神经网络「大脑」（每个代表约 1 万居民，各有自尊、魅力、野心、恐惧与愤怒等变量）；每晚 6 点网关读取真实世界四种大宗商品挂钩货币的汇率，决定各地区贫富；公民投票选总统，总统可任命部长、分配财富甚至审查或推迟选举；每晚 8 点国家「自己」写一份报纸《La Puce Libre》（法英双语），每句话都对应模拟中的真实事件。整个国家只有 37,152 个连接、占 91 KB，一小时模拟每地区仅需 14 毫秒。",
+  "take": "这是「微型涌现社会模拟」极具魅力的实现：没有预设剧本，民主、宫廷政变、独裁或革命都从 120 个各只有 81 个连接的小神经网络互动中自发产生。项目最打动人的设计是克制——报纸不是大模型生成的，而是网关从人事先写好的句式中挑选并填入真实数字，「没有事实依据的句子写不出来」；连「公民是否活着」这种问题，作者都在 FAQ 里坦诚回答：只是芯片里的一串数字。代码不开源，但原始数据与研究资料另有公开站点。对喜欢涌现、模拟与嵌入式的人来说，这是一个小而完整的「数字国家」实验。",
+  "fact": "7 块 ESP32-S3：6 个地区板 + 1 个联网网关，120 个微型神经网络模拟 120 万居民。每个公民大脑仅 81 个连接；全国共 37,152 个连接、91 KB，每地区一小时模拟耗时 14 毫秒。真实市场联动：每晚读取欧洲央行官方汇率（南非兰特—铜、巴西雷亚尔—小麦、加元—石油、挪威克朗—电力）。政体非预设：每小时按镇压、公平、选举等指标测算，从民主到独裁、革命动荡共 8 种状态。每晚 8 点自动出版报纸《La Puce Libre》，法英双语，有 RSS 订阅；断网后仍可本地运行并补发。代码不开源，但研究数据与协议在独立站点公开。",
+  "watch": "（1）赞叹项目的完成度与浪漫感：一个装在车库盒子里的国家、自己写报纸，是 HN 最爱的创客故事；（2）有人追问技术细节：神经网络如何学习、总统选举的具体机制、能否公开更多模拟数据；（3）也有人讨论「涌现」的边界：81 个连接的大脑能否算有偏好，以及这种模拟对社会科学有何启发。"
+ },
+ {
+  "c": "dev culture",
+  "site": "p.migdal.pl",
+  "url": "https://p.migdal.pl/kanly/",
+  "hn": "",
+  "tag": "Show HN · 语言学习",
+  "score": "160 分 · 63 评论",
+  "title": "Show HN：通过理解汉字部件来学习日语汉字（Kanly）",
+  "summary": "作者 Piotr Migdał 发布的免费汉字学习工具 Kanly：按汉字部件（部首、构件）拆解学习，配有记忆法与间隔重复；先测水平、跳过已掌握的汉字，覆盖全部 2136 个常用汉字（jōyō kanji）。页面本身是交互式应用，需先会平假名与片假名（作者另有假名记忆法应用）。工具免费，定位是「理解结构而非死记笔画」。",
+  "take": "日语汉字学习工具不少，但 Kanly 的切入点很准：汉字难在数量，部件拆解是公认有效的记忆策略——把「记 2000 个字」变成「记几百个部件再组合」。先测水平、跳过已知内容的设计也切中了成年学习者的痛点：多数人不是零基础，而是卡在半途。作者 Piotr Migdał 是 HN 熟悉的互动可视化作者（此前做过多个交互科普页面），这为工具的可信度加分。值得关注的是它与 WaniKani、Anki 等老牌工具的差异：完全免费、无账号门槛、聚焦「理解部件」这一条路线。",
+  "fact": "免费工具，覆盖全部 2136 个常用汉字（jōyō kanji）。学习方法：按部首与部件拆解，配记忆法（mnemonics）与间隔重复。先评估已有水平，跳过已掌握的汉字，按个人进度推进。前置要求：需先掌握平假名与片假名，作者另有假名记忆法应用。作者 Piotr Migdał（p.migdal.pl），以交互式科普与可视化见长。",
+  "watch": "（1）学习者普遍欢迎：部件拆解法口碑很好，不少人分享自己用类似方法攻克汉字的经验；（2）有评论拿它与 WaniKani、Anki、Duolingo 对比，讨论免费与订阅制、理解与刷题的取舍；（3）也有人建议扩展：加入手写练习、例句语境或中文汉字对照会更完整。"
+ },
+ {
+  "c": "ai science",
+  "site": "blog.google",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+  "hn": "",
+  "tag": "AI · 生物医药",
+  "score": "292 分 · 75 评论",
+  "title": "CellGemma：预测细胞反应，加速癌症研究",
+  "summary": "Google DeepMind 于 2026 年 12 月 1 日发布开源基础模型 CellGemma，预测人类细胞对候选疗法的反应，帮助研究者虚拟筛选数千种药物与基因靶点。模型基于 Gemma 4 E4B 架构，在超过 5.64 亿个细胞状态上训练，可预测四类干预（小分子药物、细胞因子、CRISPR 基因扰动、真实患者肿瘤数据）的细胞反应，甚至模拟多基因联合扰动。实验室验证中，它找出的候选药物成功让原本耐药的甲状腺癌细胞表达 GPNMB 抗原，从而被 CAR T 细胞清除。模型以 Apache 2.0 协议开源，可在单块现代工作站 GPU 上运行。",
+  "take": "这是与当天第 2 条 DeepMind 官方页同一发布的 Google 博客角度：后者偏技术发布，前者更强调「从预测到实验室」的闭环。CellGemma 的三处设计值得注意：一是为近 2 万个人类基因各设专属 token，把细胞表示为「细胞语句」；二是给新药配分子结构上下文、给基因靶点配局部蛋白网络，以预测从未见过的药物反应；三是只预测偏离平均反应的基因变化，因而成为研究中唯一在 32 项基准上全面击败群体平均的模型。体积仅为去年 27B 模型的六分之一，却多捕捉近 50% 的真实生物信号。真正的亮点是实验室验证：CAR T 疗法最大的短板是肿瘤抗原表达不足，而 CellGemma 筛出的药物在体外实验证实能让耐药肿瘤细胞重新「可见」并被清除——这是从基准分数走向湿实验的关键一步。",
+  "fact": "2026 年 12 月 1 日发布，Google DeepMind 开源基础模型，Apache 2.0 协议。基于 Gemma 4 E4B 架构，训练数据超 5.64 亿个细胞状态；体积为去年 27B 模型的六分之一。预测四类干预：小分子药物、细胞因子、CRISPR 扰动、患者肿瘤真实治疗数据；可模拟多基因联合扰动。三项设计：2 万基因专属 token、药物分子结构与蛋白网络上下文、只预测偏离平均的基因变化。在 32 项基准评估中唯一全面击败群体平均的模型；比简单统计平均多捕捉近 50% 的真实生物信号。实验室验证：筛出的药物提升甲状腺癌细胞 GPNMB 表达，联合 GPNMB CAR T 后清除肿瘤细胞，而单用 CAR T 无效。可在 Hugging Face、Google Colab 与 AI Studio 获取，单块工作站 GPU 即可运行大规模虚拟筛选。",
+  "watch": "（1）普遍肯定开源与轻量化的组合：单卡可跑的生物模型降低了学术界与小药企的门槛；（2）有评论追问可重复性：预印本细节、32 项基准的具体构成，以及实验室验证的样本量；（3）也有人提醒谨慎：细胞反应预测仍是早期工具，距临床应用很远，不应把体外概念验证等同于疗法。"
+ },
+ {
+  "c": "science",
+  "site": "hugo0.com",
+  "url": "https://hugo0.com/micromorts",
+  "hn": "",
+  "tag": "科学 · 风险可视化",
+  "score": "406 分 · 207 评论",
+  "title": "Micromorts：用可视化呈现日常活动的死亡概率",
+  "summary": "一个交互式风险可视化页面：用「微死亡」（micromort，百万分之一死亡概率）为单位，比较 177 种日常与极限活动的死亡风险——开车 1000 公里、跳伞一次、捐肾、登山一小时、做一年美国总统等。每个数字都标注 90% 置信区间，并附逐字引用的原始来源；方法论极其透明：死亡数与暴露量须来自同一人群与同一时期，低可信度估计（如游客在巴厘岛骑摩托的一天）明确标注假设；还有自动校验器逐行重算每个数字，复核曾纠出轮盘赌赔率与总统数据的真实错误。数据以 CC BY 4.0 开源。",
+  "take": "「微死亡」概念由 Ronald Howard 在 1970 年代提出、David Spiegelhalter 推广，但这个页面把严谨性推到了新高度：它不只给数字，还给不确定性——每个点带 90% 区间，并把计数噪声与模型怀疑分开处理；更罕见的是把「死亡如何计数」讲清楚（如捐肾的 311 微死亡只覆盖术后 90 天，不含远期肾衰）。基准也选得巧妙：以「30 岁美国人平均一天 3.48 微死亡」为尺子，让抽象概率有了体感。207 条评论说明它同时击中了数据爱好者与风险直觉的盲区：在绝对风险极低的区间，人类直觉最容易失真，而一张诚实标注不确定性的图比一百个耸动标题都有用。",
+  "fact": "1 微死亡 = 百万分之一死亡概率；概念源自 Ronald Howard（1970 年代），由 David Spiegelhalter 推广。收录 177 项风险，每项均有 90% 置信区间与逐字引用的原始来源。基准：30 岁美国人平均每天 3.48 微死亡（据 2024 年美国生命表）。方法：死亡数与暴露量须来自同一人群与时期；低可信估计明确标注假设；校验器重算全部数字。覆盖急性风险窗口（如跳伞当次、术后 90 天），长期效应排除在外并明示。数据 CC BY 4.0 开源；交互形式借鉴 Neal Agarwal 的 Size of Life。",
+  "watch": "（1）赞赏方法论的透明度：逐字引用来源与自动校验器被认为是同类页面的标杆；（2）大量评论在对照自身经验：飞行、骑行、登山等数字是否符合直觉，讨论风险感知的偏差；（3）也有人指出局限：平均数掩盖个体差异（年龄、地区、技术水平），以及某些小众活动的数据仍薄弱。"
+ },
+ {
+  "c": "ai dev",
+  "site": "requesty.ai",
+  "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+  "hn": "",
+  "tag": "AI · 成本分析",
+  "score": "441 分 · 197 评论",
+  "title": "Claude 5 分钟提示缓存 vs GPT 30 分钟缓存：暂停的代价",
+  "summary": "Requesty 基于 2026 年 10 月 24 日至 11 月 22 日 30 天的真实编程 agent 流量，量化了一个定价表上看不见的成本：Claude 默认缓存 TTL 仅 5 分钟，GPT 至少 30 分钟。结果：Claude 账单的 23.1% 花在过期缓存重建上，GPT 仅 9.3%；其中 5–30 分钟的暂停造成 Claude 15.2% 的账单损失、GPT 仅 0.8%。一次 8 分钟的休息，可把 21 万 token 的 Opus 5.5 会话从 0.04 美元的缓存读取变成 1.05 美元的缓存写入。同价位的 Sonnet 5.5 与 GPT-6.1 Sol 相比，每次 5–30 分钟暂停的期望成本相差 34 倍（0.28 美元 vs 0.008 美元）。文章还实测了五种修复方案：自适应 keep-alive ping 效果最好（净省 8–9%），而中途把暖缓存切到 1 小时 TTL 会适得其反。",
+  "take": "这是一篇用生产数据说话的定价真相文，冲击力在于反直觉：最贵的不是隔夜断线，而是 5–10 分钟的咖啡时间——仅这一档就吃掉 Claude 账单的 8%，超过所有 1 小时以上暂停的总和。两家缓存读写倍率完全相同（读 0.05x、写 1.25x），差距纯粹来自 TTL 默认值；模拟显示若 Claude 也给 30 分钟，两家损失会收敛到同为 8.7%。文章的另一价值是实测了修复路径：1 小时 TTL 从头开启会让 87–89% 的会话更贵，中途切换暖缓存会在 Anthropic 与 Vertex 上触发全量 2.0x 重写（Bedrock 是例外），而每 4.5 分钟发一次零 token 的 keep-alive ping 是最划算的 workaround。需要注意数据来自 Requesty 自家流量（Claude Code、OpenCode、Codex、Pi、Kilo），样本代表性有限，但方法与结论都经得起检验，值得所有重度 Claude Code 用户据此调整策略或向 Anthropic 施压。",
+  "fact": "30 天真实流量：Claude 账单 23.1% 用于缓存重建，GPT 为 9.3%；5–30 分钟暂停占 Claude 损失的 15.2%、GPT 仅 0.8%。默认 TTL：Claude 5 分钟，GPT-6.1 Sol 30 分钟（最短）；读写倍率两家相同（0.05x / 1.25x）。实测缓存命中率：Claude 在 5 分钟处从 98.4% 跌至 6.5%；GPT 保持 95.8% 至 27 分钟，31 分钟后跌至 1.9%。同价位对比：Sonnet 5.5 与 GPT-6.1 Sol 均为 $2/$10 每百万 token，每次 5–30 分钟暂停期望成本 0.28 美元 vs 0.008 美元，相差 34 倍。模拟：Claude 若用 30 分钟 TTL，损失将从 23.1% 降至 8.7%，与 GPT 持平。修复实测：自适应 keep-alive ping（max_tokens: 0）净省 8–9% 账单；中途切 1 小时 TTL 在 Anthropic/Vertex 上会全量重写，Bedrock 例外。",
+  "watch": "（1）大量 Claude Code 用户表示「终于有人算清了这笔账」，不少人复核了自己的账单并证实了类似比例；（2）争论焦点是责任归属：这是 Anthropic 的定价设计问题，还是工具方应默认启用 1 小时 TTL / keep-alive 的问题；（3）也有人质疑样本：Requesty 是竞品聚合方，数据口径与代表性需要打折，但方法论整体受到认可。"
+ },
+ {
+  "c": "ai",
+  "site": "caveman.so",
+  "url": "https://caveman.so/news/introducing-caveling-2-mini",
+  "hn": "",
+  "tag": "AI · 模型后训练",
+  "score": "148 分 · 18 评论",
+  "title": "Caveling-2-Mini（Inkling-2-Mini 的后训练/微调版）",
+  "summary": "Caveman 团队于 2026 年 11 月 29 日发布 Caveling-2-Mini：对 Thinking Machines 的 Inkling-2-Mini（26.4B MoE、3.4B 激活参数、1M 上下文）做后训练，专治「想太多」——原模型在 Artificial Analysis 上比平均多用 74% 的 token，常反复检查已得答案、绕回死胡同。Caveling 在最高推理强度下保持 100.5% 的基准准确率，同时推理 token 减少 43.1%、平均 1.71 倍提速；未训练过的视觉基准也能保持 99.3% 准确率、输出 token 减少 54%。权重以 Apache-2.0 协议在 Hugging Face 开源。训练方法独特：只训练注意力层（168 个 BF16 注意力投影张量），其余 1130 个张量与原检查点逐字节相同。",
+  "take": "这是「小模型精修」路线的漂亮案例：不碰庞大的 MoE 专家权重（避免反量化再量化的漂移），只动注意力层，就把啰嗦的推理习惯改掉了。两步训练法值得注意：先用带简洁推理规则的自蒸馏砍掉约 20% 的冗余，再用 534 对「双双验证正确、取更短者」的偏好对做优化，把削减翻倍到 43.1%，且明确验证了「短答案若错了会教模型早停」这一陷阱。实测对比也很实在：同一游戏开发任务两模型各做 2D 与 3D 两版，Caveling 用 167,655 token、19.5 分钟完成，基座模型用 336,715 token、41.3 分钟。需要注意作者坦承的局限：最大单项损失在 LiveCodeBench v6（72.0% vs 75.4%），小样本基准的几点波动在运行噪声范围内；1M 上下文 MRCR 反而从 71.2% 升至 83.1%，但只有 22 个样本。",
+  "fact": "基座：Thinking Machines Inkling-2-Mini，26.4B MoE、3.4B 激活参数、1M 上下文、原生 NVFP4/MXFP8。最高推理强度下：保持 100.5% 准确率，推理 token 减少 43.1%，平均 1.71 倍提速。低强度下保持 95.6% 准确率、token 减少 26.4%、1.40 倍提速；视觉基准保持 99.3% 准确率。只训练注意力：168 个 BF16 注意力投影张量更新，其余 1130 个张量逐字节不变；分词器、配置与聊天模板不变。两步训练：自蒸馏（约 −20%）+ 534 对验证偏好优化（翻倍至 −43.1%）。实测：同一双游戏任务，Caveling 167,655 token / 19.5 分钟 vs 基座 336,715 token / 41.3 分钟。权重 Apache-2.0 开源于 Hugging Face；3 层 MTP 推测解码器逐字节相同，但本次未实测推测加速。",
+  "watch": "（1）对「只训注意力层」的方法兴趣浓厚，认为这是低成本改造 MoE 模型的新思路；（2）有人追问基准可信度：作者自测数据与第三方评测的差异，以及 LiveCodeBench 的下滑是否值得在意；（3）也有人关注生态：Inkling 系列作为 Thinking Machines 的开放权重模型，正在形成一批第三方精修版本。"
+ },
+ {
+  "c": "dev",
+  "site": "aws.amazon.com",
+  "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+  "hn": "",
+  "tag": "开发工具 · 云存储",
+  "score": "252 分 · 67 评论",
+  "title": "Amazon S3 现已支持读取进行中的分段上传的部分内容",
+  "summary": "AWS 宣布 S3 分段上传的新能力：上传尚未完成时，每个分段一到达即可被读取，无需等整个对象上传完毕。配合新的 GetPart API（可读整个分段或分段内的字节范围，上传中与完成后均可用）与新的 s3:MultipartUpload:PartUploaded 事件通知，应用可以在上传与下游处理并行：媒体摄取、转码、分析、AI 转录等流水线不必再等上传完成。功能适用于全部区域的通用桶，需升级到最新 AWS CLI 与 SDK。",
+  "take": "这是个看似小、实则打通关键瓶颈的改动：S3 长期以来的语义是「对象要么完整可见、要么不存在」，分段上传只是上传侧的优化，读取侧一直要等最后 Complete 调用。新 API 把上传从「原子操作」变成了「流式操作」，对大文件流水线意义直接：一段 4K 视频边传边转码、一次长音频边传边转录，端到端延迟从「传完再处理」变成「传多少处理多少」。对 AI 场景尤其 relevant——大模型训练数据、音视频转录、日志分析都能更早开工。值得关注的边界：这是读取「已到达的分段」，不是读取未完成的对象；一致性、计费与失败分段的语义细节需查用户指南，公告本身未展开。",
+  "fact": "新能力：分段上传进行中，每个分段到达后即可读取，无需等待上传完成。新 API：GetPart，可读整个分段或分段内字节范围，上传中与完成后均可用。新事件通知：s3:MultipartUpload:PartUploaded，告知应用每个分段就绪。适用场景：媒体摄取、转码、分析、AI 转录等并行处理流水线。兼容现有分段上传工作流，无需改变上传方式；适用于全部区域的通用桶。需升级到最新版 AWS CLI 与 SDK 方可使用。",
+  "watch": "（1）普遍认为是迟到但实用的改进，尤其对视频与大数据流水线用户是直接的延迟削减；（2）有人讨论与 S3 Express、流式上传等既有方案的取舍，以及分段可见性带来的新一致性问题；（3）也有人关心定价与细节：GetPart 调用是否单独计费、失败或中止的分段如何处理。"
+ },
+ {
+  "c": "hardware",
+  "site": "m17project.org",
+  "url": "https://m17project.org/2026/11/27/tcp-ip-over-the-air-with-linht/",
+  "hn": "",
+  "tag": "硬件 · 业余无线电",
+  "score": "202 分 · 31 评论",
+  "title": "用 LinHT 在空中跑 TCP/IP",
+  "summary": "M17 项目成员用开源软件定义无线电手台 LinHT，在 70cm 业余频段上跑通了 TCP/IP：自研协议 FART（Fast Amateur Radio Transport，作者笑称名字与缩写都好得不容拒绝）把 IP 包搬上共享信道，Linux 看到的是普通网卡，可直接 ping 与 netcat。2026 年 11 月 22 日，两台 LinHT 在捷克 Mokrá 与奥地利 Reisalpe 之间以 2W 功率、八木天线在 437 MHz 上打通了 161.7 公里链路，宽带 16-QAM 档实测 142 kbit/s、中位 ping 往返 121 ms，还在 Quake III 聊天里交换了消息。整个过程从 11 月 16 日萌生想法到 11 月 22 日野外实测只用了 6 天。",
+  "take": "这篇是业余无线电与开源硬件结合的典范：M17 原本为数字语音设计，40ms 帧太长不适合游戏，于是作者干脆写了自己的调制解调器与组网代码——这正是作者强调的「开源 SDR 手台的意义：从粗糙想法到 162 公里实测只用了 6 天」。技术细节很扎实：13 档 profile（窄带 25kHz、14–88 kbit/s；宽带约 110kHz、142–400 kbit/s）、先听后发、丢包重传、多包同发与交互流量优先。文章也不讳言失败：Quake 本体因每秒 91 个数据报、单向仅 4.5 个而卡住；同轴接头损坏可能从一开始就影响了链路；充电时接收机噪声抬升 5dB 的硬件问题也被如实记录并给出下一版电路改进方向。这种「实测、失败、改进都写出来」的风格，正是 HN 喜欢的工程写作。",
+  "fact": "协议 FART（Fast Amateur Radio Transport），在 70cm 业余频段承载 IP 包，Linux 视为普通网卡。2026 年 11 月 22 日实测：Mokrá（捷克）至 Reisalpe（奥地利）161.7 公里，两台 LinHT Rev C、2W、437 MHz、八木天线。实测速率：窄带约 12 与 25 kbit/s；宽带 16-QAM 达 142 kbit/s，中位 ping 往返 121 ms。13 档 profile：6 档窄带（25kHz，GMSK/QPSK/16/64/256-QAM，14–88 kbit/s），7 档宽带（约 110kHz，142–400 kbit/s）。现场用 netcat 与 Quake III 聊天交换消息；Quake 本体因数据报速率不足而卡顿，后续已优化为多包同发。副产品：发现 LinHT Rev C 充电时接收噪声抬升约 5dB，软件改为链路活动时暂停充电；新增充电与 GNSS 服务。代码与协议文档将在就绪后开源；计划支持树莓派 + SX1255 HAT。",
+  "watch": "（1）赞叹 6 天从想法到 162 公里实测的执行力，以及开源 SDR 硬件带来的自由度；（2）业余无线电爱好者讨论频段法规、功率与天线细节，以及 FART 与 AX.25 等传统分组无线电的异同；（3）也有人关注实用边界：142 kbit/s 能做什么、能否用于应急通信，以及 Quake 卡顿背后的协议优化空间。"
+ }
+];
+
+function esc(s){return String(s).replace(/[&<>\"]/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]})}
+var toc=document.getElementById("toc"),mobileToc=document.getElementById("mobileToc"),stories=document.getElementById("stories");
+data.forEach(function(x,i){var n=String(i+1).padStart(2,"0");var li=document.createElement("li");li.innerHTML='<a href="#story-'+(i+1)+'"><span class="n">'+n+'</span><span>'+esc(x.title)+'</span></a>';toc.appendChild(li);var option=document.createElement("option");option.value="story-"+(i+1);option.textContent=n+" · "+x.title;mobileToc.appendChild(option);var a=document.createElement("article");a.className="story";a.id="story-"+(i+1);a.setAttribute("data-category",x.c);var source=x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.site)+' ↗</a>':'<span>'+esc(x.site)+'</span>';var discussion=x.hn?'<a class="source-link discussion" href="'+esc(x.hn)+'" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>':'';a.innerHTML='<div class="rank">'+n+'</div><div class="story-main"><div class="meta"><span class="domain">'+source+'</span><span class="tag">'+esc(x.tag)+'</span>'+discussion+'<span class="score">'+esc(x.score)+'</span></div><h2>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</h2><p class="summary">'+esc(x.summary)+'</p><div class="take"><span class="take-label">简析 / WHY</span><p>'+esc(x.take)+'</p></div><div class="details"><button class="details-toggle" type="button" aria-expanded="false" aria-controls="detail-'+(i+1)+'">关键事实与社区观点</button><div class="details-panel" id="detail-'+(i+1)+'"><div class="detail-block"><h3>关键事实</h3><p>'+esc(x.fact)+'</p></div><div class="detail-block"><h3>社区观点</h3><p>'+esc(x.watch)+'</p></div></div></div></div>';stories.appendChild(a)});
+toc.addEventListener("click",function(event){var link=event.target.closest("a");if(!link)return;var target=document.querySelector(link.getAttribute("href"));if(target&&target.hidden){event.preventDefault();filters[0].click();target.scrollIntoView({behavior:"smooth",block:"start"})}});
+mobileToc.addEventListener("change",function(){if(!mobileToc.value)return;var target=document.getElementById(mobileToc.value);if(target&&target.hidden&&filters.length)filters[0].click();if(target)target.scrollIntoView({behavior:"smooth",block:"start"});mobileToc.value=""});
+var empty=document.createElement("div");empty.className="empty";empty.id="emptyState";empty.textContent="这个分类暂时没有话题。";stories.appendChild(empty);
+var filters=[].slice.call(document.querySelectorAll(".filter"));var cards=[].slice.call(document.querySelectorAll(".story"));var toggles=[].slice.call(document.querySelectorAll(".details-toggle"));var expandAll=document.getElementById("expandAll");var allOpen=false;
+filters.forEach(function(button){button.addEventListener("click",function(){var selected=button.getAttribute("data-filter"),visible=0;filters.forEach(function(item){item.setAttribute("aria-pressed",String(item===button))});cards.forEach(function(card){var show=selected==="all"||card.getAttribute("data-category").split(" ").indexOf(selected)!==-1;card.hidden=!show;if(show)visible++});empty.classList.toggle("show",visible===0)})});
+toggles.forEach(function(toggle){toggle.addEventListener("click",function(){var panel=document.getElementById(toggle.getAttribute("aria-controls"));var open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));panel.classList.toggle("open",!open)})});
+expandAll.addEventListener("click",function(){allOpen=!allOpen;toggles.forEach(function(toggle){var panel=document.getElementById(toggle.getAttribute("aria-controls"));toggle.setAttribute("aria-expanded",String(allOpen));panel.classList.toggle("open",allOpen)});expandAll.textContent=allOpen?"收起全部背景":"展开全部背景"});
+}());
+
+</script></body></html>
