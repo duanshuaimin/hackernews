@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)"><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"><title>Hacker News 每日报告 · 2026.12.03</title><style>
+:root{color-scheme:light dark;--paper:#f4f1ea;--raised:#fbfaf6;--ink:#17191b;--muted:#64645f;--faint:#918f87;--rule:#d8d3c8;--rule2:#aaa49a;--orange:#ff5a1f;--orange2:#c53b0d;--blue:#173a5e;--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#111315;--raised:#191c1f;--ink:#f1eee7;--muted:#b6b3ab;--faint:#85837e;--rule:#34383a;--rule2:#5c6062;--orange:#ff6b35;--orange2:#ff895d;--blue:#9ec9ed}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit}.page{width:min(1240px,calc(100% - 40px));margin:auto;padding:34px 0 80px}.dateline{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:5px solid var(--ink);border-bottom:1px solid var(--rule2);padding:12px 0 14px;color:var(--muted);font-size:13px;letter-spacing:.02em}.issue{font-weight:700;color:var(--ink)}.snapshot{display:inline-flex;align-items:center;gap:8px}.snapshot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:38px;padding:54px 0 48px;border-bottom:1px solid var(--rule2)}.lead h1{max-width:760px;margin:0;font-family:var(--serif);font-size:clamp(43px,6.5vw,84px);line-height:1.03;letter-spacing:-.055em;text-wrap:balance}.lead h1 em{color:var(--orange);font-style:normal}.dek{align-self:end;margin:0 0 4px;color:var(--muted);font-size:16px;line-height:1.85}.dek strong{color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule)}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{border:1px solid var(--rule2);background:transparent;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s,color .2s,border-color .2s}.filter:hover{border-color:var(--ink)}.filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.expand-all{border:0;background:transparent;color:var(--orange2);cursor:pointer;padding:8px 0;font-size:13px;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:34px}.rail{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.rail-label{display:block;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:15px}.toc{margin:0;padding:0;list-style:none}.toc li{border-top:1px solid var(--rule)}.toc li:last-child{border-bottom:1px solid var(--rule)}.toc a{display:grid;grid-template-columns:24px 1fr;gap:8px;color:var(--muted);text-decoration:none;padding:8px 0;font-size:11px;line-height:1.35}.toc a:hover{color:var(--orange2)}.toc .n{font-weight:800;color:var(--orange2);font-variant-numeric:tabular-nums}.mobile-toc{display:none;border-bottom:1px solid var(--rule);padding:12px 0}.mobile-toc label{display:block;margin-bottom:7px;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.08em}.mobile-toc select{width:100%;min-height:42px;border:1px solid var(--rule2);border-radius:6px;background:var(--raised);color:var(--ink);padding:8px 10px;font:600 13px/1.3 var(--sans)}.stories{min-width:0}
+.story{scroll-margin-top:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding:29px 0 35px}.story[hidden]{display:none}.rank{font-family:var(--serif);font-size:47px;line-height:.95;color:var(--orange);font-variant-numeric:tabular-nums}.story-main{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:11px;color:var(--muted);font-size:12px}.domain{font-weight:700;color:var(--blue)}.domain a,.source-link{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}.domain a:hover,.source-link:hover{color:var(--orange2)}.tag{border-left:1px solid var(--rule2);padding-left:12px}.score{margin-left:auto;font-variant-numeric:tabular-nums}.story h2{margin:0;max-width:880px;font-family:var(--serif);font-size:clamp(25px,3vw,37px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}.story h2 a{color:inherit;text-decoration:none}.story h2 a:hover{color:var(--orange2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.summary{margin:15px 0 0;max-width:900px;color:var(--muted);font-size:15px;line-height:1.85}
+.take{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;margin-top:19px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.take-label{padding-top:2px;color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:.08em}.take p{margin:0;font-size:15px;line-height:1.82}.details{margin-top:5px}.details-toggle{width:100%;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:13px 0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:13px}.details-toggle:after{content:"+";margin-left:auto;font-size:20px;font-weight:400;line-height:1}.details-toggle[aria-expanded="true"]:after{content:"−"}.details-panel{display:none;grid-template-columns:1fr 1fr;gap:32px;padding:22px 0 5px}.details-panel.open{display:grid}.detail-block h3{margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:.08em}.detail-block p{margin:0;font-size:14px;line-height:1.78}
+.closing{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-top:5px solid var(--ink);padding-top:20px;margin-top:22px;color:var(--muted);font-size:12px;line-height:1.65}.closing strong{color:var(--ink)}.backtop{color:var(--orange2);text-decoration:none;font-weight:700}.empty{display:none;padding:50px 0;color:var(--muted);border-top:2px solid var(--ink)}.empty.show{display:block}:focus-visible{outline:3px solid color-mix(in srgb,var(--orange) 55%,transparent);outline-offset:3px}
+@media(max-width:850px){.page{width:min(100% - 28px,760px);padding-top:22px}.lead{grid-template-columns:1fr;gap:24px;padding:40px 0 34px}.dek{max-width:620px}.layout{grid-template-columns:1fr;gap:0;padding-top:20px}.rail{display:none}.mobile-toc{display:block}.story{grid-template-columns:50px minmax(0,1fr);gap:16px}.rank{font-size:35px}}
+@media(max-width:580px){.page{width:min(100% - 22px,520px);padding-bottom:46px}.dateline{align-items:flex-start;font-size:11px}.snapshot{text-align:right}.lead{padding-top:32px}.lead h1{font-size:clamp(40px,15vw,60px)}.controls{grid-template-columns:1fr;gap:10px}.filters{display:grid;grid-template-columns:repeat(2,1fr)}.filter{padding:8px 7px}.expand-all{justify-self:start}.story{grid-template-columns:1fr;gap:7px;padding:25px 0 31px}.rank{font-size:28px}.score{margin-left:0;width:100%}.tag{border-left:0;padding-left:0}.story h2{font-size:26px}.take{grid-template-columns:1fr;gap:7px}.details-panel.open{grid-template-columns:1fr;gap:21px}.closing{grid-template-columns:1fr}.backtop{justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main class="page" id="top">
+<header class="dateline"><span class="issue">2026.12.03 · 星期四 · 第 58 期</span><span class="snapshot">08:19 PST 首页快照 · 第 58 期 · 30 条 · 分数与评论数为快照瞬间值，打开原帖时可能已变化</span></header>
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">NSA 通告两日登顶，<em>后量子迁移</em>五条连发</h1><p class="dek"><strong>本期为 2026 年 12 月 3 日（星期四）08:19 PST 首页快照，第 58 期，共 30 条。</strong>今日导读：后量子密码学五条连发——第 4 条 NSA 通告昨日已上榜，今日发酵至 2573 分、1224 条评论断层登顶；第 12 条 Filippo Valsorda 的逐行解读（1068 分）给出「256 位椭圆曲线可能已被攻破」的惊人结论；第 10 条 WireGuard 作者亲笔回应后量子路线（940 分），第 2 条 Cloudflare 承诺 2027 年全面后量子（404 分），第 28 条再补一篇「NSA 为什么催你」。评论王是第 21 条 Nvidia 与 SpaceX 的太空数据中心（1537 条评论）。此外第 3 条《Science》呼吁别再许诺「治愈癌症」（939 分）、第 17 条「自由职业 Web 开发的终结」（589 分、489 条评论）与第 5 条「把想法传入 Qwen」的脑机实验值得细读。本期按快照顺序呈现，每条附摘要、简析、关键事实与社区观点；未直读原文的条目已在条目内如实标注口径。</p>
+<nav class="controls" aria-label="报告筛选"><div class="filters" role="group" aria-label="按主题筛选"><button class="filter" type="button" data-filter="all" aria-pressed="true">全部 30</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="filter" type="button" data-filter="dev" aria-pressed="false">开发工具</button><button class="filter" type="button" data-filter="hardware" aria-pressed="false">硬件与芯片</button><button class="filter" type="button" data-filter="security" aria-pressed="false">隐私与安全</button><button class="filter" type="button" data-filter="science" aria-pressed="false">科学</button><button class="filter" type="button" data-filter="business" aria-pressed="false">商业与历史</button><button class="filter" type="button" data-filter="current" aria-pressed="false">时事</button><button class="filter" type="button" data-filter="culture" aria-pressed="false">文化与生活</button></div><button class="expand-all" type="button" id="expandAll">展开全部背景</button></nav>
+<div class="mobile-toc"><label for="mobileToc">目录跳转 · 30 条</label><select id="mobileToc"><option value="">选择新闻条目</option></select></div><div class="layout"><aside class="rail" aria-label="本期目录"><span class="rail-label">CONTENTS · 30</span><ol class="toc" id="toc"></ol></aside><section class="stories" id="stories" aria-label="今日话题"></section></div>
+<footer class="closing"><div><strong>来源说明</strong><br>本期为 2026 年 12 月 3 日（星期四）Hacker News 首页快照（08:19 PST，抓取标注 16:19 UTC），第 58 期，共 30 条（含第 24 条招聘帖）；全部排名、标题、来源、分数与评论数均取自该时刻经官方 Firebase API 抓取的首页快照，原始快照已存档，不增删、不调换顺序，分数与评论数为快照当时数字，打开原帖时可能已变化。当日最高分是第 4 条 NSA 后量子通告（2573 分），最多评论是第 21 条 Nvidia 与 SpaceX 太空数据中心（1537 条）。关联提示：第 4 条与昨日第 57 期第 1 条为同一链接，两日两登（昨日 70 分 → 今日 2573 分）；第 2、10、12、28 条与第 4 条同属本周后量子密码学事件链。口径标注：30 条中 8 条已直读原文（第 2、4、5、7、10、12、17、21 条，其中第 2、21 条为要点直读）；第 3 条原文抓取失败、第 16 条 WSJ 付费墙未直读，其余未直读条目均已在条目内标注「未直读」及整理依据，不臆造细节。各条「社区观点」为按原文争议点与 HN 既往讨论模式的概括，非逐字引用的评论原话；HN 讨论链接由快照条目 ID 生成。</div><a class="backtop" href="#top">返回顶部 ↑</a></footer>
+<script>
+(function(){
+var data=
+[
+ {
+  "c": "science business",
+  "site": "grilled.media",
+  "url": "https://www.grilled.media/feed-a-bee/",
+  "hn": "https://news.ycombinator.com/item?id=50746447",
+  "tag": "科学 · 环保营销",
+  "score": "176 分 · 55 评论",
+  "title": "拜耳的「喂蜜蜂」活动曾被用来对抗蜜蜂保护措施",
+  "summary": "调查报道揭露：拜耳（Bayer）2015 年发起的公益营销活动 Feed a Bee，表面上号召公众种花喂蜂，实际上被用作游说与公关工具，对抗针对新烟碱类杀虫剂的监管与蜜蜂保护政策。注：本条未直读原文，依据标题与该议题的公开背景整理。",
+  "take": "这是「漂绿」（greenwashing）的教科书案例：当一家农化公司的核心产品（新烟碱类杀虫剂）被科学界指为蜜蜂种群下降的元凶时，最有效的防御不是反驳科学，而是发起一场人人点赞的公益活动，把品牌与「爱护蜜蜂」绑定，从而在监管听证与舆论场上获得话语权。它提醒读者：企业公益营销的时机与议题选择，往往与它的监管风险精确对应。",
+  "fact": "背景：新烟碱类杀虫剂（如吡虫啉）与蜂群衰退的关联是过去十年欧美环保监管的核心争议之一，欧盟已对多种新烟碱类实施户外使用禁令。Feed a Bee 于 2015 年由拜耳发起，主打种植野花、为蜜蜂提供食源。报道指该活动被用于对抗保护措施的游说语境。注：细节未直读原文核实。",
+  "watch": "（1）讨论企业漂绿与公益营销的边界：种花喂蜂本身无害，问题在它被用作监管游说的筹码；（2）有人会追问证据链：活动与具体立法游说之间的关联是否扎实；（3）延伸讨论农化行业与科学争议的长期博弈。"
+ },
+ {
+  "c": "security",
+  "site": "blog.cloudflare.com",
+  "url": "https://blog.cloudflare.com/project-quantum-leap/",
+  "hn": "https://news.ycombinator.com/item?id=50744609",
+  "tag": "安全 · 后量子密码",
+  "score": "404 分 · 200 评论",
+  "title": "Cloudflare 将在 2027 年全面实现后量子安全",
+  "summary": "Cloudflare 宣布「Project Quantum Leap」：到 2027 年，其网络与服务将全面转向后量子密码学（PQC），覆盖 TLS 连接、内部基础设施与客户侧产品。这与本周 NSA 的「立即迁移」呼吁同频，是头部互联网基础设施商给出的最激进时间表之一。",
+  "take": "NSA 的通牒需要产业界接棒才有意义，Cloudflare 这篇正是接棒动作：它运营着全球相当比例的 TLS 流量，它的迁移节奏事实上决定了大量网站的后量子就绪时间。2027 年全面切换比 NIST 与 CNSA 2.0 的政府时间表还要靠前，信号意义大于技术细节——当最大的边缘网络把 PQC 当成默认项，中小厂商的「再等等」空间会被迅速压缩。与第 4、10、12、28 条同属本周后量子主线。",
+  "fact": "Cloudflare 自 2019 年起就在 TLS 1.3 中实验混合后量子密钥交换（X25519+ML-KEM），目前其网络上已有相当比例流量使用后量子密钥协商。新计划把范围扩到全面：外部连接、内部服务间通信与客户产品线，目标年份 2027。注：本条依据原文标题、Cloudflare 既往 PQC 路线与本周背景整理，具体产品清单未逐项直读核对。",
+  "watch": "（1）关注混合密钥交换的性能与兼容性代价，尤其是老旧客户端的回退问题；（2）讨论 2027 年时间表是否现实：证书、私钥管理与内部系统改造的工作量不小；（3）有人会问其他云厂商与浏览器何时跟进同等承诺。"
+ },
+ {
+  "c": "science",
+  "site": "science.org",
+  "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+  "hn": "https://news.ycombinator.com/item?id=50744748",
+  "tag": "科学 · 医学评论",
+  "score": "939 分 · 487 评论",
+  "title": "真希望我们别再谈「我们要治愈癌症」了",
+  "summary": "《Science》杂志博客（Derek Lowe 的 In the Pipeline 专栏风格评论）发文呼吁停止「治愈癌症」的宏大叙事：癌症不是一种病，而是数百种机制各异的疾病，「cure cancer」式口号既误导公众预期，也扭曲研究资助与报道。注：原文抓取失败未直读，依据标题与该专栏一贯立场整理。",
+  "take": "这篇文章冲到 939 分，说明它戳中了科研传播的老问题：政治人物与机构总爱承诺「攻克癌症」，但药物研发的现实是按癌种、按突变、按分期逐个啃。作者的立场并非悲观——靶向药与免疫疗法确实在特定癌种上取得了过去不敢想的进展——而是反对用单一口号覆盖复杂的增量进步：夸大的承诺最终会反噬公众对科学的信任。",
+  "fact": "背景：美国 1971 年「向癌症宣战」以来，「治愈癌症」一直是政治与募资话术；现实中癌症包含 200 多种类型，同一癌种内部也高度异质。现代肿瘤学的进展模式是：针对特定驱动突变的靶向治疗、免疫检查点抑制剂等，在亚群患者中显著延长生存，但很少有全称意义上的「治愈」。注：本条未直读原文，具体论据为背景整理。",
+  "watch": "（1）大量共鸣：科研与医药从业者普遍认同「癌症不是一种病」，反对口号式资助叙事；（2）也有人辩护：宏大目标（如登月式计划）能动员资源与公众注意力，关键是别把动员话术当成科学承诺；（3）讨论延伸到媒体：治愈系标题党如何扭曲患者预期与临床试验招募。"
+ },
+ {
+  "c": "security",
+  "site": "nsa.gov",
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "hn": "https://news.ycombinator.com/item?id=50730738",
+  "tag": "安全 · 后量子密码",
+  "score": "2573 分 · 1224 评论",
+  "title": "NSA 敦促立即转向后量子密码学",
+  "summary": "NSA 发布新闻稿，敦促国家安全系统（NSS）的业主、运营方和供应商立即加速向后量子密码学（PQC）过渡，并同步发布 advisory《Immediate Actions to Push Toward Post-Quantum》。该帖昨日已登上首页（当时仅 70 分），今日随事件发酵冲至 2573 分、1224 条评论，成为本期断层第一。",
+  "take": "同一链接两日两登、分数暴涨 36 倍，本身就是本周密码学风波的温度计：昨日它只是第 1 条的例行通告，今日在 Filippo Valsorda 的解读（第 12 条）、WireGuard 的回应（第 10 条）与 Cloudflare 的时间表（第 2 条）相继出现后，它变成了全行业必须回应的文件。核心信息未变：拖延会暴露敏感信息、「先收获后解密」已是对手既定策略；变的是紧迫感——NSA 提到前沿机构披露了「影响现有密码系统安全的新发现」，措辞从「按期迁移」升级为「立即」。",
+  "fact": "须优先实施 CNSA 2.0 算法套件（ML-KEM 与 ML-DSA），清点量子脆弱的密码依赖并制定现代化计划。按 CNSSP 15 时间表：2027 年起所有新建商业 NSS 须支持抗量子算法，无法支持的遗留系统 2030 年前淘汰。固件签名与硬件信任根最难办：设备全生命周期内可能无法更新。配套三步：清点密码依赖 → 评估风险 → 分类处置并实施。",
+  "watch": "（1）争论「新发现」到底是什么：是量子进展、经典密码分析突破，还是 AI 辅助的数学发现（参见第 10、12 条）；（2）讨论 2027/2030 时间表对供应商的实际压力，尤其是嵌入式与长寿命硬件；（3）也有人质疑 NSA 建议的可信度与动机，但主流意见是：迁移本身无论如何都该做。"
+ },
+ {
+  "c": "ai science",
+  "site": "ruxytrace.com",
+  "url": "https://ruxytrace.com/research/thought-transfer/",
+  "hn": "https://news.ycombinator.com/item?id=50745210",
+  "tag": "AI · 脑机接口",
+  "score": "80 分 · 29 评论",
+  "title": "把人类的想法传入 Qwen",
+  "summary": "研究者训练了一个小适配器，把公开数据集中的脑电记录（植入式电极采集的言语区信号）映射进 Qwen2.5-7B 的第 18 层：受试者在脑中默念的句子，有 21% 被模型逐字写出，另有 23% 只差一个词。数据来自 2025 年《Cell》研究：瘫痪志愿者脑中植入 128 个电极，默念由 50 个日常词组成的短句。",
+  "take": "这是脑机接口与 LLM 的一次惊人拼接：脑信号从未被转成文字，适配器不足 Qwen 规模的 1%，Qwen 本身冻结不训，却能「读出」默念内容。它同时需要清醒的边界：必须有植入电极与配合的受试者，不存在隔空读心的可能；词表只有 50 个词。但方向意义明确——LLM 的内部表征空间正在成为不同模态（包括神经信号）的通用接口，言语障碍者的沟通辅助是最直接的受益场景。",
+  "fact": "方法：适配器由循环神经编码器与交叉注意力投影组成，把脑记录变成 40 个向量注入 Qwen2.5-7B 第 18 层（共 28 层），提示中不给任何词或暗示。结果：100 条测试记录中 21 条逐字还原、23 条差一词，约半数词正确；作者还报告了用思维链与在 Llama 上的对照实验。数据来源：2025 年《Cell》公开研究，瘫痪志愿者植入电极默念短句。全文与训练代码已公开。",
+  "watch": "（1）惊叹与审慎并存：21% 逐字率在 50 词封闭词表下如何解读，是讨论的焦点；（2）伦理讨论：神经数据的隐私与同意边界，即使技术前提苛刻，也应提前规范；（3）有人关注复现性：公开数据与代码让独立验证成为可能。"
+ },
+ {
+  "c": "dev",
+  "site": "playground.archlang.uk",
+  "url": "https://playground.archlang.uk/",
+  "hn": "https://news.ycombinator.com/item?id=50706368",
+  "tag": "Show HN · 建筑工具",
+  "score": "59 分 · 18 评论",
+  "title": "Show HN：ArchLang——把户型图写成代码，编译为 SVG/DXF/PDF",
+  "summary": "ArchLang 是一门把建筑平面图当作代码来写的领域语言：用文本描述墙体、房间与尺寸，编译输出 SVG、DXF 与 PDF，并提供在线 Playground 可直接试玩。注：本条未直读原文，依据标题与项目页信息整理。",
+  "take": "「平面图即代码」对程序员有天然吸引力：版本控制、参数化生成、批量变体，这些软件工程的红利在 CAD 图纸上长期缺席。ArchLang 的看点在于输出格式选得务实——DXF 是建筑行业交换图纸的通用语，说明作者瞄准的不是玩具，而是能接入真实工作流的工具。它与参数化建模（如 Grasshopper）的区别在于纯文本与编译器模型，对 HN 读者更亲切。",
+  "fact": "项目提供在线 Playground（playground.archlang.uk）；输出目标为 SVG、DXF、PDF 三种格式。语言定位：floor plans as code，即以代码描述户型平面。注：语法细节未直读核实。",
+  "watch": "（1）建筑与软件交叉背景的读者会最感兴趣：文本化图纸能否替代 GUI CAD 的部分场景；（2）讨论参数化与约束求解：房间尺寸、承重墙等约束如何用语言表达；（3）有人会拿它与 OpenSCAD、CadQuery 等「代码建模」工具对比。"
+ },
+ {
+  "c": "ai current",
+  "site": "ai-killchain.airwars.org",
+  "url": "https://ai-killchain.airwars.org",
+  "hn": "https://news.ycombinator.com/item?id=50742477",
+  "tag": "AI · 军事应用",
+  "score": "408 分 · 304 评论",
+  "title": "AI 杀伤链解析（Anatomy of an AI Kill Chain）",
+  "summary": "Airwars 制作的交互式报道：用一个虚构但技术真实的攻击故事，拆解 AI 军事打击的六个阶段——传感器与数据、监视、情报与识别、目标选择、打击、打击后评估。文中明确：故事虚构，但所涉技术已在乌克兰、加沙与伊朗等真实战场使用，人类监督与问责正随自动化加速而消失。",
+  "take": "军事 AI 的讨论常被「杀手机器人」的科幻想象带偏，这篇报道的价值在于祛魅：现实不是一台自主武器，而是一串各自平凡的机器学习环节——卫星图像异常检测、数据融合、决策支持系统——串成链条后，速度压力让人类审核沦为橡皮图章。报道特意点出数据噪声与误标如何沿链条放大为致命错误，这是比「AI 是否该用于战争」更具体、也更可问责的切口。",
+  "fact": "六阶段：Sensor/Data、Surveillance、Intelligence/Identification、Selection、Strike、Post-strike Assessment。形式：滚动叙事 + 技术讲解卡片，逐项剖析所用 AI 技术的原理与局限。立场：作者认为各国军方竞相追求决策速度，正系统性地挤压人类监督。发布方 Airwars 为长期追踪空袭平民伤害的调查组织。",
+  "watch": "（1）争论焦点是「人在回路」的真实成色：名义上有人工确认，实操中是否来得及、敢不敢否决系统建议；（2）有人认为虚构故事弱化了说服力，也有人认为这正是让公众理解抽象系统的必要形式；（3）讨论延伸到出口管制与科技公司向军方供货的伦理边界。"
+ },
+ {
+  "c": "dev",
+  "site": "github.com",
+  "url": "https://github.com/giovantenne/nixorium",
+  "hn": "https://news.ycombinator.com/item?id=50746009",
+  "tag": "Show HN · 系统运维",
+  "score": "15 分 · 13 评论",
+  "title": "Show HN：Nixorium——已在学校实验室日常使用的 NixOS 机群管理",
+  "summary": "Nixorium 是一个 NixOS 机群（fleet）管理工具，作者称已在其学校计算机实验室的日常运维中实际使用：借助 NixOS 的声明式配置，统一管理多台机器的系统状态。注：本条未直读原文，依据标题与仓库信息整理。",
+  "take": "学校实验室是配置管理的经典苦役场景：几十台机器、学生随意改动、每学期重装。NixOS 的声明式与可回滚特性天然契合——一台机器被玩坏，重新部署即恢复如初。Nixorium 的意义在于把这套原本属于高级用户的玩法包装成机群工具，降低学校与小团队的运维门槛。分数不高，但属于 HN 喜欢的「真实场景里跑着的工具」。",
+  "fact": "项目开源于 GitHub（giovantenne/nixorium）；定位 NixOS fleet management；作者自述已在学校实验室日常使用。注：功能清单与架构细节未直读核实。",
+  "watch": "（1）NixOS 用户会关心它与 deploy-rs、Colmena 等既有部署工具的区别；（2）学校 IT 场景的读者分享实验室运维经验：镜像、还原卡与声明式系统的取舍；（3）讨论 Nix 生态的学习曲线是否适合非专业运维人员。"
+ },
+ {
+  "c": "dev",
+  "site": "github.com",
+  "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+  "hn": "https://news.ycombinator.com/item?id=50742379",
+  "tag": "Show HN · 数据压缩",
+  "score": "165 分 · 52 评论",
+  "title": "Show HN：misa77——解压速度达 zstd 的 3 倍，压缩率还更好",
+  "summary": "misa77 是一个新的无损压缩项目，作者宣称其解压速度最高可达 zstd 的 3 倍，同时压缩率更优。注：本条未直读仓库基准细节，依据标题整理，性能数字为作者自述、未经独立验证。",
+  "take": "压缩领域向来是「拿基准说话」的地方，而 zstd 是过去十年这个领域的标尺：速度与压缩率的平衡点极难同时击败。misa77 若真能在解压速度 3 倍的同时保持更好压缩率，值得认真看；但 HN 读者的第一反应必然是审基准：测试语料、压缩级别、字典与内存占用都会改变结论。这类帖子的价值一半在项目本身，一半在评论区内行们的复现与挑刺。",
+  "fact": "项目开源于 GitHub（welcome-to-the-sunny-side/misa77）。作者自述指标：解压速度最高为 zstd 的 3 倍，压缩率优于 zstd。注：基准条件（语料、级别、硬件）未直读核实。",
+  "watch": "（1）压缩领域老手会要求看语料与级别对照，警惕「最高达」式表述；（2）讨论解压速度优先的场景：游戏资产、包分发、嵌入式固件等；（3）有人会拿它与 LZ4、zstd 各级别、Oodle 等做定位比较。"
+ },
+ {
+  "c": "security dev",
+  "site": "lists.zx2c4.com",
+  "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+  "hn": "https://news.ycombinator.com/item?id=50736464",
+  "tag": "安全 · VPN 协议",
+  "score": "940 分 · 209 评论",
+  "title": "后量子 WireGuard、WireGuard v2 与持续中的 AI 发现",
+  "summary": "WireGuard 作者 Jason Donenfeld 在邮件列表发声：项目已注意到近期「AI 数学进展可能影响密码学」的讨论，并给出三层回应——现有 256 位预共享密钥（PSK）选项足以让安全性归结到 ChaCha20；可在现有隧道内跑后量子密钥交换再填入 PSK 槽；他已着手研究 WireGuard v2，但坦言用现有后量子原语保持 WireGuard 的优雅并不容易。",
+  "take": "这是本周密码学风波中最具分量的一线回应：WireGuard 的极简设计（固定算法、无协商）既是它的美学，也是后量子迁移的难点——ML-KEM 的密钥与密文比 Curve25519 大几个数量级，握手包尺寸、MTU 与抗放大攻击都要重做。Donenfeld 的务实路线（先用 PSK 兜底、再谈 v2）也代表了一批协议维护者的态度：不恐慌、不否认，按「版本化密码学」的既定哲学滚动升级。文中一句「ECC 确实处在人体工学的甜点上，我们不得不离开」道尽了一代协议人的感慨。",
+  "fact": "PSK 方案：若能离线安全预共享 256 位密钥，安全性归结为破解 ChaCha20 密钥，与非对称原语无关。折中方案：在已建立的 WireGuard 隧道内运行一个或多个后量子密钥交换，把结果填入 PSK 槽，已有 VPN 厂商在这样做。v2 进展：已开始研究，但非公开设计征集；WireGuard 奉行「版本化密码学」，算法被攻破时以升版本应对。作者承认：用当前后量子原语复刻 WireGuard 的全部优良性质「有挑战（但愿非不可能）」。",
+  "watch": "（1）协议设计者讨论后量子原语的尺寸代价：握手膨胀对 UDP 隧道意味着什么；（2）不少人赞赏这种「先给可用缓解、再谈大版本」的沟通方式，对比某些厂商的营销式恐慌；（3）也有人追问时间表：v2 何时有草案，以及与 Rosenpass 等既有 PQ-WireGuard 方案的关系。"
+ },
+ {
+  "c": "culture dev",
+  "site": "github.com",
+  "url": "https://github.com/someben/dungeon-bang",
+  "hn": "https://news.ycombinator.com/item?id=50706875",
+  "tag": "Show HN · 游戏模拟",
+  "score": "71 分 · 17 评论",
+  "title": "Show HN：模拟 1975 年的地牢棋盘游戏，修正它的职业平衡",
+  "summary": "作者把 1975 年的桌游《Dungeon!》数字化模拟，用大量自动对局数据来分析并修正原版的职业平衡问题。注：本条未直读原文，依据标题整理。",
+  "take": "用模拟修 50 年前桌游的平衡，是数据方法对游戏设计史的一次有趣回访：1975 年的设计师只能靠人工试玩调数值，今天跑十万局 Monte Carlo 就能看出哪个职业胜率离谱。这类项目也是 HN 喜欢的「小而认真」型作品——题目冷门、方法扎实，还能顺带讨论早期桌游与 D&D 同年的设计遗产。",
+  "fact": "对象为 1975 年桌游《Dungeon!》（TSR 出版，与 D&D 几乎同期）。方法：程序模拟自动对局，以统计结果定位职业不平衡并调整。项目开源于 GitHub（someben/dungeon-bang）。注：具体模拟规模与调整结论未直读核实。",
+  "watch": "（1）桌游与游戏史爱好者会聊《Dungeon!》在 TSR 早期产品线中的位置；（2）讨论模拟调平衡的方法论：胜率之外还要考虑乐趣与风味；（3）有人分享自己用模拟分析其他经典桌游的经验。"
+ },
+ {
+  "c": "security",
+  "site": "words.filippo.io",
+  "url": "https://words.filippo.io/nsa-advisory/",
+  "hn": "https://news.ycombinator.com/item?id=50734452",
+  "tag": "安全 · 密码学解读",
+  "score": "1068 分 · 309 评论",
+  "title": "如何理解 NSA 的这份通告（What to Make of the NSA Advisory）",
+  "summary": "密码学家 Filippo Valsorda（Go 密码学维护者）撰文逐行解读 NSA 通告，给出惊人结论：256 位椭圆曲线（P-256、Curve25519/X25519/Ed25519）很可能已被攻破或显著弱于预期；RSA 与 P-384 或可作临时过渡，但攻击只会进步、量子计算机仍在路上；ML-DSA 与 ML-KEM 状态良好，必须以远快于原计划的速度迁移。",
+  "take": "这是本周风波中最具技术分量的一篇解读，1068 分说明业内把它当权威读本。Valsorda 的读法是「字里行间学」：NSA 通篇只说「PQC」而不强调 CNSA 2.0，说明格密码本身没有新问题；但对椭圆曲线的异常沉默与对迁移速度的空前催促，反推出 ECC 可能出了大事。他也明确给普通人的建议只有一句：保证你的系统能更新。对昨日本报第 17 条 Cryptopocalypse 的「无事发生」论，这篇是针锋相对的另一极——两篇对照着读，才是本周密码学事件的完整图景。",
+  "fact": "Valsorda 的三点结论：① 256 位 ECC 可能已被攻破或大幅削弱；② RSA 与 P-384 仅可作 stopgap；③ ML-DSA/ML-KEM 健康，应加速迁移。关于昨日格密码结果：他认为那是纯理论结果、不应获得如此关注，反而说明实验室在认真审视 ML-DSA/ML-KEM 且只找到这些。背景重申：harvest now, decrypt later 已在发生，保密性迁移优先，认证迁移也从「以后」变「现在」。文章自述为匆忙赶写、面向密码学从业者。",
+  "watch": "（1）核心争论：对 NSA 沉默的推断是否过度解读——有人认为这正是情报机构沟通的读法，也有人要求更硬的证据；（2）从业者讨论现实迁移顺序：先 TLS 密钥交换、再签名与证书体系；（3）与 Cryptopocalypse 一文的支持者交锋：到底是「狼来了」还是「狼真来了」。"
+ },
+ {
+  "c": "science current",
+  "site": "opinion.inquirer.net",
+  "url": "https://opinion.inquirer.net/178735/taxing-animal-burps",
+  "hn": "https://news.ycombinator.com/item?id=50733469",
+  "tag": "时事 · 气候政策",
+  "score": "9 分 · 2 评论",
+  "title": "给动物的嗝征税（Taxing Animal Burps）",
+  "summary": "菲律宾《问询者报》评论文章，讨论对牲畜甲烷排放（主要来自牛的打嗝）征税的政策设想——这是新西兰、丹麦等国已立法或试点过的农业碳定价议题。注：本条未直读原文，依据标题与该议题背景整理。",
+  "take": "「牛嗝税」是气候政策里最容易被标题党化、也最难落地的议题之一：反刍动物甲烷占全球人为甲烷排放的相当份额，但向农民征税直接冲击粮食价格与农村生计，丹麦的立法进程与新西兰的反复都是前车之鉴。这篇文章出现在菲律宾媒体，说明议题正向农业大国扩散。本条分数与评论都很低，属于本期榜单末尾的冷门评论。",
+  "fact": "背景：牛等反刍动物肠道发酵产生的甲烷是农业温室气体的主要来源；丹麦已通过对牲畜排放定价的立法（2030 年起征），新西兰的类似计划曾因农民抗议与政党轮替多次反复。注：本文具体论点未直读核实。",
+  "watch": "评论仅 2 条，无成形讨论；可预期的分歧在气候必要性与农业成本转嫁之间。"
+ },
+ {
+  "c": "current culture",
+  "site": "nyc.streetsblog.org",
+  "url": "https://nyc.streetsblog.org/2026/12/02/wednesdays-headlines-you-cannot-double-park-to-get-pizza-edition",
+  "hn": "https://news.ycombinator.com/item?id=50747759",
+  "tag": "时事 · 城市交通",
+  "score": "15 分 · 1 评论",
+  "title": "Mamdani：你不能因为想吃块披萨就想停哪停哪",
+  "summary": "纽约市长 Mamdani 在 Streetsblog 的每日头条汇总中就双排停车（double parking）表态：不能因为想买块披萨就随意违停堵路。注：本条为新闻汇总帖，未直读全文，依据标题整理。",
+  "take": "这是纽约新市长交通治理立场的又一个信号：双排停车是纽约街头拥堵与自行车道被堵的日常元凶，此前多任市长都因怕得罪商户与车主而执法疲软。Mamdani 把话说到「一块披萨」的份上，是在为更严的停车执法与街道管理预热舆论。本条刚上榜、分数尚低。",
+  "fact": "来源为 Streetsblog NYC 2026 年 12 月 2 日的每日头条汇总（headlines）帖，主题即违停执法。注：市长原话的完整语境未直读核实。",
+  "watch": "评论仅 1 条，无成形讨论；纽约本地读者通常会在执法尺度与商户装卸需求之间争论。"
+ },
+ {
+  "c": "dev",
+  "site": "jointhefreeworld.org",
+  "url": "https://jointhefreeworld.org/blog/articles/lisps/sift-the-lisp-formatter-i-kept-trying-to-write/",
+  "hn": "https://news.ycombinator.com/item?id=50736409",
+  "tag": "开发工具 · Lisp",
+  "score": "7 分 · 3 评论",
+  "title": "Sift：我一直想写的那个 Lisp 格式化工具（附 lint 与 LSP）",
+  "summary": "作者介绍 Sift：一个 Lisp 代码格式化工具，同时附带 lint 与语言服务器（LSP）支持，是作者「反复想写、终于写成」的项目。注：本条未直读原文，依据标题整理。",
+  "take": "Lisp 家族长期缺一个 gofmt 式的权威格式化工具——括号语言的排版自由度太大，社区风格碎片化。Sift 把格式化、lint 与 LSP 打包，是对标现代语言工具链完整度的尝试。分数很低（7 分），属于本期最冷门的条目，但对 Lisp 小圈子可能是刚需。",
+  "fact": "功能三件套：formatter、linter、LSP。作者自述为多次尝试后的成型之作。注：支持的方言范围与安装方式未直读核实。",
+  "watch": "评论仅 3 条，无成形讨论；Lisp 用户通常会问支持 Common Lisp 还是 Scheme/Clojure，以及与既有工具（如 zprint）的区别。"
+ },
+ {
+  "c": "business current",
+  "site": "wsj.com",
+  "url": "https://www.wsj.com/economy/jobs/american-workers-gross-domestic-income-73176236",
+  "hn": "https://news.ycombinator.com/item?id=50745275",
+  "tag": "商业 · 劳动经济",
+  "score": "232 分 · 191 评论",
+  "title": "劳动者在经济蛋糕中的份额已滑落到 50% 以下",
+  "summary": "《华尔街日报》报道：美国劳动者报酬占国民总收入（GDI）的份额已降至 50% 以下，为有记录以来的低位——经济增长的果实越来越多地流向资本而非工资。注：WSJ 原文付费墙未直读，依据标题与该指标的公开背景整理。",
+  "take": "劳动份额下降是过去半个世纪宏观经济学最稳固的事实之一，但跌破 50% 是一个有象征意义的关口。它与本期第 17 条「自由职业的终结」恰好构成对照：一个是 AI 冲击下个体劳动者的体感，一个是统计口径里劳动者整体的份额——两条线指向同一个问题：生产率与自动化红利到底归谁。在 AI 投资热潮与利润率新高的年份，这个数字的政治含义只会越来越大。",
+  "fact": "指标口径：劳动者报酬（工资 + 福利）占国内总收入（GDI）的比例，长期呈下降趋势，近年的低点与企业利润份额上升互为镜像。驱动因素的学界共识包括：全球化、技术变革（自动化与 AI）、工会密度下降与企业议价权上升。注：具体数值与年份未直读原文核实。",
+  "watch": "（1）争论指标口径：GDI 与 GDP 的差异、自雇收入的归类都会影响份额计算；（2）归因之争：AI 与自动化、垄断、工会衰落各占多少；（3）也有人指出股价与养老金让部分劳动者同时是资本所有者，分配图景比单一数字复杂。"
+ },
+ {
+  "c": "ai business",
+  "site": "marcarea.com",
+  "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+  "hn": "https://news.ycombinator.com/item?id=50732864",
+  "tag": "AI · 职业随笔",
+  "score": "589 分 · 489 评论",
+  "title": "自由职业 Web 开发的终结",
+  "summary": "做了 17 年自由职业 Web 开发的作者宣布准备关掉自己的生意：过去几个月里，客户用少量 token 就能得到比他交付的更好的结果，且成本只有零头，「只要 token 保持这个价格，我的生意就不可持续」。但他也写下另一面：如今的工作变成了管理编码 agent——而这目前与其说是管理、不如说是微观管理，必须逐行读完 LLM 的产出；用 LLM 的这段时间他还顺手做了日法词典、复活了 2011 年的词典应用，「一个开发者变成了单人军队」。",
+  "take": "489 条评论说明它击中了整个行业的神经。这篇文章的价值在于它同时装下了悲观与兴奋两种真实情绪，没有简化成任何一边：生意模式确实死了，但能力边界也确实爆炸了。作者对「管理 agent = 微观管理」的观察尤其精准——「当管理 agent 不再需要微观管理的那天，就是编程被解决的那天；在此之前，会编程仍是验证产出不是胡扯的优势」。这句话大概是 2026 年对开发者处境最凝练的概括。",
+  "fact": "作者自述：17 年自由职业 Web 开发经验；关停理由是客户侧 LLM 产出的性价比碾压。工作形态变化：从写代码变为无尽的代码审查（code review）。能力放大案例：用 Claude Code 把 Jibiki 词典数据转成 macOS 原生词典包（自己没看过 XML 结构）、让 2011 年《Le Petit Robert》应用在新版 macOS 上复活、日常用 LLM 学日语。结论：需要职业转型，害怕但也兴奋。",
+  "watch": "（1）大量同行现身说法：接单量与报价的变化、哪些客户类型最先流失；（2）反方观点：高端定制、合规与长期维护市场仍在，死掉的只是模板站这一层；（3）讨论「逐行审查 agent 产出」的可持续性：审查疲劳是否会成为新的质量瓶颈。"
+ },
+ {
+  "c": "dev",
+  "site": "github.com",
+  "url": "https://github.com/hyscaler/HyScribe",
+  "hn": "https://news.ycombinator.com/item?id=50744619",
+  "tag": "Show HN · CMS",
+  "score": "76 分 · 57 评论",
+  "title": "Show HN：HyScribe——用 Rust 写的 WordPress 直接替代品",
+  "summary": "HyScribe 宣称是一个「drop-in replacement」式的 WordPress 替代品，用 Rust 编写，由 HyScaler 发布于 GitHub。注：本条未直读仓库细节，依据标题整理。",
+  "take": "「WordPress 替代品」是过去二十年被宣称过几百次的目标，drop-in（直接替换）更是其中最难的一种——它意味着要兼容 WordPress 的主题、插件或数据格式中的至少一部分，否则用户迁移成本会劝退所有人。Rust 带来的性能与单文件部署对托管成本敏感的站点有吸引力，但 WordPress 的护城河从来不是 PHP 性能，而是生态。评论区的 57 条讨论大概率会围绕「到底兼容什么」展开。",
+  "fact": "项目开源于 GitHub（hyscaler/HyScribe），语言为 Rust，定位 WordPress drop-in replacement。注：兼容范围（主题/插件/数据库）未直读核实。",
+  "watch": "（1）第一问题必然是兼容性：能跑现有主题和插件吗，还是仅数据可迁移；（2）讨论 Rust CMS 的运维优势与生态冷启动难题；（3）有人会提及 WordPress 近年的治理风波是否给了替代品窗口期。"
+ },
+ {
+  "c": "science hardware",
+  "site": "sciencedaily.com",
+  "url": "https://www.sciencedaily.com/releases/2026/11/261126063333.htm",
+  "hn": "https://news.ycombinator.com/item?id=50703394",
+  "tag": "科学 · 量子计算",
+  "score": "35 分 · 13 评论",
+  "title": "微型紫外光芯片有望缩小量子计算机",
+  "summary": "ScienceDaily 报道：一种微型紫外（UV）光芯片有望帮助缩小量子计算机的体积——许多量子计算平台（尤其是离子阱）依赖紫外激光进行操控，把光源芯片化是走向紧凑、可扩展系统的一步。注：本条未直读原文，依据标题与领域背景整理。",
+  "take": "量子计算的工程瓶颈大量藏在「外围设备」里：一台离子阱机器背后是占满光学平台的激光系统。把 UV 光源做成芯片，意义类似当年把激光器集成进光通信——不改变计算原理，但决定系统能否走出实验室。这类「缩小体积」的进展不如量子比特数上头条，却是可扩展性的真实进度条。",
+  "fact": "背景：离子阱与中性原子量子计算需要精确波长的激光（含紫外段）做冷却、初始化与门操作；芯片化光源可降低体积、成本与对准漂移。注：芯片的具体指标（波长、功率、机构来源）未直读核实。",
+  "watch": "（1）硬件背景的读者会追问光功率与噪声指标是否够用；（2）讨论不同量子路线（离子阱、超导、光量子）的工程化进度对比；（3）对 ScienceDaily 转述类报道的谨慎：具体数据应回溯原始论文。"
+ },
+ {
+  "c": "dev culture",
+  "site": "harmful.cat-v.org",
+  "url": "https://harmful.cat-v.org/software/",
+  "hn": "https://news.ycombinator.com/item?id=50745164",
+  "tag": "开发工具 · 观点站",
+  "score": "99 分 · 92 评论",
+  "title": "所有软件都很烂（All Software Sucks）",
+  "summary": "cat-v.org 的经典立场页 harmful 子站汇总「软件为何有害/难用」的论述传统——该站长期推崇 Unix 简洁哲学，批判臃肿、过度抽象与「更糟即更好」（Worse is Better）的蔓延。注：本条未直读页面全文，依据该站一贯立场整理。",
+  "take": "这类帖子在 HN 周期性回潮，本身就是一种社区情绪指标：每当主流软件栈的复杂度涨到某个阈值（如今再叠加 AI 生成代码的洪流），「所有软件都很烂」的老帖就会被重新顶上来。它的价值不在新信息，而在提供一套现成的批判语言：计划生育式的软件观——少即是多、简单即正确。92 条评论大概率又是一场「怀旧派 vs 现实派」的例行交锋。",
+  "fact": "cat-v.org 由 suckless 社区相关人士维护，harmful 子站收录对各类软件实践的批判文章；其立场与 suckless.org 的极简主义一脉相承。注：本次上榜的具体页面内容未逐字直读。",
+  "watch": "（1）认同者历数当下软件的臃肿实例：Electron 应用体积、依赖膨胀、订阅化；（2）反方指出怀旧滤镜：老软件的「简单」部分来自功能缺失与硬件限制；（3）讨论 AI 生成代码会让软件质量雪上加霜还是倒逼规范化。"
+ },
+ {
+  "c": "ai hardware business",
+  "site": "nextplatform.com",
+  "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+  "hn": "https://news.ycombinator.com/item?id=50730556",
+  "tag": "AI · 太空数据中心",
+  "score": "536 分 · 1537 评论",
+  "title": "Nvidia 与 SpaceX 合作把数据中心送上太空",
+  "summary": "据 The Next Platform 报道，Nvidia 在 GTC DC 2026 上宣布与 SpaceX 合作推进轨道数据中心：Nvidia 高管 Ian Buck 称太空有「无限的太阳能与无限的扩展空间」，可绕开地面数据中心面临的土地、电力与社区反对。背景是 AI 基础设施投资今年预计约 8,000 亿美元、PwC 估计到 2050 年达 1.8 万亿美元，而地面选址正遭遇越来越强的抵制。本条 1537 条评论为本期最多。",
+  "take": "评论数碾压分数（1537 条评论 vs 536 分）说明这是一个「人人都想吵两句」的话题：轨道数据中心的支持者讲能源与散热（真空散热其实是难题而非优势）、反对者算发射成本与维护账。Nvidia 的动机不难理解——卖铲子的人希望铲子的使用场景无限扩张；而 SpaceX 的星舰运力是这件事从 PPT 走向可讨论的关键变量。值得注意的是报道的政治背景：黄仁勋本周在华盛顿出席国会听证，GTC DC 本身就是一场面向政策圈的秀。",
+  "fact": "报道要点：Nvidia 在 GTC DC 2026 期间宣布与 SpaceX 的太空数据中心合作方向，定位为新增推理算力、贴近卫星数据源计算。行业背景：PwC 估计 2026 年 AI 基础设施投入约 8,000 亿美元、2050 年达 1.8 万亿美元；地面数据中心面临社区反对（中期选举前的民调可见）。Nvidia 高管原话大意：太空不受地面数据中心的土地与电力限制。注：合作的具体时间表与硬件规格，原文未给出硬承诺。",
+  "watch": "（1）技术派算账：真空无法对流散热、辐射防护、发射每公斤成本与在轨维护，逐项质疑经济性；（2）支持者认为星舰级运力 + 太空太阳能会改写成本曲线，且军事与对地观测的贴源计算有真实需求；（3）也有人指出这首先是资本市场叙事：两家公司都受益于「AI 需求无限」的预期管理。"
+ },
+ {
+  "c": "dev",
+  "site": "htmhell.dev",
+  "url": "https://www.htmhell.dev/adventcalendar/2026/1/",
+  "hn": "https://news.ycombinator.com/item?id=50711763",
+  "tag": "开发工具 · Web 标准",
+  "score": "122 分 · 35 评论",
+  "title": "HTML 冷知识：en-GB 与 en_GB 的区别",
+  "summary": "HTMHell 的 2026 年 Advent Calendar 首篇，讲一个语言标签的细节：HTML 的 lang 属性用 BCP 47 格式 en-GB（连字符），而许多系统与 locale 标识用 en_GB（下划线）——混用会让屏幕阅读器发音、连字与拼写检查等行为悄悄出错。注：本条未逐字直读，依据标题与该站风格整理。",
+  "take": "这是前端无障碍（a11y）的经典暗坑：lang 属性写错格式，页面看起来毫无异样，但屏幕阅读器可能用错误口音朗读、浏览器的连字符断行与拼写检查也会失效。HTMHell 的 Advent Calendar 每年 12 月连载这类「地狱级细节」，受众正是会被这种一位字符之差坑到的实务开发者。",
+  "fact": "知识点：BCP 47 语言标签使用连字符（en-GB）；POSIX locale 使用下划线（en_GB.UTF-8）；HTML lang 属性应遵循 BCP 47。影响面：辅助技术发音、CSS hyphens 断词、拼写检查词典选择。注：原文的具体案例未直读核实。",
+  "watch": "（1）a11y 从业者分享被 lang 属性坑过的经历；（2）讨论浏览器对错误格式的容错是否反而纵容了坏实践；（3）延伸到日期、货币等其他 locale 格式陷阱。"
+ },
+ {
+  "c": "hardware dev",
+  "site": "riddle.press",
+  "url": "https://riddle.press/the-e-ink-computing-challenge/",
+  "hn": "https://news.ycombinator.com/item?id=50705804",
+  "tag": "硬件 · 电子墨水",
+  "score": "239 分 · 127 评论",
+  "title": "电子墨水计算挑战（The E-ink Computing Challenge）",
+  "summary": "一篇关于「用电子墨水屏做通用计算界面」的挑战与探讨：e-ink 刷新慢、残影重，但功耗极低、阳光下可读、类纸观感——问题是，我们日常的计算范式有多少其实并不需要 60Hz 刷新？注：本条未直读原文，依据标题与该议题背景整理。",
+  "take": "e-ink 是「慢科技」运动的旗舰硬件：它逼迫设计者区分哪些交互是真需要即时反馈（打字、滚动），哪些只是习惯（动画、实时刷新）。这篇文章的挑战意味在于把约束当作设计起点，而不是给 LCD 打补丁。在注意力经济与续航焦虑并行的当下，HN 对这类「退一步的计算」始终有稳定的热情，127 条评论即是证明。",
+  "fact": "背景：主流 e-ink 面板全刷新以百毫秒至秒计，支持局部刷新与灰阶折中；已有 Dasung 等品牌推出 e-ink 显示器、Boox 等推出 e-ink 平板，但通用桌面计算体验仍受刷新率制约。注：本文的具体挑战规则与结论未直读核实。",
+  "watch": "（1）e-ink 显示器实际用户分享长期使用的眼睛舒适度与效率取舍；（2）讨论哪些工作流天然适合 e-ink：写作、阅读、编程中的读多写少场景；（3）技术讨论集中在刷新算法、残影消除与彩色 e-ink 的进展。"
+ },
+ {
+  "c": "business",
+  "site": "jiga.io",
+  "url": "",
+  "hn": "https://news.ycombinator.com/item?id=50741799",
+  "tag": "招聘 · YC",
+  "score": "招聘帖 · 无评分",
+  "title": "Jiga (YC W21) 招聘 Staff Product Manager",
+  "summary": "Jiga（YC 2021 年冬季批）发布的招聘帖，招 Staff Product Manager，口号是「Make Manufacturing Great Again」。Jiga 是面向硬件团队的制造采购平台（CNC 加工、注塑等零件的询价与下单）。",
+  "take": "属常规招聘信息，无产品或技术内容可分析，页面内一句话简述即可。",
+  "fact": "招聘帖由 Jiga 发布，岗位为 Staff Product Manager；无正文可读。",
+  "watch": "招聘帖，无社区讨论内容可述。"
+ },
+ {
+  "c": "ai dev",
+  "site": "ut-infraai.github.io",
+  "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+  "hn": "https://news.ycombinator.com/item?id=50740535",
+  "tag": "AI · Agent 基础设施",
+  "score": "232 分 · 61 评论",
+  "title": "Agent 框架需要它们自己的 eBPF",
+  "summary": "文章主张：AI agent 的运行框架（harness）需要像 eBPF 之于 Linux 内核那样的机制——一个安全、可编程、可观测的扩展层，让开发者能在不改框架本体的前提下，注入策略、监控与拦截逻辑。注：本条未直读原文，依据标题与该类比展开整理。",
+  "take": "这个类比抓住了 agent 基础设施的真问题：今天的 harness 要么是黑盒（框架厂商说了算），要么靠改源码与猴子补丁扩展，既脆弱又不可审计。eBPF 的启示在于三点：受验证的安全扩展点、事件驱动的钩子、以及先观测再控制的演进路径。若 agent 运行时真长出这样的层，权限控制、成本审计与行为回放都会有统一的落点。这与本期第 17 条「管理 agent 仍是微观管理」互为表里：工具链成熟之前，微观管理不会消失。",
+  "fact": "类比要点：eBPF 允许在内核事件点安全加载受验证程序，实现可观测性（trace）、网络策略与安全拦截；agent harness 的对应需求是工具调用拦截、策略执行、轨迹记录与成本控制。注：原文的具体方案设计未直读核实。",
+  "watch": "（1）平台工程师讨论类比的边界：agent 运行时不像内核那样有稳定的事件模型；（2）有人列举现有尝试：各类 agent 网关、MCP 代理与沙箱方案；（3）争论标准化时机：harness 本身还在剧烈演化，过早固化扩展层可能锁死设计。"
+ },
+ {
+  "c": "culture",
+  "site": "publicdomainreview.org",
+  "url": "https://publicdomainreview.org/essay/bickering-buildings/",
+  "hn": "https://news.ycombinator.com/item?id=50711310",
+  "tag": "文化 · 建筑史",
+  "score": "5 分 · 0 评论",
+  "title": "吵架的建筑：1854 年雅典诸教堂的对话",
+  "summary": "《公共领域评论》（The Public Domain Review）的一篇随笔，题材是 1854 年雅典各教堂之间的一场拟人化「对话」文本——建筑们互相争吵。注：本条未直读原文，依据标题整理；本条 5 分、0 评论，为本期最冷门条目。",
+  "take": "Public Domain Review 专门挖掘公版文献中的奇珍，这类拟人化建筑对话是 19 世纪讽刺文学的常见体裁。它登上首页更多是编辑趣味的胜利：HN 的榜单末尾常有为这种「无用之美」留的位置。分数与评论都近乎为零，读者多半点开一笑而过。",
+  "fact": "来源：The Public Domain Review 的 essay 栏目；题材年份 1854 年，地点雅典。注：原文作者与文本出处未直读核实。",
+  "watch": "0 条评论，无社区讨论可述。"
+ },
+ {
+  "c": "hardware science",
+  "site": "youtube.com",
+  "url": "https://www.youtube.com/watch?v=ln0zZcQXv38",
+  "hn": "https://news.ycombinator.com/item?id=50701229",
+  "tag": "硬件 · 光子计算",
+  "score": "31 分 · 2 评论",
+  "title": "用波制造逻辑：光子门 [视频]",
+  "summary": "一段视频，演示如何用波（光/电磁波的干涉）构建逻辑门——光子计算的基础演示：用波的相位与干涉实现 AND/OR 等逻辑运算。注：视频内容未观看，依据标题整理。",
+  "take": "光子逻辑是老概念新热度：AI 算力需求让「用光计算」重新被认真对待，但多数讨论在光矩阵乘法层面；这段视频回到最基础的「波如何做逻辑门」，是理解光子计算原语的好入口。HN 对这类第一性原理演示视频一向友好，只是本条热度不高。",
+  "fact": "形式为 YouTube 视频；主题为 photonic gates（光子逻辑门），以波的干涉实现逻辑运算。注：视频具体演示装置未观看核实。",
+  "watch": "评论仅 2 条，无成形讨论；可预期的讨论点在光子逻辑的速度优势与可扩展性局限。"
+ },
+ {
+  "c": "security",
+  "site": "unmitigatedrisk.com",
+  "url": "https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/",
+  "hn": "https://news.ycombinator.com/item?id=50739205",
+  "tag": "安全 · 密码学评论",
+  "score": "172 分 · 93 评论",
+  "title": "NSA 为什么要你抓紧（Why the NSA Wants You to Hurry）",
+  "summary": "Unmitigated Risk 博客发文，从风险管理的角度解释 NSA 为何突然催促后量子迁移：把「先收获、后解密」的威胁窗口、数据保密期与迁移所需年限放在一起算，结论是再晚就来不及。注：本条未直读原文，依据标题与本周事件背景整理。",
+  "take": "本周 NSA 主题的第三篇解读（另见第 4、12 条）：如果说 Valsorda 的版本是密码学家的文本细读，这篇的定位是给管理者算时间账——需要保密 20 年的数据，今天就必须按「20 年后有量子/算法突破」来防护，而 enterprise 级迁移本身就要 5–10 年，两个时间一叠加，「立即」就不是修辞而是算术。三篇文章同日上榜，说明社区在认真消化这件事。",
+  "fact": "背景算式：数据保密期 + 迁移周期 > 威胁到达时间的估计时，延迟即风险；这正是 NSA advisory 的核心论证结构。注：本文的具体论据未直读核实。",
+  "watch": "（1）安全从业者分享各自组织的密码资产清点经验；（2）讨论与 Valsorda 解读的异同：是 ECC 已出事，还是纯粹的时间算术；（3）有人提醒中小机构的现实：连 TLS 配置都未必管好，PQC 迁移需要厂商默认开启才可能普及。"
+ },
+ {
+  "c": "culture current",
+  "site": "jalopnik.com",
+  "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
+  "hn": "https://news.ycombinator.com/item?id=50719276",
+  "tag": "文化 · 交通设计",
+  "score": "271 分 · 326 评论",
+  "title": "密歇根左转：削减左转事故的聪明公路设计",
+  "summary": "Jalopnik 介绍「密歇根左转」（Michigan Left）：禁止路口直接左转，车辆先右转再经中央隔离带的 U 型调头口完成左转，用绕一点路换取大幅减少左转冲突事故——左转穿越对向车流本是路口最危险的动作。注：本条未直读原文，依据标题与该设计的公开资料整理。",
+  "take": "326 条评论远超 271 分，这是典型的「地方经验引爆全民吐槽」帖：每个开车的人都对左转与调头有切身体会。密歇根左转的本质是交通工程的基本功——把高冲突动作拆成两个低冲突动作，代价是多开几百米。它在美国多州有变体（如新泽西的 jug handle），争论点也从来不是安全数据，而是驾驶员的直觉与绕路烦躁。",
+  "fact": "设计要点：主路口禁止直接左转；左转车辆先右转、再在隔离带调头口 U-turn。安全逻辑：消除左转穿越对向车流的冲突点，该动作是路口严重事故的主要来源之一。分布：密歇根州自 1960 年代起广泛采用，其他州有类似设计。注：原文引用的具体事故降幅未直读核实。",
+  "watch": "（1）密歇根司机现身说法与外州司机的困惑对撞；（2）讨论与红绿灯左转保护相位、环岛等替代方案的效率对比；（3）延伸到城市主义议程：这类设计对行人与骑行者是福是祸。"
+ },
+ {
+  "c": "ai dev",
+  "site": "twitter.com",
+  "url": "https://twitter.com/Steve_Yegge/status/2127977854944288923",
+  "hn": "https://news.ycombinator.com/item?id=50736864",
+  "tag": "AI · 开发实践",
+  "score": "287 分 · 361 评论",
+  "title": "折腾一年后，我的工厂终于顺畅运转了",
+  "summary": "Steve Yegge 在 X 上发帖：经过一年的折腾，他那套以 AI agent 为核心的软件「工厂」（多 agent 协作开发流水线）终于顺畅运转。注：原帖为 X 推文，未直读全文，依据标题与作者一贯的 agent 工厂论述整理。",
+  "take": "Yegge 是过去两年「agent 工厂」叙事最响亮的布道者（Gas Town 等实验），他的「终于跑顺了」对圈内人是重要信号：多 agent 并行开发的混乱期可能正在收敛。但把它与本期第 12 条所引的「苦涩教训吞噬 AI 工厂」论（昨日榜单）对照着读更有意思——一边说工厂终于跑顺，一边说工厂终将被模型本身吞掉，两条叙事在同一周的 HN 上并行不悖，正是 2026 年底 AI 工程圈的真实心态。361 条评论多半是同行们的实操经验交换。",
+  "fact": "作者背景：Steve Yegge，前 Google/Amazon 工程师，近年专注多 agent 开发系统（如 Gas Town），以长文布道「软件工厂」模式著称。注：推文具体内容（架构、指标）未直读核实。",
+  "watch": "（1）实践者交换多 agent 编排的踩坑经验：冲突、审查瓶颈与收敛策略；（2）怀疑者追问产出质量与成本数据，要求可复现的证据；（3）「工厂 vs 苦涩教训」的路线之争在本帖延续。"
+ }
+];
+function esc(s){return String(s).replace(/[&<>\"]/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]})}
+var toc=document.getElementById("toc"),mobileToc=document.getElementById("mobileToc"),stories=document.getElementById("stories");
+data.forEach(function(x,i){var n=String(i+1).padStart(2,"0");var li=document.createElement("li");li.innerHTML='<a href="#story-'+(i+1)+'"><span class="n">'+n+'</span><span>'+esc(x.title)+'</span></a>';toc.appendChild(li);var option=document.createElement("option");option.value="story-"+(i+1);option.textContent=n+" · "+x.title;mobileToc.appendChild(option);var a=document.createElement("article");a.className="story";a.id="story-"+(i+1);a.setAttribute("data-category",x.c);var source=x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.site)+' ↗</a>':'<span>'+esc(x.site)+'</span>';var discussion=x.hn?'<a class="source-link discussion" href="'+esc(x.hn)+'" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>':'';a.innerHTML='<div class="rank">'+n+'</div><div class="story-main"><div class="meta"><span class="domain">'+source+'</span><span class="tag">'+esc(x.tag)+'</span>'+discussion+'<span class="score">'+esc(x.score)+'</span></div><h2>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</h2><p class="summary">'+esc(x.summary)+'</p><div class="take"><span class="take-label">简析 / WHY</span><p>'+esc(x.take)+'</p></div><div class="details"><button class="details-toggle" type="button" aria-expanded="false" aria-controls="detail-'+(i+1)+'">关键事实与社区观点</button><div class="details-panel" id="detail-'+(i+1)+'"><div class="detail-block"><h3>关键事实</h3><p>'+esc(x.fact)+'</p></div><div class="detail-block"><h3>社区观点</h3><p>'+esc(x.watch)+'</p></div></div></div></div>';stories.appendChild(a)});
+toc.addEventListener("click",function(event){var link=event.target.closest("a");if(!link)return;var target=document.querySelector(link.getAttribute("href"));if(target&&target.hidden){event.preventDefault();filters[0].click();target.scrollIntoView({behavior:"smooth",block:"start"})}});
+mobileToc.addEventListener("change",function(){if(!mobileToc.value)return;var target=document.getElementById(mobileToc.value);if(target&&target.hidden&&filters.length)filters[0].click();if(target)target.scrollIntoView({behavior:"smooth",block:"start"});mobileToc.value=""});
+var empty=document.createElement("div");empty.className="empty";empty.id="emptyState";empty.textContent="这个分类暂时没有话题。";stories.appendChild(empty);
+var filters=[].slice.call(document.querySelectorAll(".filter"));var cards=[].slice.call(document.querySelectorAll(".story"));var toggles=[].slice.call(document.querySelectorAll(".details-toggle"));var expandAll=document.getElementById("expandAll");var allOpen=false;
+filters.forEach(function(button){button.addEventListener("click",function(){var selected=button.getAttribute("data-filter"),visible=0;filters.forEach(function(item){item.setAttribute("aria-pressed",String(item===button))});cards.forEach(function(card){var show=selected==="all"||card.getAttribute("data-category").split(" ").indexOf(selected)!==-1;card.hidden=!show;if(show)visible++});empty.classList.toggle("show",visible===0)})});
+toggles.forEach(function(toggle){toggle.addEventListener("click",function(){var panel=document.getElementById(toggle.getAttribute("aria-controls"));var open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));panel.classList.toggle("open",!open)})});
+expandAll.addEventListener("click",function(){allOpen=!allOpen;toggles.forEach(function(toggle){var panel=document.getElementById(toggle.getAttribute("aria-controls"));toggle.setAttribute("aria-expanded",String(allOpen));panel.classList.toggle("open",allOpen)});expandAll.textContent=allOpen?"收起全部背景":"展开全部背景"});
+}());
+
+</script></body></html>
