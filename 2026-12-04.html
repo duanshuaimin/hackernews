@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)"><link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"><title>Hacker News 每日报告 · 2026.12.04</title><style>
+:root{color-scheme:light dark;--paper:#f4f1ea;--raised:#fbfaf6;--ink:#17191b;--muted:#64645f;--faint:#918f87;--rule:#d8d3c8;--rule2:#aaa49a;--orange:#ff5a1f;--orange2:#c53b0d;--blue:#173a5e;--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#111315;--raised:#191c1f;--ink:#f1eee7;--muted:#b6b3ab;--faint:#85837e;--rule:#34383a;--rule2:#5c6062;--orange:#ff6b35;--orange2:#ff895d;--blue:#9ec9ed}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit}.page{width:min(1240px,calc(100% - 40px));margin:auto;padding:34px 0 80px}.dateline{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:5px solid var(--ink);border-bottom:1px solid var(--rule2);padding:12px 0 14px;color:var(--muted);font-size:13px;letter-spacing:.02em}.issue{font-weight:700;color:var(--ink)}.snapshot{display:inline-flex;align-items:center;gap:8px}.snapshot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:38px;padding:54px 0 48px;border-bottom:1px solid var(--rule2)}.lead h1{max-width:760px;margin:0;font-family:var(--serif);font-size:clamp(43px,6.5vw,84px);line-height:1.03;letter-spacing:-.055em;text-wrap:balance}.lead h1 em{color:var(--orange);font-style:normal}.dek{align-self:end;margin:0 0 4px;color:var(--muted);font-size:16px;line-height:1.85}.dek strong{color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule)}.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{border:1px solid var(--rule2);background:transparent;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s,color .2s,border-color .2s}.filter:hover{border-color:var(--ink)}.filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.expand-all{border:0;background:transparent;color:var(--orange2);cursor:pointer;padding:8px 0;font-size:13px;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:34px}.rail{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.rail-label{display:block;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.12em;margin-bottom:15px}.toc{margin:0;padding:0;list-style:none}.toc li{border-top:1px solid var(--rule)}.toc li:last-child{border-bottom:1px solid var(--rule)}.toc a{display:grid;grid-template-columns:24px 1fr;gap:8px;color:var(--muted);text-decoration:none;padding:8px 0;font-size:11px;line-height:1.35}.toc a:hover{color:var(--orange2)}.toc .n{font-weight:800;color:var(--orange2);font-variant-numeric:tabular-nums}.mobile-toc{display:none;border-bottom:1px solid var(--rule);padding:12px 0}.mobile-toc label{display:block;margin-bottom:7px;color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.08em}.mobile-toc select{width:100%;min-height:42px;border:1px solid var(--rule2);border-radius:6px;background:var(--raised);color:var(--ink);padding:8px 10px;font:600 13px/1.3 var(--sans)}.stories{min-width:0}
+.story{scroll-margin-top:20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding:29px 0 35px}.story[hidden]{display:none}.rank{font-family:var(--serif);font-size:47px;line-height:.95;color:var(--orange);font-variant-numeric:tabular-nums}.story-main{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:11px;color:var(--muted);font-size:12px}.domain{font-weight:700;color:var(--blue)}.domain a,.source-link{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}.domain a:hover,.source-link:hover{color:var(--orange2)}.tag{border-left:1px solid var(--rule2);padding-left:12px}.score{margin-left:auto;font-variant-numeric:tabular-nums}.story h2{margin:0;max-width:880px;font-family:var(--serif);font-size:clamp(25px,3vw,37px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}.story h2 a{color:inherit;text-decoration:none}.story h2 a:hover{color:var(--orange2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.summary{margin:15px 0 0;max-width:900px;color:var(--muted);font-size:15px;line-height:1.85}
+.take{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;margin-top:19px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.take-label{padding-top:2px;color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:.08em}.take p{margin:0;font-size:15px;line-height:1.82}.details{margin-top:5px}.details-toggle{width:100%;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:13px 0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:13px}.details-toggle:after{content:"+";margin-left:auto;font-size:20px;font-weight:400;line-height:1}.details-toggle[aria-expanded="true"]:after{content:"−"}.details-panel{display:none;grid-template-columns:1fr 1fr;gap:32px;padding:22px 0 5px}.details-panel.open{display:grid}.detail-block h3{margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:.08em}.detail-block p{margin:0;font-size:14px;line-height:1.78}
+.closing{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-top:5px solid var(--ink);padding-top:20px;margin-top:22px;color:var(--muted);font-size:12px;line-height:1.65}.closing strong{color:var(--ink)}.backtop{color:var(--orange2);text-decoration:none;font-weight:700}.empty{display:none;padding:50px 0;color:var(--muted);border-top:2px solid var(--ink)}.empty.show{display:block}:focus-visible{outline:3px solid color-mix(in srgb,var(--orange) 55%,transparent);outline-offset:3px}
+@media(max-width:850px){.page{width:min(100% - 28px,760px);padding-top:22px}.lead{grid-template-columns:1fr;gap:24px;padding:40px 0 34px}.dek{max-width:620px}.layout{grid-template-columns:1fr;gap:0;padding-top:20px}.rail{display:none}.mobile-toc{display:block}.story{grid-template-columns:50px minmax(0,1fr);gap:16px}.rank{font-size:35px}}
+@media(max-width:580px){.page{width:min(100% - 22px,520px);padding-bottom:46px}.dateline{align-items:flex-start;font-size:11px}.snapshot{text-align:right}.lead{padding-top:32px}.lead h1{font-size:clamp(40px,15vw,60px)}.controls{grid-template-columns:1fr;gap:10px}.filters{display:grid;grid-template-columns:repeat(2,1fr)}.filter{padding:8px 7px}.expand-all{justify-self:start}.story{grid-template-columns:1fr;gap:7px;padding:25px 0 31px}.rank{font-size:28px}.score{margin-left:0;width:100%}.tag{border-left:0;padding-left:0}.story h2{font-size:26px}.take{grid-template-columns:1fr;gap:7px}.details-panel.open{grid-template-columns:1fr;gap:21px}.closing{grid-template-columns:1fr}.backtop{justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main class="page" id="top">
+<header class="dateline"><span class="issue">2026.12.04 · 星期五 · 第 59 期</span><span class="snapshot">08:12 PST 首页快照 · 第 59 期 · 30 条 · 分数与评论数为快照瞬间值，打开原帖时可能已变化</span></header>
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Chrome 停信 P-256，<em>后量子迁移</em>进入倒计时</h1><p class="dek"><strong>本期为 2026 年 12 月 4 日（星期五）08:12 PST 首页快照，第 59 期，共 30 条。</strong>今日三条主线：其一，后量子密码周继续发酵——第 8 条 Chrome 宣布 2027 年 3 月 15 日起停信 P-256 CA 密钥（413 分），第 18 条 Cloudflare 把全面后量子化从 2029 年提前到 2027 年（892 分），第 20 条 Tailscale v1.106 上线混合后量子密钥交换（482 分），第 1 条检测工具 Got PQC？与第 3 条 eMudhra「d=4 私钥」丑闻幕后同日上榜。其二，开源模型日：第 24 条 Qwen4-35B-A3B（871 分）、第 28 条欧洲全开放模型 Prelude 9B（940 分）、第 22 条 MiniMax-M4（546 分）同日发布，第 13 条用「滞后天数」量化开源与闭源的差距（756 分、594 条评论为本期最多）。其三，AI 与工作：第 17 条辞职用 AI 造产品的五个月手记（761 分）、第 23 条「智识债」、第 21 条工时之问与第 10 条「避免尴尬正变得越来越贵」构成一组对照。本期最高分是第 14 条 Rex 终端全面开放（994 分）。本期按快照顺序呈现，每条附摘要、简析、关键事实与社区观点；未直读原文的条目已在条目内如实标注口径。</p>
+<nav class="controls" aria-label="报告筛选"><div class="filters" role="group" aria-label="按主题筛选"><button class="filter" type="button" data-filter="all" aria-pressed="true">全部 30</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="filter" type="button" data-filter="dev" aria-pressed="false">开发工具</button><button class="filter" type="button" data-filter="hardware" aria-pressed="false">硬件与芯片</button><button class="filter" type="button" data-filter="security" aria-pressed="false">隐私与安全</button><button class="filter" type="button" data-filter="science" aria-pressed="false">科学</button><button class="filter" type="button" data-filter="business" aria-pressed="false">商业与历史</button><button class="filter" type="button" data-filter="current" aria-pressed="false">时事</button><button class="filter" type="button" data-filter="culture" aria-pressed="false">文化与生活</button></div><button class="expand-all" type="button" id="expandAll">展开全部背景</button></nav>
+<div class="mobile-toc"><label for="mobileToc">目录跳转 · 30 条</label><select id="mobileToc"><option value="">选择新闻条目</option></select></div><div class="layout"><aside class="rail" aria-label="本期目录"><span class="rail-label">CONTENTS · 30</span><ol class="toc" id="toc"></ol></aside><section class="stories" id="stories" aria-label="今日话题"></section></div>
+<footer class="closing"><div><strong>来源说明</strong><br>本期为 2026 年 12 月 4 日（星期五）Hacker News 首页快照（08:12 PST，抓取标注 16:12 UTC），第 59 期，共 30 条；全部排名、标题、来源、分数与评论数均取自该时刻经官方 Firebase API 抓取的首页快照，不增删、不调换顺序，分数与评论数为快照当时数字，打开原帖时可能已变化。当日最高分是第 14 条 Rex 向所有人开放（994 分），最多评论是第 13 条开源权重模型滞后量化（594 条）。关联提示：第 18 条与昨日第 58 期第 2 条为同一链接（Cloudflare 后量子博文），两日分数由 404 分升至 892 分；第 1、3、8、18、20 条同属本周后量子密码学事件链；第 13、15、22、24、28 条同属本期开源模型主题。口径标注：30 条中 26 条已直读原文；未直读三条为第 4 条（Reddit 原帖被策略拦截）、第 11 条（Guardian 原文被策略拦截）、第 20 条（Tailscale 官方博文抓取失败），三者均以多家二手来源交叉核实；第 1 条为工具站（本身无正文，已直读全部可见内容）；第 9 条 Bluesky 原帖图表未抓到，数字以美联储 DFA 数据佐证、不等同于原帖数字。讨论页口径：第 2、5、6、9、10、11、19、21、23、28、29、30 条讨论页未直读；第 16 条只抓到标题头无评论正文；第 17 条通过搜索评论摘录了解；第 20 条通过 hn-tldr 评论摘要了解；其余已直读。各条「社区观点」为概括、非逐字引用的评论原话；HN 讨论链接由快照条目 ID 生成。</div><a class="backtop" href="#top">返回顶部 ↑</a></footer>
+<script>
+(function(){
+var data=
+[
+ {
+  "c": "security",
+  "site": "gotpqc.com",
+  "url": "https://www.gotpqc.com",
+  "hn": "https://news.ycombinator.com/item?id=50759568",
+  "tag": "安全 · 后量子密码",
+  "score": "156 分 · 86 评论",
+  "title": "Got PQC？——一键检测你的网站是否已用上后量子加密",
+  "summary": "在线检测工具：输入域名即可检查该站点的 TLS 是否协商了后量子密钥交换（PQC）。它正值 Chrome 宣布 2027 年 3 月停信 P-256 CA 密钥、NSA 敦促加速迁移至 PQC 的同一周上线，页面极简，并附 HAProxy 开启混合 PQC 的指引。",
+  "take": "本周 PQC 话题集中爆发（Chrome 公告、NSA 建议、Cloudflare 提前至 2027 年全面 PQC、Tailscale 1.106 加入混合密钥交换），「你的网站到底有没有 PQC」成了最直接的问题，这个一键检测站恰好踩中需求。它本身没有文章内容，就是个工具；其价值在于把抽象的迁移压力变成可验证的结果。值得注意的是，社区有人质疑它疑似 HAProxy 所有（站内只链了 HAProxy 教程），可信度与中立性存疑。与第 3、8、18、20 条同属本周后量子主线。",
+  "fact": "每个域名每 30 分钟只能复查一次；未启用 PQC 时提示「用 HAProxy 开启」；检测对象是 TLS 1.3 混合密钥交换，主流为 X25519MLKEM768（经典 X25519 + NIST 标准 ML-KEM-768）；HAProxy 官方博客（12 月 3 日更新）称 HAProxy Enterprise 3.2+ 与 Community 3.3+ 已原生支持混合 PQC，需 TLS 1.3；NIST 于 2024 年 8 月正式发布首批 PQC 标准（ML-KEM、ML-DSA、SLH-DSA、FN-DSA）；社区实测：GitHub 未通过检测；Chase、花旗未通过，Capital One、美国银行通过；example.com 已通过。",
+  "watch": "（1）不少人等 Let's Encrypt 的 ML-DSA/MTC 证书，认为个人站长真正缺的是免费易用的签发端；（2）质疑「恐慌营销」：普通网站并非「先存后破」的高价值目标，不必人人追逐 PQC；物联网等存量硬件更难办，有人认为高频轮换 ECC 密钥才是现实答案；（3）叙事框架之争：有人认为当前更像是 ECC（特指 P-256）出了问题，而非量子计算机突破，把一切都说成「PQC」会误导公众甚至政策制定者；（4）功能建议：应支持检查证书本身、支持 GET 参数分享结果、应有纯浏览器端检测以便查内网。"
+ },
+ {
+  "c": "hardware",
+  "site": "righto.com",
+  "url": "https://www.righto.com/2017/08/inside-fake-ram-chip-i-found-something.html",
+  "hn": "https://news.ycombinator.com/item?id=50746915",
+  "tag": "硬件 · 芯片逆向",
+  "score": "42 分 · 5 评论",
+  "title": "拆解一颗老 RAM 芯片，发现里面竟是冒牌的其他裸片（2017）",
+  "summary": "Ken Shirriff 研究 Project 54/74 项目的一张「74LS189 RAM 芯片」裸片照片时发现处处不对：没有存储单元阵列、电源引脚位置错误、晶体管是 CMOS 而非 TTL，最终通过 R-2R 电阻梯网络与 ROM 中的正弦波查表认出，这根本不是 RAM，而是一颗 DTMF（双音多频）电话拨号芯片被人重新打标冒充的。",
+  "take": "这是一篇 2017 年的经典芯片逆向文章被重新顶上首页。它的魅力在于纯粹靠读硅片版图破案：从电源引脚间距、晶体管形态、电阻网络、ROM 译码方式一路推理到拨号音生成原理，展示了「看懂芯片」的硬核功底。对今天的读者，它也提醒了一件事：假芯片不是新问题，连 1970 年代的老芯片都有人拿完全无关的裸片重新封装打标出售。",
+  "fact": "被仿冒对象 74LS189 是 1976 年的早期 RAM，仅 64 位（16 个 4 位字）；对比的 Intel 3101（1969 年，Intel 首款产品）裸片上有规整的 16 行 × 4 列存储单元阵列；破绽之一：7400 系列电源与地通常在对角，而该裸片电源与地仅相隔 5 个引脚位，晶体管也是体积更小的 CMOS 而非双极型；关键线索：裸片中央两组 R-2R 电阻梯网络构成两个 4 位 DAC，配两块约 24 个 4 位字的 ROM，读出的数据拼成失真正弦波；ROM 地址由线性反馈移位寄存器（LFSR）而非二进制计数器生成；最终鉴定：Mostek MK5085 系列 DTMF 拨号芯片（MK5085 于 1975 年推出）；作者推断具体实现更接近 MK5089 设计；结论：封装上印着 Texas Instruments 74LS189 的芯片，内里是一颗毫不相干的 DTMF 芯片，属于重新打标的假货。",
+  "watch": "讨论页未直读，无社区观点可概括。"
+ },
+ {
+  "c": "security",
+  "site": "blog.hboeck.de",
+  "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+  "hn": "https://news.ycombinator.com/item?id=50758376",
+  "tag": "安全 · WebPKI 丑闻",
+  "score": "267 分 · 46 评论",
+  "title": "我差一点就发现了 eMudhra 的 d=4 私钥",
+  "summary": "密码学工具 badkeys 作者 Hanno Böck 回顾：2025 年 11 月就有人提议扫描「私钥数值很小的椭圆曲线密钥」，他手里甚至已有 d≤16 的测试密钥和全套 CCADB 证书库，离发现 eMudhra 事件只差把密钥加入封禁列表并跑一次定时任务；但他想追求更优雅的算法检测而搁置了，最终是另一位研究者「Wayne」用 Google 的 paranoid_crypto 工具在 2026 年 10 月 17 日发现了该漏洞。",
+  "take": "这是 10 月份 WebPKI 最大丑闻的幕后故事：印度 CA eMudhra 多张签发证书的 ECDSA P-384 私钥小到能装进一个字节，其中一个就是数字 4，任何人都能从公开证书反推私钥、签发任意受信证书。文章的看点不是漏洞本身（原理极其简单），而是「差一点就发现」的三重巧合：badkeys 的 issue、39C3 上与 Nadia Henniger 讨论的 Pollard's Kangaroo 算法、以及他曾审阅过却错过关键检测项的 paranoid_crypto。它也顺带揭示了一个讽刺的插曲：为找 ECDSA 小 d 而去研究 RSA，却先发现了 CompleteFTP 生成的 RSA 私钥 d=65537。",
+  "fact": "受影响的是 eMudhra 多张签发证书的 ECDSA 私钥（曲线 p384r1），私钥 d 是个位数级小整数：其一为 4，其余均可装进单个字节（如 56、115）；共 8 个密钥受影响；2025 年 11 月，Theo Buehler 在 badkeys 提交 issue 提议检测小私钥椭圆曲线密钥；作者当时已写好生成 d≤16 常用曲线密钥的脚本，等于已把受影响私钥之一存在笔记本上；2025 年 12 月 39C3 期间，Nadia Henniger 建议用 Pollard's Kangaroo（或 Baby Step Giant Step）算法检测；实际发现者「Wayne」于 2026 年 10 月 17 日联系作者，随后用 paranoid_crypto 扫描 CCADB 证书，立即命中 eMudhra 证书并上报浏览器根证书项目；Chrome 随即通过 CRLSet 屏蔽相关密钥；事后补救：事件公开后作者已把全部单字节小 d 椭圆曲线密钥加入 badkeys 封禁列表；boringssl 测试向量中甚至有 P-384 的 d=2、d=3 密钥，离 d=4 仅一步之遥。",
+  "watch": "（1）事故根因据 eMudhra 向 Mozilla 提交的报告（bug 2083449 评论 82）：2025 年 4 月一次密钥导出仪式上，一次性 Python 脚本在 HSM 外读取私钥时把值截断为首字节，重新生成的密钥对象被用于签发 CSR，此举本身也违反了其 CPS 规定；8 个密钥中仅 1 个是 d=4，其余都是单字节截断值；（2）大量调侃 xkcd 221 号漫画（「随机数取 4」），有人猜测是否开发者照着漫画开玩笑写进生产，但更多人认为就是低级失误，eMudhra 事后退出 CA 业务被认为理所当然；（3）技术讨论：有人用通俗例子解释 Baby Step Giant Step 算法；作者本人现身回复称目前 badkeys 用暴力枚举封禁列表覆盖 8 位值，BSGS 可做到 16 位，32 位则太慢；（4）对标题的争议：一部分人认为「差点发现」的叙事有自我标榜之嫌，另一部分人认为作者恰是专攻此类问题却仍错过，这反差本身就是文章的价值。"
+ },
+ {
+  "c": "ai business",
+  "site": "reddit.com",
+  "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+  "hn": "https://news.ycombinator.com/item?id=50760520",
+  "tag": "AI · 云账单",
+  "score": "291 分 · 130 评论",
+  "title": "Google 把我送去了催收：20 分钟的 AI 提醒晚了 10 小时，账单 7.6 万美元",
+  "summary": "一位用户在 Reddit 发帖称，GCP 上一个失控的 AI 任务一夜烧出约 7.6 万美元账单，他设置的「20 分钟」预算提醒晚了约 10 小时才触发，欠款最终被 Google 送交催收机构。这是近几个月 GCP 天价账单系列事件的最新一例。注：Reddit 原帖被策略拦截未直读，依据 HN 讨论页（镜像站）与多家同类事件报道交叉整理；标题数字以外的细节未经独立证实。",
+  "take": "标题的三个数字就是全部冲击力：20 分钟的提醒、10 小时的延迟、7.6 万美元的账单，外加「被送催收」这个罕见的结局。它再次暴露了 GCP 计费体系的结构性问题——预算提醒只是基于滞后数小时的账单数据的邮件通知，不是硬上限；AI API 按 token 计费、失控循环可在无人值守时段高速烧钱。值得注意的是，HN 评论中有人质疑原帖行文像 LLM 生成、细节含糊，真实性尚未得到独立证实，阅读时应把「个案陈述」与「机制问题」分开看。",
+  "fact": "标题陈述：GCP 的 20 分钟 AI 预算提醒晚了约 10 小时才触发；账单约 76,000 美元；发帖人称已被送交催收（collections）；发帖人为 Reddit 用户 sheep1165，HN 帖由其转载；背景机制（据 HN 评论与公开资料）：GCP 预算提醒只发通知、不设上限；计费数据存在数小时滞后，评论中提到「标准 32 小时账单传播窗口」的说法；同类事件并非孤例：2026 年 5 月 The Register 曾报道多起 Gemini API 密钥被盗用导致数万美元账单、Google 自动把消费上限提到 10 万美元的案例；10 月也有用户因泄露的 Gemini 密钥被送催收（金额仅 64.39 美元）。",
+  "watch": "（1）共识是「提醒 ≠ 上限」：预算提醒基于滞后的账单数据，Pub/Sub 自动停用计费的方案同样受制于同一延迟；真正有效的是硬性配额（调低模型每分钟请求/token 上限）和自己在应用侧做的用量计数器与日限额；（2）不少人质疑原帖真实性：行文被指像 LLM 润色过的「诉苦长文」，有评论追问「到底烧在什么服务上」，并提醒不要轻信未经证实的个案；（3）同情与行动建议并存：有人建议金额已够请律师咨询；也有人认为用户应对自己的消费负责；（4）情绪化的一端：有评论称「这类恐怖故事只听说 Google 有」，主张远离 GCP；也有人反讽「这事能上 HN 首页才会被处理」。"
+ },
+ {
+  "c": "dev",
+  "site": "timdbg.com",
+  "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+  "hn": "https://news.ycombinator.com/item?id=50758542",
+  "tag": "开发工具 · 操作系统",
+  "score": "200 分 · 94 评论",
+  "title": "一个没有线程的操作系统：Actor 模型",
+  "summary": "作者用 Rust 从零编写自己的操作系统 DbgOS，本篇讲并发设计：彻底抛弃线程，整个系统以 Actor 模型组织——每个 Actor 独立运行、拥有邮箱、只通过消息通信、绝不共享可写内存，由此换来无锁、无抢占、无重入，以及任意模块热替换而不丢失状态的能力。",
+  "take": "这是一篇「故意做反常识选择」的系统设计笔记：Actor 模型源自 1973 年 Hewitt 等人的论文、因 Erlang 而出名，但把它推到操作系统内核层面、连线程和进程的概念都取消，是很少见的尝试。作者算了一笔现实的账——他 Windows 桌面上有 1 万多个线程、Linux 服务器 8500 个，空闲线程每个占 30–70KB，光待机就吃掉约 500MB 内存——以此论证线程模型的浪费。最吸引人的结论是热替换：因为状态全部由带 Schema 元数据的类型承载，换掉 UI Actor 或显卡驱动都无需重启；配合 LLM 写代码，可在不丢失复现 bug 的现场状态下快速迭代修复。",
+  "fact": "Actor 模型源自 1973 年 Carl Hewitt、Peter Bishop、Richard Steiger 的论文；Erlang 是最著名的实践者，但其设计者并非直接援引该论文；DbgOS 的四条硬性规则：模块无可写段（加载器强制）；永不阻塞（内核与 SDK 函数均不阻塞）；单个 Actor 实例同一时刻只处理一条消息；单个消息处理必须在有限小时间窗内跑完，超时由内核杀死实例；由此得到的性质：无抢占（无需保存/恢复执行上下文）、无重入、无可写内存共享、没有锁原语；代价是 CPU 密集型工作须手工拆成可暂停恢复的异步代码（作者称之为「手动栈管理」）；线程开销数据：作者 Windows 桌面超过 10,000 个线程、Linux 服务器 8,500 个；空闲线程约 30–70KB，按 10,000 线程 × 50KB 估算约 500MB；1999 年 Dan Kegel 提出 C10K 问题正是针对「一连接一线程」的浪费；热替换已实现：可更换 UI Actor、显卡驱动、存储驱动或应用而无需重启；模块以 ELF 文件 + 类型元数据组织，数据迁移靠 Schema 元数据逐层遍历转换。",
+  "watch": "讨论页未直读，无社区观点可概括。"
+ },
+ {
+  "c": "dev",
+  "site": "tarides.com",
+  "url": "https://tarides.com/blog/2026-11-26-wax/",
+  "hn": "https://news.ycombinator.com/item?id=50761885",
+  "tag": "开发工具 · WebAssembly",
+  "score": "17 分 · 2 评论",
+  "title": "Wax：一种更友好的 WebAssembly 手写语法",
+  "summary": "Tarides 介绍了 Wax——一种 Rust 风格的 WebAssembly 手写语法及配套 OCaml 工具链，可在 Wax、WAT 文本格式与 wasm 二进制之间任意双向转换，且编译结果与手写 WAT 逐字节相同。它诞生于 wasm_of_ocaml 项目近 27,000 行手写 WAT 运行时的维护之痛。",
+  "take": "WAT 从来是为「机器打印、人来检查」设计的，没人应该手写 2.7 万行 S 表达式。Wax 的卖点不是抽象，而是「零抽象」：每个结构一一对应一条 Wasm 指令或类型，所写即所运行，连反编译回来的指令流都保持一致（可加 --faithful 做到逐指令还原）。对普通开发者这只是小众工具，但对需要精确控制指令选择的手写运行时（如 OCaml 编译器后端）来说，它把不可维护的手写汇编变成了带类型检查、格式化、LSP 支持的正常语言。",
+  "fact": "背景：wasm_of_ocaml（OCaml→WebAssembly 编译器）的运行时是近 27,000 行手写 WAT，分布在约 50 个 .wat 文件中，涵盖字符串、多态比较、哈希、序列化与 effect handler 等原语；示例：两数相加函数在 Wax 中是 7 行 Rust 风格代码，编译后与手写版逐字节相同（7 字节：00 20 00 20 01 6a 0b）；反编译是核心工程：480 行 WAT 可反编译为约 320 行更易读的 Wax；往返编译后指令流顺序不变，仅名称与编号可能变化；默认模式会做少量等价规整，--faithful 模式关闭规整以保证逐指令还原，每夜 fuzz 保证该性质；工具链：单一二进制，支持编译、反编译、格式化（原地重写 .wax/.wat）、类型检查（wax check）、条件编译、source map；VS Code 扩展（工具链本身编译为 Wasm 在编辑器内运行）、Neovim/Emacs 通过 tree-sitter 高亮 + wax lsp 获得诊断与补全；状态：Wax 当前为 0.3 版；wasm_of_ocaml 的 CI 已对全部运行时 .wat 文件跑 Wax 做类型检查与 lint，完整迁移后运行时预计从近 27,000 行缩至约 21,000 行；代码 Apache-2.0 开源，安装方式为 opam install wax 或 npm install -g @wax-wasm/wax，另有浏览器内 playground。",
+  "watch": "讨论页未直读（仅 2 条评论），无社区观点可概括。"
+ },
+ {
+  "c": "security",
+  "site": "melurna.com",
+  "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+  "hn": "https://news.ycombinator.com/item?id=50759957",
+  "tag": "隐私与安全 · 数据分享",
+  "score": "237 分 · 77 评论",
+  "title": "美国银行正把社保号分享给广告巨头 Reddit 与 X",
+  "summary": "网络安全公司 Melurna 的研究发现，过去两个月测试的 8 家美国银行/信用社中，有 1 家在用户填写开户申请时把姓名、邮箱和社保号（SSN）的哈希发给 X（原 Twitter），另 7 家把邮箱、电话、SSN、驾照号、护照号、军人身份证号等哈希发给 Reddit——而且全部发生在用户点击「提交」之前。",
+  "take": "这篇研究的冲击力在于两个反常识点：第一，「还没提交」不等于「还没发送」，表单在填写过程中就已通过广告像素（X Pixel、Reddit 转化追踪）把数据发出；第二，「哈希过」不等于「匿名」，SHA-256 是确定性哈希，平台拿自己已有的邮箱/SSN 库一比对即可认出你本人。更刺眼的是对象是银行——用户在最信任的金融机构的页面上输入一生不变的社保号，却被实时分享给广告平台。Melurna 未点名全部银行（TechCrunch 披露了其中两家），监管层面 FTC 早在 2024 年 7 月就发文指出哈希仍可识别用户。",
+  "fact": "研究方：Melurna 的 Sam Jadali 与 Subham Chatterjee，2026 年 12 月 3 日发布，测试覆盖过去两个月内 8 家美国银行/信用社的在线开户申请，且均未实际提交；1 家银行：浏览器向 analytics.twitter.com 发送了名、姓、邮箱地址与 SSN 的哈希值；另 7 家：接收方为 Reddit 主机 alb.reddit.com，发送的哈希涵盖邮箱、电话、SSN、驾照号、护照号和/或军人身份证号；个别申请中还包括用于首笔存款的已有银行账号与路由号；哈希可识别的原因：SHA-256 对同一输入永远产生同一 64 位十六进制字符串，平台用自己已有的标识库哈希比对即可匹配，无需还原原文；FTC 技术办公室 2024 年 7 月帖子《No, hashing still doesn't make your data anonymous》持相同立场；SSN 仅约 10 亿种可能，暴力枚举哈希全集完全可行；后续：研究者通知了 8 家银行，仅 1 家移除了相关代码；TechCrunch 独家核实并点名两家——宾州 Northwest Bank（150 多家分行，曾在为期 8 周的新客获客活动中向 Reddit 分享数据，事后已暂停）与 CIT Bank（First Citizens 旗下，总资产超 1000 亿美元，10 月下旬被告知向 X 及分析公司 Acoustic 分享数据，截至发稿未回复）。",
+  "watch": "（1）技术派算账：枚举全部 10 亿个 SSN 的 SHA-256 在现代 CPU 上约 2 分钟即可完成，「哈希脱敏」在 SSN 面前形同虚设；且多数人用 Gmail，平台只需对公开用户名做彩虹表；（2）追问动机：银行为什么要把数据给 X/Reddit？是否广告平台在为此付费？以及 Melurna 为何不公开全部 8 家银行的名字（「我想知道我的银行在不在其中」）；（3）监管呼声：多人提到 GDPR 能阻止此类后端数据滥用；有人主张禁止银行网站使用第三方脚本，分析需求应在服务端完成、可审计；（4）悲观论调：2017 年 Equifax 与 2024 年 National Public Data 泄露后，约 80% 美国人的 SSN 早已外泄；还有人认为 10 位手机号才是如今真正的永久追踪标识。"
+ },
+ {
+  "c": "security",
+  "site": "blog.google",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "hn": "https://news.ycombinator.com/item?id=50756729",
+  "tag": "安全 · 后量子密码",
+  "score": "413 分 · 221 评论",
+  "title": "Chrome 如何守护 HTTPS 连接安全",
+  "summary": "Chrome 安全团队宣布：自 2027 年 3 月 15 日起，Chrome 将不再信任使用 ECDSA P-256（secp256r1）密钥的证书颁发机构（CA）密钥，证书链中含有此类 CA 的网站须换发新证书，否则访问者将看到整页警告；同时敦促站长把自身服务器密钥迁离 P-256、采用混合 ML-KEM 密钥协商（X25519MLKEM768），并预告明年初支持 Merkle Tree Certificates（MTC）以实现后量子认证。",
+  "take": "这是本周 PQC 风暴的核心公告，也是第 1 条「Got PQC?」工具登上首页的直接背景。时间窗口异常激进——距今仅约 3 个月，且针对的是 CA 根/中间证书而非站点的叶子证书，影响面极大（据证书透明日志分析，11 月新签发的 6.293 亿张 TLS 证书中有 1.732 亿张、约 27.5% 由 P-256 CA 签发）。公告措辞克制、未解释原因，但与同日 NSA 敦促立即加速 PQC 迁移、以及 Bruce Schneier 援引可靠消息称「ECC P-256 已被攻破」相互印证，社区的解读焦点全在「到底破了什么、破到什么程度」，而官方至今没有给出细节。",
+  "fact": "截止日期：2027 年 3 月 15 日起，Chrome 拟停止信任 ECDSA P-256（secp256r1）CA 密钥；此后访问证书链含 P-256 CA 的网站将显示整页插页警告（full-page interstitial）；应对要求：网站须从不使用 P-256 密钥的 CA 获取新证书，理想情况是 CNSA 1.0 合规的 CA；Google 称已与所有受影响的 CA 沟通过；额外建议：站长应把自身服务器密钥也迁离 ECDSA P-256，并采用混合 ML-KEM 密钥协商 X25519MLKEM768；后量子认证：完整迁移需要 Merkle Tree Certificates（MTC）支持；Chrome 将支持 MTC，正与 CA 合作确保明年很早可用，互操作测试已在进行，多数主流浏览器也已宣布支持 MTC；文章发布于 2026 年 12 月 3 日（Google 安全博客），称 Chrome 推进 PQC 已超过十年，此次是「以更快速度推动生态迁移」。",
+  "watch": "（1）最大争议是 Schneier 的爆料：「ECC P-256 已被攻破」，但密码学语境下的「攻破」指攻击效率优于目标安全等级，未必实际可行；社区猜测有效安全位数可能从 128 位降至 64 位左右（也有猜 200 位降幅、降至 56 位的），P-384 则可能仍保留可接受的安全边际；（2）普遍不满官方语焉不详：「如果 P-256 破了就直说，如果 P-384 还安全也直说；含糊其辞对防御者毫无帮助，只有攻击者受益」；（3）为什么只点名 P-256、不提 Curve25519/secp256k1：有解释称 secp256k1 本就被禁止用于 TLS 与浏览器信任的 CA 证书，且一旦点名将直接冲击加密货币市场；另有人指出 X25519MLKEM768 的安全性可能实际依赖 ML-KEM 一半，不能据此推断 X25519 未受影响；（4）对 NSA 立场的怀疑：NSA 过去反对混合算法、如今放行，引发「是否在 PQC 中留有后门」的猜测；也有人认为优先级变了——先加速脱离已破的 ECC 比坚持纯 PQC 更重要；（5）实操层面：3 个月窗口被认为异常激进；有人指出这「实质上等于全面禁用中间 CA」，并追问 Chrome 各版本、平台与企业策略的覆盖范围（公告未说明）。"
+ },
+ {
+  "c": "business current",
+  "site": "bsky.app",
+  "url": "https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j",
+  "hn": "https://news.ycombinator.com/item?id=50761388",
+  "tag": "商业 · 财富分配",
+  "score": "161 分 · 79 评论",
+  "title": "美国最富 0.01% 的人占有的财富份额创历史新高",
+  "summary": "前财政部顾问、MSNBC 撰稿人 Steve Rattner 在 Bluesky 发布图表称，美国最富有的 0.01% 人群如今占有的国民财富份额达到美国历史最高水平。帖子发布当天即登上 HN 首页，延续了他 11 月关于财富不平等的一系列病毒式传播图表。注：原帖图表本次未抓到，数字部分依据美联储 DFA 官方数据佐证，不等同于原帖数字。",
+  "take": "这一帖子的背景是美联储 2026 年 9 月 18 日发布的最新家庭财富分布数据（DFA）：2026 年第二季度，最富 1% 家庭持有全美 32.5% 的家庭净财富，为美联储自 1989 年有记录以来的最高值，而底层一半家庭仅持有 2.3%。Rattner 近期持续用这类图表制造舆论冲击——11 月 19 日他关于 Anthropic 上市员工财富超过全美底层三分之一家庭（约 4500 万户）的图表已 viral 一次。值得关注的是，财富集中正从「1% vs 99%」的叙事进一步收窄到万分之一量级的极少数人，而 AI 上市潮（Anthropic、SpaceX 等）正在加速这一进程；但也要注意，0.01% 的精确份额依赖税收数据的估算方法，不同口径结果差异不小。",
+  "fact": "美联储 DFA 数据（2026 年 Q2）：最富 1% 持有 32.5% 的家庭净财富，为 1989 年有记录以来最高；底层 50% 持有 2.3%；2022 年底至 2026 年中，美国家庭新增财富约 52 万亿美元，其中最富 1% 拿走约 40%（+20.5 万亿美元），底层一半仅拿走 1.6%（+0.8 万亿美元）；美联储 DFA（2026 年 Q1）：最富 0.1% 持有 14.4%（25.07 万亿美元）；全美家庭净财富总额约 174.01 万亿美元；Rattner 此前图表（2026-11-19）：Anthropic 约 5300 名创始人和员工在上市首日收盘时合计财富约 4330 亿美元，超过全美底层三分之一家庭（约 4500 万户）的 4320 亿美元；原帖图表中 0.01% 的具体份额数字本次抓取未捕获到，上述数字为美联储官方数据的佐证，不等同于原帖数字。",
+  "watch": "讨论页未直读（限流 429）。原帖 Bluesky 下可见回复要点：有人认为根源在税法改革，不平等是税收政策的下游结果；有回复主张政治目标应聚焦于打破最顶层约 26000 人（该数字为回复原话，所指口径未核实）；有人质疑民主党自 1980 年以来是否通过过任何实质损害顶层 5%/1%/0.01% 利益、或持续提高底层 80% 财富占比的立法。"
+ },
+ {
+  "c": "culture",
+  "site": "tornikeo.com",
+  "url": "https://tornikeo.com/avoiding-embarrassment/",
+  "hn": "https://news.ycombinator.com/item?id=50757548",
+  "tag": "文化 · 职业随笔",
+  "score": "300 分 · 192 评论",
+  "title": "避免尴尬正变得越来越贵",
+  "summary": "作者认为，过去几十年里聪明人选择技术/白领职业，很大程度上是买了一张「免于尴尬」的门票——不用推销、不用被拒绝、不用拿自己的钱冒险。但 AI 正在让这张门票变得昂贵：避免尴尬的代价，现在可能是失业。",
+  "take": "文章由 X 用户 @aporia9n 回复 Sarah Guo 的帖子引发，原帖指出「世界上大多数问题并不受智力限制」，而高智商的历史特权之一就是不用推销自己也能赚钱。作者把这个观察延伸成职业选择的隐性交易：多年苦读换来的不只是高薪，更是免于当面被拒、免于在人前显得愚蠢的安全感。值得关注的是，这篇文章把 AI 就业焦虑换了一个角度——威胁不只来自「AI 会不会取代智力劳动」，更来自「躲在屏幕后」这种职业策略本身正在失效；未来保值的能力恰恰是聪明人一直回避的东西：与人打交道、销售、处理 messy 的激励、在弄明白之前冒显得愚蠢的风险。这与 HN 上常见的「学编程就能安身」的叙事形成了直接对冲。与第 17、21 条同属本期「AI 与工作」主题。",
+  "fact": "文章发表于 2026 年 12 月 4 日，作者 Tornike Onoprishvili，起因是 @aporia9n 在 X 上回复 Sarah Guo 的帖子；原帖核心句：「历史上非常聪明的一大特权，就是不用推销自己、不用冒自己资本的风险、不用公开出丑，也能赚很多钱。」；作者列举 @aporia9n 帖子的三点延伸：在只奖励原始智力的环境（数学竞赛、名校、大厂）里长大的人，会高估经济中有多少部分是这样运转的；很多钱赚在「做什么从来不是难事，难的是愿不愿意做并承担后果」的地方；许多问题长期无解不是因为缺智力，而是现状对有能力改变的人有利（如伦敦住房短缺）；作者结论句：「避免尴尬曾经是技术职业的免费福利，现在它附带了失业的真实风险。」",
+  "watch": "讨论页未直读（限流 429），无社区观点可概括。"
+ },
+ {
+  "c": "ai business",
+  "site": "theguardian.com",
+  "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+  "hn": "https://news.ycombinator.com/item?id=50760716",
+  "tag": "AI · 资本市场",
+  "score": "86 分 · 58 评论",
+  "title": "OpenAI 收入目标落空的担忧引发科技股抛售",
+  "summary": "《华尔街日报》12 月 3 日晚报道称，OpenAI 截至 11 月底的年化收入约为 500 亿美元，与两个月前基本持平，比公司内部第四季度目标低近 20%，消息引发全球 AI 相关股票抛售，纳斯达克 100 期货一度下跌约 2%。注：Guardian 原文被策略拦截未直读，事实依据 WSJ 报道经多家二手转述交叉核实，各家核心数字一致。",
+  "take": "这是 2026 年 AI 叙事的关键转折信号之一：此前 OpenAI 的增长故事几乎未受质疑，而这次放缓被直接归因于新模型 GPT-6.2 上市反响平平，以及 Anthropic 在企业编码和生产力工具市场的持续蚕食。更值得关注的是数字背后的杠杆——OpenAI 到 2030 年已签下约 7500 亿美元的算力采购承诺，今年预计烧掉约 450 亿美元现金，同时还在推进一轮 200 亿美元、估值 1.25 万亿美元的融资并筹备 2027 年 IPO。收入一旦停滞，整个「AI 基建投资—OpenAI 支出—芯片与云厂商收入」的链条都会被重估，这正是英伟达、甲骨文、CoreWeave、存储芯片股集体大跌的原因。市场反应也显示出 2026 年 AI 交易的脆弱性：任何坏消息都会先抛售再说。",
+  "fact": "据《华尔街日报》引述知情人士：OpenAI 11 月底年化收入约 500 亿美元，与 9 月底基本持平，比内部 Q4 目标低近 20%；OpenAI 拒绝置评；增长自第三季度末以来停滞，部分原因是最新模型 GPT-6.2 上市表现平淡，消费者与企业客户支出增速未达预期；第三季度季度收入曾环比增长约 50% 至 100 亿美元；市场反应：纳斯达克 100 期货跌约 1.8%–2.2%，韩国 KOSPI 跌超 2%，日经跌 1.7%，软银在东京一度跌 10%；英伟达、AMD 跌约 4%–6%，CoreWeave、Nebius 跌约 8%，甲骨文跌约 7%，存储芯片 ETF 跌约 5%；OpenAI 到 2030 年的算力采购承诺约 7500 亿美元，今年预计现金消耗约 450 亿美元；正推进 200 亿美元融资（估值 1.25 万亿美元），IPO 已推迟至 2027 年；竞争背景：Anthropic 在企业软件开发与 AI 生产力工具领域持续抢占份额，2026 年 11 月 19 日刚以 ANT 代码在纳斯达克上市。",
+  "watch": "讨论页未直读（限流 429），无社区观点可概括。"
+ },
+ {
+  "c": "dev",
+  "site": "cleanyour.tv",
+  "url": "https://cleanyour.tv",
+  "hn": "https://news.ycombinator.com/item?id=50762368",
+  "tag": "开发工具 · 智能电视",
+  "score": "6 分 · 2 评论",
+  "title": "CleanYourTV：给 Android TV 与 Google TV 去广告、去臃肿",
+  "summary": "CleanYourTV 是一个开源项目，用 AI 编程助手通过 ADB 帮用户给 Android TV / Google TV 去广告、去臃肿预装，并换上干净的类 Apple TV 启动器；无需 root、不卸载任何东西，一条命令即可全部撤销。",
+  "take": "智能电视的广告化是近年普遍抱怨——开机广告、推荐行、厂商遥测越来越多，而 CleanYourTV 的走红方式本身就很能说明时代：它不提供一键工具，而是提供一份详尽的 PROMPT.md，让 Claude Code 等编程助手在同一 Wi-Fi 下通过 ADB 一步步操作，还附带大量安全检查与防变砖警告。这种「提示词即产品」的分发形式，加上 6.28 万 GitHub stars 和 145 个品牌、529 款机型的实测覆盖，说明它已从极客玩具变成了有真实用户基础的方案。值得关注的是它对风险的坦诚——文档明确记录过小米电视棒变砖、海尔主板触发工厂模式等事故，并要求先备份、再分小批量禁用，这在同类去臃肿项目中很少见。",
+  "fact": "GitHub 数据：62,800+ stars、8,300+ forks、440+ 贡献者；已实测 529 款电视、覆盖 145 个品牌；获 58 个国家的 595 篇媒体报道（TechCrunch、TechRadar、Tom's Guide、Mashable、Android Authority、XDA）；使用方式：电视端开启开发者选项与 Wi-Fi 调试，电脑端把 PROMPT.md 粘贴进 Claude Code 等可执行 shell 的编程助手，助手通过 ADB（5555 端口）连接电视操作；适用：小米、TCL、海信、索尼、一加、Realme、Nvidia Shield 等 Android TV / Google TV；不适用三星 Tizen、LG webOS、Fire TV（官网另有针对非安卓电视的远程关追踪指南）；安全机制：用 pm disable-user --user 0 禁用而非卸载系统包；操作前备份完整包列表并生成恢复脚本；明确列出禁止禁用的核心包，并记录过小米电视棒变砖（issue #884）、海尔主板变砖（issue #1578）等事故；可选附加：Private DNS 设为 dns.adguard-dns.com 可屏蔽广告域名，但明确说明挡不住 YouTube 广告；做完后会关闭网络 ADB 并校验 5555 端口已关闭。",
+  "watch": "讨论页已读，但只有 1 条可见评论：用户 johng 说他以此为基础改造了两台 TCL 电视，按自己喜好定制了壁纸、屏保、睡眠视频、天气特效等，过程很有趣。"
+ },
+ {
+  "c": "ai",
+  "site": "sebastianraschka.com",
+  "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+  "hn": "https://news.ycombinator.com/item?id=50748168",
+  "tag": "AI · 开源模型",
+  "score": "756 分 · 594 评论",
+  "title": "开源权重模型到底落后前沿多少？",
+  "summary": "AI 研究者 Sebastian Raschka 用 Artificial Analysis Progress Index v1 的数据量化了开源权重模型与闭源前沿的差距：截至 2026 年 12 月 3 日，开源领头羊 Kimi K3.1 Pro 落后约 93 天（约 3 个月），美国开源领头羊 Amazon Ergo 落后约 177 天（约 6 个月）。本条 594 条评论为本期最多。",
+  "take": "这篇短文的价值在于方法论：它不比较绝对分数，而是对每个开源模型计算「滞后天数」——即它的分数是闭源模型多少天前就已达到的水平。结论比直觉乐观：旗舰开源模型发布时一般只落后 2–6 个月，且中美开源领头羊之间也只差约 3 个月。值得关注的是时间维度上的动态——Kimi K3.1 Pro 发布时滞后 64 天，29 天后扩大到 93 天，说明闭源前沿仍在拉开差距；但另一方面，DeepSeek-R1 发布时 130 天的滞后在当时已被视为开源的重大胜利。这个「以天计的差距」正在成为衡量开源生态健康度的标准尺子，也直接关系到企业是否敢把核心业务押注在可自托管的模型上。与第 15、22、24、28 条同属本期「开源模型日」。",
+  "fact": "方法：以 Artificial Analysis Progress Index v1 为统一标尺；滞后天数 = 某开源模型权重公开之日，往前追溯到第一个达到或超过其分数的公开闭源模型的间隔；2026 年 12 月 3 日：闭源前沿为 Claude Fable 5.2（得分 368）；开源总领头羊 Kimi K3.1 Pro 得分 337，滞后 93 天（11 月 4 日权重发布时为 64 天，与 Claude Fable 5.1 持平）；美国开源领头羊 Amazon Ergo 得分 323，滞后 177 天（12 月 1 日权重发布时为 175 天，与 Claude Fable 5 持平）；其他旗舰发布时滞后：Llama 3.1 405B 为 71 天，DeepSeek-R1 为 130 天，Kimi K3 为 95 天；结论：中美开源领头羊之间按此口径相差约 3 个月；作者提醒，实验室内部未公开模型可能更早已达到这些分数。",
+  "watch": "主要争论有四点：（1）「竞赛心态」之争——一方认为追逐基准分是无意义的「速度竞赛」，两年前的模型加护栏已够很多任务用；另一方反驳，落后 6 个月在递归自我改进（RSI）面前可能意味着落后 6 年；（2）RSI 与「赢家通吃」是否成立的大辩论，多人质疑该假设从未被严格论证，且受能源、硬件、成本硬约束；（3）蒸馏争议——开源进步是否靠蒸馏前沿模型、前沿实验室是否已封堵蒸馏，双方各执一词；（4）实测派：有用户称 DeepSeek 4.1 Flash 日常工作已很强，而 Gemini 4 指令遵循差、烧 API 点数，价格高。"
+ },
+ {
+  "c": "dev",
+  "site": "superlogical.com",
+  "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+  "hn": "https://news.ycombinator.com/item?id=50749139",
+  "tag": "开发工具 · 终端",
+  "score": "994 分 · 346 评论",
+  "title": "Rex 向所有人开放",
+  "summary": "由 HashiCorp 联合创始人 Mitchell Hashimoto 创办的 Superlogical 宣布，其「神奇终端」Rex 结束候补、向所有人开放，无需邀请、无需账号、永久免费且零遥测；它把终端前端与多路复用后端结合，目标是成为「所有工作的多路复用器」。本条 994 分为本期最高分。",
+  "take": "Rex 是 2026 年终端工具赛道最受关注的新品之一：10 月 5 日启动公开测试，两个月内向近 14 万人发出邀请，如今已是数万人日常主力终端。它的真正卖点不在终端本身，而在架构——会话跑在 Rex 服务器上，断线、崩溃、重启后原样恢复，任何设备都能接续；更重要的是它为 AI 智能体而生，CLI（rex run/wait/capture）与 Lua 脚本让智能体能直接驱动任意窗格、读写屏幕内容，这正对上当下「终端里跑一排 Claude Code」的工作流。值得关注的还有两点：其一，它明确对标 tmux/zellij 但架构完全不同，服务器本身没有终端概念，终端只是其中一种「block」，未来可承载非终端工作；其二，商业模式至今未公布，创始人只暗示了访问控制、按需云主机等方向，免费+闭源的组合已引发 HN 上关于可持续性的讨论。",
+  "fact": "2026 年 10 月 5 日启动公开测试，两个月内向约 140,000 人发出邀请；此前约 50 人已私下使用数月；现为「数万人」的日常主力终端，测试期收到数百项改进反馈；提供：macOS 版（需 macOS 15+）、iPhone/iPad 版（需 iOS 26+）、Linux/Windows/FreeBSD 服务器版；通过 SSH、Unix socket 或 Tailscale 连接；核心能力：会话在服务器上持续运行，断线、升级、崩溃、重启后原样恢复；跨机器复制粘贴文本与图片；41 个内置主题；Activity Mode 按「工作中/等你/已完成」分组进程并推送通知；面向智能体与脚本：Rex CLI 可开窗格、等待完成、读取屏幕与滚动历史、输入、流式输出事件；也可用 Lua（rex do）编排；程序可通过开放协议上报工作/等待/完成状态，无需屏幕抓取；价格与隐私：免费且「永远免费」，无需账号、可自托管、零遥测、不收集会话与命令；商业模式未公布；路线图：Windows 客户端仍为 alpha（约 5000 名测试者），预计 2027 年初公开发布；明年将推出原生 Linux 客户端。",
+  "watch": "联合创始人 Mitchell Hashimoto 亲自到场答疑，集中回答了 Android/Windows/Linux 客户端、商业模式、「终端是否已死」等 FAQ；最多人的疑问是「这不就是 tmux 吗」——创始人回应架构根本不同，Rex 服务器没有终端概念，终端只是其中一种应用形态，未来会出现「零终端的 Rex 截图」；与 Herdr 的对比：Herdr 开源可定制是其用户留下的主因，Rex 不开源成为换用门槛；杀手功能获好评：远程 localhost 自动隧道、跨机图片粘贴、iOS 客户端被称「用过最好的手机终端」；商业模式未公布引发猜测，创始人暗示的方向包括企业访问控制（PAM）和按需云主机；名字撞车：Homebrew 上的 rex 是另一个同名软件（rexify.org）。"
+ },
+ {
+  "c": "ai hardware",
+  "site": "axel-labs.com",
+  "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+  "hn": "https://news.ycombinator.com/item?id=50751970",
+  "tag": "AI · 本地推理",
+  "score": "374 分 · 91 评论",
+  "title": "在一块 RTX 4090 上原封不动运行 748B 的 DeepSeek-V4.1-Flash",
+  "summary": "Axel Labs 演示了在一台只有一块 24GB RTX 4090 和一颗 AMD EPYC 9534 的机器上，以原始精度运行完整 748B 参数的 DeepSeek-V4.1-Flash：模型权重 510.3GB，主要驻留在 468.1 GiB 主机内存中，生成速度达 78.76 tokens/秒（解码阶段）。",
+  "take": "这篇演示的意义不在于速度纪录，而在于「可拥有」的 AI：它证明一台个人能拥有的机器可以按原始 FP8+MXFP4 精度、不经重新量化地服务前沿级开源大模型——尽管代价是近半 TB 的内存。值得关注的是数字背后的口径：78.76 tok/s 来自一次长 SVG 生成任务，18 个较短的散文/代码提示平均只有 42.81 tok/s；128K token 长日志检索测试中，首 token 等了近 197 秒。这说明它适合交互式单人使用，离「服务一个团队」还有距离。更深层的看点是 Axel Labs 的动机：他们在为自研个人智能体 Axel 搭建本地运行时，认为模型注意力模式决定了数据该住在哪里、要移动多远——模型、软件、硬件必须协同设计。这篇演示是他们「私有运行」路线图的第一个公开基线。",
+  "fact": "模型：deepseek-ai/DeepSeek-V4.1-Flash-1017，748B 参数；官方权重 510.3GB，52 个文件全部通过 SHA-256 校验；使用原始 FP8 + MXFP4 权重，未重新量化；硬件：一块在用的 NVIDIA GeForce RTX 4090（24GB，用了 22.7 GiB 显存），一颗 AMD EPYC 9534；引擎进程占用 468.1 GiB 主机常驻内存，swap 为 0；演示任务：让模型画一只骑自行车的鹈鹕的动画 SVG（背上绑着 RTX 4090），生成 6862 个 token 用时 91.61 秒，解码 78.76 tok/s，端到端 74.91 tok/s，首 token 4.50 秒；对照测试：18 个较短的散文与代码提示（各限 256 token 输出）平均 42.81 tok/s；长上下文测试：127,993 token 的合成工程日志中取回 3 个指定值全部正确；首 token 等待 196.90 秒，全程 199.95 秒，共 183 个输出 token；证明包：prompt.txt、pelican.svg、receipt.json、SHA256SUMS.txt 四个文件公开，可复现两次吞吐量计算。",
+  "watch": "（1）成本质疑最集中——标题应为「一块 4090 外加约 2 万美元的内存」，整机约 7 万美元，质疑其经济性；（2）速度口径争议：78.76 tok/s 是长 SVG 任务的特例，短提示平均 42.81 tok/s，拿前者作标题有误导之嫌；（3）技术讨论聚焦内存带宽：EPYC 9534 的 12 通道 DDR5 约 450GB/s，约为最快 PCIe 5.0 SSD 的 30 倍，因此 RAM 卸载远胜 NVMe 卸载路线；（4）不少用户晒出自己的配置对比（如 32 核 EPYC + 512GB DDR4 + 两块 3090/4090 跑量化版只能到 40 tok/s），并请教 KV 缓存量化、上下文设置等调优问题；（5）内存涨价怀旧：有人提到曾以 35 美元/根买到 64GB 内存条，如今价格已上天；（6）一条插曲：某用户的评论被 HN 以「生成式 AI 文本」规则删除，站务留言解释了分类器误删的可能。"
+ },
+ {
+  "c": "hardware dev",
+  "site": "github.com",
+  "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
+  "hn": "https://news.ycombinator.com/item?id=50756380",
+  "tag": "硬件 · 系统工具",
+  "score": "133 分 · 6 评论",
+  "title": "Memtest86+ v9.10 为多路服务器加入 NUMA 支持",
+  "summary": "开源内存检测工具 Memtest86+ 发布 v9.10，最大变化是为多路/多节点服务器加入 NUMA 支持，跨 NUMA 节点并行测试可让速度提升最高 2 倍；同时扩展了老 CPU 的内存控制器信息读取与 AMD 新平台的 ECC 支持，SMT 线程默认关闭。",
+  "take": "Memtest86+ 是装机与服务器运维领域用了二十多年的基础工具，这次更新的意义在于它终于跟上了现代服务器的拓扑结构：多路服务器上内存分属不同 NUMA 节点，旧版串行测试会让跨节点访问拖慢整体速度，并行化后最高 2 倍提速对动辄数 TB 内存的服务器实测很有价值。同时值得注意的还有两处细节：一是 Windows 安装程序拿到 EV 代码签名、并在与微软推进 shim 签名，说明项目在补齐 Secure Boot 链路上的短板；二是 SMT 默认关闭、E-Core 在并行模式下的修复等，反映出项目在多核异构时代对测试准确性的持续打磨。",
+  "fact": "NUMA 支持：多路/多节点服务器上跨 NUMA 节点对独立内存区域并行执行，速度最高提升 2 倍（PR #666）；内存控制器信息：覆盖更多老 CPU（前 Zen 时代 AMD、英特尔第一代酷睿与 HEDT 平台），可读取频率、位宽与时序；更多 AMD 现代 CPU 获得 ECC 支持；SMT 线程现默认禁用（#669），并修复 E-Core 在并行模式下仍在运行的问题；修复：AARCH64 上 LPA2/VHE 固件导致的启动挂起（#671）、无低于 4GB 内存映射的 aarch64 平台问题（#659），以及 ARM64 与 USB 代码的大量 bug；签名进展：Windows 安装程序现带扩展验证（EV）Authenticode 签名；主 x86-64 二进制已签名，但仍需在 BIOS db 中注册 Memtest86+ 根 CA 证书；与微软的 shim 签名工作已有进展。",
+  "watch": "讨论页未直读到评论内容——抓取到的讨论页只显示标题头，未捕获评论正文（抓取时显示 3 条评论，快照计数为 6 条）。"
+ },
+ {
+  "c": "ai",
+  "site": "drawsolve.com",
+  "url": "https://drawsolve.com/blog/building-with-ai",
+  "hn": "https://news.ycombinator.com/item?id=50754860",
+  "tag": "AI · 创业手记",
+  "score": "761 分 · 381 评论",
+  "title": "我辞掉大厂工作，用 AI 造产品",
+  "summary": "拥有 23 年产品设计工程经验的作者今年 4 月辞去大科技公司职位，用 AI 编程 Agent 独自开发工程计算器 DrawSolve：输入手绘草图或白板照片，几分钟内完成过去 MATLAB 工具需数天才能做的工程计算。经过 5 个月、每周 100 小时以上、1000 多次 Agent 会话、30 多万行代码后产品上线；作者的核心结论是，末日论者和炒作派都错了——AI 不会夺走大多数工作，但会拿走简单工作，只留下最难的决策。",
+  "take": "这篇文章的价值在于它来自一位非软件出身的领域专家、长达五个月的真实高强度建造经历，而非评测或空谈。作者划出了一条清晰的分工线：LLM 负责把问题表述为符号残差方程 R(x)=0，独立的确定性求解器负责真正的数学计算与求解——AI 擅长衍生性工作（网站、登录、支付、托管），在新颖核心逻辑上却经常绕过根本问题、堆叠复杂度。最具冲击力的细节是「脚手架过时」：他花五个月打磨的 89 步无状态流水线，在上线第二周就被新模型（Fable 5.2、Carbon 4）淘汰，重构为 15 步并删掉约 10 万行代码，产品反而更强。这对所有用 AI 搭建产品的个人与团队都是直接警示：不要把护城河押在模型很快会吃掉的脚手架上，要押在用户体验与核心求解能力上。",
+  "fact": "作者为产品设计工程师，从业 23 年以上，经手过首款 FDA 批准的可穿戴机器人与数千万级出货量的硬件；2026 年 4 月辞职，6 月开始写代码；5 个月、每周 100+ 小时、1000 多次 Agent 会话、30 多万行代码；测试套件约为产品规模的四分之三；DrawSolve：手绘草图/白板照片 + 自然语言问题 → 自动判断适用物理场景并求解；真实工程团队已在试用；上线第二周，Fable 5.2 与 Carbon 4 发布后可单步解决流水线多步内容，作者将后端从 89 步重构为 15 步，删减约 10 万行代码；作者类比 90 年代末 CAD 工具：没有减少工程师，反而带来更多优化、复杂性与此前不可行的细分产品。",
+  "watch": "讨论页通过搜索结果的评论摘录了解，未直接打开讨论页全文：（1）强烈共鸣：「AI 拿走杂活、只留下艰难决策」是许多人亲身经历过的感受，有人称「现在是持续不断的艰难抉择轰炸，大脑难以长期承受」，资深工程师称审查海量 PR 的认知负荷已令人精疲力竭；（2）质疑「Agent 不像团队」的论点：也有人指出人类工程师团队同样会跑偏、做错事，漂移并非 AI 独有；（3）作者本人在帖中现身补充技术细节（LLM 提方程、确定性求解器算数学），评论追问 15 步流水线的具体构成与测试套件管理方法；（4）也有挑剔声音：有人 3 分钟内就在官网主页发现多处 UI 缺陷；另有人认为文章大观点并不新，只是表述清晰。"
+ },
+ {
+  "c": "security",
+  "site": "blog.cloudflare.com",
+  "url": "https://blog.cloudflare.com/project-quantum-leap/",
+  "hn": "https://news.ycombinator.com/item?id=50744609",
+  "tag": "安全 · 后量子密码",
+  "score": "892 分 · 446 评论",
+  "title": "Cloudflare 将在 2027 年全面后量子化",
+  "summary": "Cloudflare 宣布将全面后量子化的目标从 2029 年提前到 2027 年：届时所有产品与内部基础设施将不再依赖 RSA 或椭圆曲线密码，全部迁移至后量子密码。导火索是 AI 加速的研究进展，以及 NSA、CISA 与国家网络总监办公室 2026-12-02 发布的联合声明，敦促加速迁移。目前 73% 的浏览器连接已使用后量子加密，但认证环节（证书）仍是古典密码，这是下一步主攻方向。本条为昨日第 58 期第 2 条同一链接的延续报道，分数由 404 分升至 892 分。",
+  "take": "这是本周后量子密码连锁新闻的核心一环：12 月 2 日 NSA 发布紧急迁移建议，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文八家公司联合背书；Cloudflare 次日即把自家时间表提前两年。文章讲清了一个关键区分：加密（保护内容）必须先行，因为流量可被「先存下来、以后再解密」；认证（证明对方身份）可以稍后，因为破解未来的认证不会泄露已发生的对话——但 AI 加速研究改变了这一判断，认证迁移也被提速。Cloudflare 的路线图以默克尔树证书（MTC）与新建后量子证书颁发机构（CA）为支点，2027 年 Q1 可签发后量子 MTC 证书。值得注意的背景张力：Cloudflare CEO Matthew Prince 在 X 上暗示「被简报过一些事」，引发社区对「是否已有实质性突破被保密」的猜测与不满，而 NSA 声明本身称近期进展「不构成迫在眉睫的广泛威胁」。",
+  "fact": "原定 2029 年全面后量子化，现提前至 2027 年；博文发布于 2026-12-03；目前 73% 的浏览器到 Cloudflare 的连接已使用后量子加密；访客到 Cloudflare 的连接自 2022 年起默认启用后量子加密；时间表：2026 年底前，所有关键系统组件（如内部 CA）支持后量子密码；2027 年 Q1 可签发后量子 MTC 证书；2027 年 Q2 内外部接口全面支持后量子 JWT、TLS 与 SSH；2027 年内全部产品与内部基础设施完成迁移，并要求关键供应商使用后量子密码；Cloudflare 自 2016 年开始后量子工作，2017 年首篇博文、2019 年启动 TLS 迁移、2022 年与 Chrome 完成 MTC 试点；2026-12-02 NSA、CISA、国家网络总监办公室联合声明：新发现「影响部分现行密码的安全性」，但「不构成迫在眉睫的广泛威胁」；政府已进一步加速向后量子迁移。",
+  "watch": "（1）争论焦点是 D. J. Bernstein（Curve25519 提出者）的系列博文，指控 NSA/IETF 推动的标准化流程存在操纵、质疑 ML-KEM 是否被弱化；大量密码学家反驳称 Bernstein 已走向阴谋论，ML-KEM 由欧洲学术密码学家设计、获学界普遍支持，争议实质只是 TLS 工作组是否为非混合 ML-KEM 分配代码点；（2）另一派提醒历史教训：NSA 曾设计 Dual_EC_DRBG 后门，斯诺登之前这也被当作阴谋论，因此对「不可能被操纵」的断言保持警惕；（3）对 Prince「被简报过大事却不能细说」的含糊表态普遍不满，认为要么保密、要么说清楚，「vagueposting」比沉默更糟；也有人辩护称若真有突破，谨慎措辞是负责任的做法；（4）普遍共识是混合方案（X25519+ML-KEM）已是实际标准，纯后量子与混合之争在实践中基本是伪命题。"
+ },
+ {
+  "c": "dev",
+  "site": "plaintextaccounting.org",
+  "url": "https://plaintextaccounting.org/",
+  "hn": "https://news.ycombinator.com/item?id=50756452",
+  "tag": "开发工具 · 记账",
+  "score": "116 分 · 46 评论",
+  "title": "纯文本记账（Plain Text Accounting）",
+  "summary": "Plain Text Accounting（纯文本记账）是一种用纯文本文件与命令行工具做复式记账的方法，代表性工具为 Ledger、hledger 与 Beancount。plaintextaccounting.org 是该社区的门户站，汇总工具对比、文档、教程、论坛与各项目动态，本次上榜的是该门户站本身。",
+  "take": "这是一个存在二十多年的小众但长寿的极客实践：账本就是人类可读的纯文本文件，可用 git 做版本控制、可用任意编辑器修改、不依赖任何厂商的数据库格式，天然契合 HN 人群对数据主权与长期可维护性的偏好。门户站的对比表显示三大工具格局稳定：Ledger（C++，2003 年，约 5.9k stars）、Beancount（Python，2008 年，约 5.5k stars）、hledger（Haskell，2007 年，约 4.8k stars），三者近年仍有新版本发布，另有 Tackler、rustledger 等较新实现。此次上榜无单一新闻事件，更像是社区周期性「重新发现」——对厌倦订阅制记账软件、希望账本永久属于自己的人，这仍是标准答案之一。",
+  "fact": "核心工具三家：Ledger（C++，始于 2003，最新发布 2025，约 245 名贡献者，约 5.9k stars）；Beancount（Python，始于 2008，最新发布 2026，约 103 名贡献者，约 5.5k stars）；hledger（Haskell，始于 2007，最新发布 2026，约 204 名贡献者，约 4.8k stars）；网站由 hledger 项目负责人 Simon Michael 维护，社区交流渠道包括 Matrix、论坛、Reddit、Mastodon、Bluesky；各工具间数据一般可互相迁移；另有 Fava（Beancount 的 Web 界面）等周边工具；2025–2026 年仍有新内容：韩语/英语 hledger 教程、波兰语视频教程、Beancount 相关新书与课程等。",
+  "watch": "讨论页未直读，无社区观点可概括。"
+ },
+ {
+  "c": "security dev",
+  "site": "tailscale.com",
+  "url": "https://tailscale.com/blog/pqc-key-exchange",
+  "hn": "https://news.ycombinator.com/item?id=50750276",
+  "tag": "安全 · VPN 协议",
+  "score": "482 分 · 93 评论",
+  "title": "Tailscale v1.106 引入后量子密钥交换",
+  "summary": "Tailscale 客户端 v1.106 引入混合后量子密钥交换：在两台设备都运行 v1.106 或更高版本时，WireGuard 握手会额外加入一次性的 ML-KEM-768 密钥协商，与原有 WireGuard 加密并行，攻击者须同时攻破两者才能解密被记录的流量。这是 Tailscale 后量子迁移的第一步，升级即自动生效，无需任何配置。注：官方博文抓取失败未直读，依据多家二手来源交叉核实，各来源在版本号、算法、生效条件与防护边界上一致。",
+  "take": "与 Cloudflare 的宏大时间表同属本周后量子新闻潮，但 Tailscale 的切入点更具体、更易落地：只解决「先窃取、以后解密」（harvest-now-decrypt-later）这一种威胁模型，且代价几乎为零——用户只需把两端都升级到 v1.106。设计上是典型的混合防御：密钥安全的前提是 WireGuard 与 ML-KEM-768 至少其一不被攻破。需要注意其边界：认证与签名尚未纳入后量子范围，仍用古典算法；与协调服务器的连接、tailscale cert 证书、Tailnet Lock 签名也不在此次覆盖内；旧版本客户端连接时静默回退到传统握手。发布时机与 NSA 12 月 2 日的迁移敦促直接相关，首个稳定版为 2026-12-02 发布的 v1.106.3（v1.106.0–1.106.2 仅为候选版），协议变更由密码学家 Deirdre Connolly 评审。",
+  "fact": "v1.106.3 于 2026-12-02 发布，为首个稳定版；v1.106.0–1.106.2 仅为测试候选版；混合握手：WireGuard 原有握手 + 一次性 ML-KEM-768（Noise IKhfs）密钥协商；双方均为 v1.106+ 时自动启用，一方为旧版则回退传统握手，无需配置；状态标识：tailscale status --verbose 显示 hybrid-pq，JSON 输出为 wg-v1-ts-pqh-v1；防护范围：仅针对已记录流量的未来解密；不防护主动中间人攻击；设备认证、签名、协调服务器连接与证书尚未后量子化；ML-KEM 由 NIST 于 2024 年 8 月以 FIPS 203 发布标准，有 512/768/1024 三档，Tailscale 选用 768；背景：NSA 于 2026-12-02 敦促美国国家安全系统加速迁移至后量子密码。",
+  "watch": "讨论页未直接打开；依据 hn-tldr 的评论摘要与多家二手报道中的讨论摘录：（1）肯定其针对性：这严格解决 HNDL 威胁，使点对点隧道的安全水平大致相当于带混合 ML-KEM 密钥交换、古典证书的 TLS 1.3；（2）提醒边界：并非所有 WireGuard 安全属性都已抗量子，认证仍依赖原有 Noise 握手；（3）技术讨论指出，把后量子算法塞进 Noise 协议并非简单替换，算法形态与更大的数据包使设计变得复杂。"
+ },
+ {
+  "c": "business culture",
+  "site": "teodordermendzhiev.com",
+  "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+  "hn": "https://news.ycombinator.com/item?id=50760374",
+  "tag": "商业 · 劳动经济",
+  "score": "225 分 · 316 评论",
+  "title": "我们为什么没有工作得更少？",
+  "summary": "一篇数据驱动的长文追问：生产率翻倍为何没有换来更短的工作时间？作者以美国为反例：1970 年美国人均年工作 1931 小时，2023 年仍有 1789 小时，仅降 7%，同期每小时产出增长约 180%；而德国降至 1335 小时、法国 1487 小时。文章论证，生产率收益主要流向了利润与高收入者，且劳动力议价能力被全球化带来的劳动供给冲击削弱；结尾将同一问题抛向 AI 时代。",
+  "take": "文章的说服力来自层层拆解的国民账户数据而非口号：1979 年以来非农生产率涨 138%，典型工人实际薪酬仅涨 32%（中位数周薪实际仅涨 13%）；劳动收入份额在 1950–2000 年间稳定在 62–66%，2000 年后跌至 2023 年的 56.8%，税后企业利润占 GDP 从约 6% 升至 10–12%，2026 上半年为 11.6%，相当于每年约 2.5 万亿美元、每名工人约 1.5 万美元；标普 500 公司 2009–2019 年把 90% 以上净利润以回购与分红派给股东，而最富 1% 家庭持有 51% 的股票。作者借 Goodhart 与 Pradhan《大人口反转》提出深层解释：1991–2018 年间西方制造商可调用的劳动力翻倍以上，是「史上最大的劳动力正向供给冲击」，削弱了工人议价能力；但德国、荷兰同样受冲击却工时照降，差别在于集体协议覆盖率（荷兰工会会员仅 14%，集体协议覆盖 72%；法国约 10% 会员、98% 覆盖）。最后的 AI 一章引用实证研究：丹麦 2.5 万名工人的聊天机器人节省 2.8% 工作时间，但工时与收入变化为「精确的零」，收益只进了产出与招聘决策——除非主动争取，否则 AI 的生产率红利也不会变成闲暇。",
+  "fact": "美国年均工时：1970 年 1931 小时 → 2023 年 1789 小时（降 7%）；德国同期降至 1335 小时（降 30%）、丹麦降 26%、法国降 24%、日本降 23%；1979 年以来：非农部门每小时产出涨 138%；典型工人实际薪酬涨 32%；中位数全职工人实际周薪涨 13%；生产与非管理岗位时薪（不含福利）涨 11%；劳动收入份额：1950–2000 年为 62–66%，2023 年跌至 56.8%；税后企业利润占 GDP 约 6%（五十年）→ 10–12%（2010 年后），2026 上半年 11.6%；标普 500 公司 2009–2019 年派发了 90% 以上净利润；最富 1% 家庭持有 51% 的公司股票（1989 年为 43%），前 10% 持有 88%，后 50% 家庭合计仅 0.6%；CEO 薪酬：1965 年为典型工人的 21 倍，2025 年为 325 倍、平均 2790 万美元；1978 年以来 CEO 薪酬涨 1316%，典型工人涨 28%；工会会员率：美国 1983 年 20% → 2025 年 10%；OECD 平均 1975 年 38% → 2024 年 15%；AI 实证：5179 名客服使用 AI 助手后每小时解决工单数 +14%（Brynjolfsson 等，2023）；丹麦研究节省 2.8% 工时但工时与收入零变化；英国 2022 年四天工作制试点中 61 家公司有 92% 在试点后保留了短工时且产出未降。",
+  "watch": "讨论页未直读，无社区观点可概括。"
+ },
+ {
+  "c": "ai",
+  "site": "github.com",
+  "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+  "hn": "https://news.ycombinator.com/item?id=50747624",
+  "tag": "AI · 开源模型",
+  "score": "546 分 · 187 评论",
+  "title": "MiniMax-M4：开源权重、原生多模态的 MoE 模型",
+  "summary": "MiniMax 发布 M4：开源权重、原生多模态的混合专家（MoE）模型，总参数 2.74T、每 token 激活 66B、上下文 100 万 token。亮点在系统层面：MiniMax Sparse Attention 2（MSA2）与 MFlashKV 支持把运行时 KV 缓存直接卸载到 SSD，硬件感知设计让它在华为 Ascend 950DT 上跑出超过 GB300 上更小开源模型的吞吐与延迟。仓库建于 2026-12-03，权重尚未发布，标注「will release the weights soon」。",
+  "take": "M4 的真正看点不是参数规模，而是「在算力受限下扩展智能」的工程路线：跨多集群先扩后收的强化学习扩展策略（scale-out-then-scale-in），即与领域专家并行训练多个专家模型，再经多教师在策略蒸馏（MOPD）合成为统一模型；以及对国产芯片的深度优化——官方博客称在 100 TPS 输出速度下，950DT 上的 M4 吞吐为 GB300 上 Kimi K3.1 的 3 倍，尽管 950DT 只有 GB300 约 50% 的 HBM 容量与 13% 的算力。讨论中最出圈的却是技术报告第 6.6.2 节「自动化密码分析」：M4 在开发中破解了多个此前无公开攻击的同行评审现代密码方案，MiniMax 称已提前通知全部作者、且目标均为非标准化方案、轮数缩减变体或公开挑战；但社区对「比 Claude 快 10000 倍以上、毫秒级找到此前需数小时的碰撞」的说法高度怀疑，认为近乎「黑魔法」。此外还有信任阴影：OpenRouter 曾致信用户称 2026 年 7–10 月间发给 MiniMax 模型的提示中的测试 URL 在数小时至数天后被第三方访问，疑似提示内容被读取，MiniMax 尚未给出自己的说明。",
+  "fact": "总参数 2.74T，每 token 激活 66B，上下文窗口 100 万 token；原生多模态 MoE；关键技术：MiniMax Sparse Attention 2（MSA2）、MFlashKV（KV 缓存可卸载至 SSD 且不牺牲延迟）、硬件感知模型设计、多教师在策略蒸馏（MOPD）；官方称在 Ascend 950DT 上吞吐高于 GB300 上的多个更小开源模型；博客称 100 TPS 下 950DT 上的 M4 吞吐为 GB300 上 Kimi K3.1 的 3 倍，950DT 仅有 GB300 约 50% HBM 容量与 13% 算力；GitHub 仓库 MiniMax-AI/MiniMax-M4 创建于 2026-12-03，截至抓取时 842 stars、29 forks、10 次提交；README 明确写「weights soon」，即权重尚未发布；API 定价（讨论中引用）：M4 为 $0.80/$3.10/$0.05；对比 DeepSeek v4.1 Flash 约 $0.098/$0.294/$0.00294；技术报告第 60 页起第 6.6.2 节「Automated Cryptanalysis」披露密码分析能力；MiniMax 称所有作者已提前获通知，目标不涉及标准化或生产密码。",
+  "watch": "（1）华为芯片效率是头号话题：不少人认为若属实，英伟达 CEO 的担忧有道理；争论随即转向芯片禁运是否反而加速了中国自研，以及 EUV 光刻等供应链瓶颈是否仍是硬约束；（2）对自动密码分析半信半疑：有人直接嘲讽「很高兴他们公布了这个肯定真实的发现……哦等等」，有人指出报告写明目标不涉及标准化密码、做法比 Anthropic 的含糊表态更克制，也有人追问超 10000 倍加速在技术上如何可能；（3）对基准成绩持保留态度：有用户称 M2/M3 严重过拟合基准、实际编码能力不符；也有人认为即便如此，M4 若能力与基准相符，将是开源权重的新王；（4）信任问题被反复提起：OpenRouter 关于提示可能被读取的邮件让不少人对使用 MiniMax 模型有顾虑；另有人拿价格算账，指出「成本效率高」不等于「卖得便宜」。"
+ },
+ {
+  "c": "ai culture",
+  "site": "noemamag.com",
+  "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+  "hn": "https://news.ycombinator.com/item?id=50757517",
+  "tag": "AI · 认知与社会",
+  "score": "309 分 · 261 评论",
+  "title": "生成式 AI 之后的智识债",
+  "summary": "都柏林大学学院讲师 James O'Sullivan 在 Noema 发表长文，借用 Ward Cunningham 1992 年「技术债」与 Jonathan Zittrain 2019 年「智识债」（intellectual debt）的概念，论证生成式 AI 正在让「有用的知识不再附带理解」成为知识工作的常态：文章、报告、代码等理解的标志物仍在履行社会功能，但其背后的理解却不知去向；当无人为 AI 输出负责时，累积的是「无担保的智识债」。",
+  "take": "文章的力量来自一连串实证研究的并置，而非单纯思辨：MIT 媒体实验室 2025 年 6 月的预印本研究 54 名参与者写论文，发现用 ChatGPT 者脑电连接减弱、对产出的回忆与拥有感更弱，且停用后仍有残留效应；METR 2025 年初的测试中，资深程序员预期 AI 让工作快 24%，实际却慢了 19%，事后仍坚信自己快了约 20%；土耳其高中生用 ChatGPT 练习时成绩好 48%，正式考试（禁用 AI）时反而差 17%；波兰 19 名内镜专家常规使用 AI 辅助结肠镜后，停用时腺瘤检出率从 28.4% 跌至 22.4%。作者的理论贡献是区分「认知依赖」与「无担保的债」：向医生、工程师求助是正当的，因为有人能被追问、能负责；LLM 只能无限给出理由，却不承担任何东西。文章的落点不是禁用 AI，而是制度性偿还：给核查留出预算时间、提示式而非给答案的教学模型、口试与监督任务、受影响者可要求人类复核与基于证据的解释。值得注意的是，作者也承认并非所有费力都有价值，关键在于分辨 AI 省掉的是无意义的摩擦还是构建理解的必要挣扎。",
+  "fact": "概念源头：Ward Cunningham 1992 年提出「技术债」；Jonathan Zittrain 2019 年将其扩展为「智识债」，以阿司匹林售出近百年后才阐明机理为例；MIT 媒体实验室 Nataliya Kosmyna 团队 2025 年 6 月预印本《Your Brain on ChatGPT》：54 名参与者，用 ChatGPT 写论文者 EEG 连接减弱、回忆与拥有感更弱，停用后仍有低连接残留；METR 2025 年初研究：开发者预期 AI 提速约 24%，实际耗时增加 19%，事后仍感觉快了约 20%；2026 年 2 月更新称新工具下开发者确实更快，但无法可靠量化；土耳其高中生研究：用 ChatGPT 练习时成绩好 48%，正式考试禁用后差 17%；但使用「只给提示不给答案」的 GPT-4 版本的学生，之后无辅助表现与对照组相当；《柳叶刀》研究：波兰 4 个内镜中心的 19 名资深专家常规使用 AI 辅助结肠镜后，停用时腺瘤检出率从 28.4% 降至 22.4%；另有数据：1500 多万篇生物医学摘要分析显示 2022 年后 LLM 偏好词汇骤增；英国 HEPI 调查显示生成式 AI 协助应试作业在学生中已近乎普及；历史参照：英国 Horizon 丑闻（1999–2015 年间 700 多起定罪与 Horizon 系统证据相关），2024 年立法推翻多数错判，2025 年 7 月公开调查记录 13 人自杀。",
+  "watch": "讨论页未直读，无社区观点可概括。"
+ },
+ {
+  "c": "ai",
+  "site": "huggingface.co",
+  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "hn": "https://news.ycombinator.com/item?id=50755448",
+  "tag": "AI · 开源模型",
+  "score": "871 分 · 214 评论",
+  "title": "Qwen4-35B-A3B",
+  "summary": "阿里 Qwen 团队发布 Qwen4 开源系列新成员 Qwen4-35B-A3B：总参数 35B、每步激活 3B 的 MoE 模型，基于线性注意力与稀疏注意力混合架构，原生支持 100 万 token 上下文，面向本地自托管与长程智能体场景。模型权重已上架 Hugging Face，兼容 Transformers、vLLM、SGLang 等推理框架。",
+  "take": "这是 Qwen4 架构首次下放到 35B 量级开源模型，延续了 Qwen3.8-Flash-Next 的「ngram 嵌入 + 线性注意力」路线，标志着阿里把前沿架构的效率红利从旗舰 Qwen4-Max 向中小模型扩散。对本地部署用户而言，3B 激活参数意味着单卡即可跑 1M 上下文的智能体工作流，门槛大幅降低。值得关注的是它能否复现 Qwen3.8-27B 当年的微调生态——社区已在讨论它作为新一代「平民旗舰底座」的潜力。",
+  "fact": "总参数 35B，激活 3B；另含 20B n-gram 嵌入与 2B MTP 参数；256 位专家，每步激活 8 路由专家 + 1 共享专家；原生上下文 1,048,576 token；40 层，隐藏维度 2048；架构为 Gated DeltaNet（线性注意力）与 Qwen 稀疏注意力混合，另有 n-gram 嵌入（词表 1000 万个二元/三元组）；Artificial Analysis 智能指数 v5.0.2 得分 25（对比：Mistral Large 4 为 26，Qwen3.8-Flash-Next 为 28），数据引自讨论页评论；推理支持 SGLang、vLLM、TokenSpeed、llama.cpp、Ollama 等；Qwen Cloud 提供同名托管 API（qwen4-35b-a3b）。",
+  "watch": "（1）实测者称单张 RTX 6000 MaxQ 96GB 上 NVFP4 量化可达约 438 tok/s、1M 上下文，编码表现不错，但复杂任务的指令遵循仍明显弱于 Qwen3.8-Flash-Next，需更具体的提示；（2）多人认为它是同量级新标杆，击败 Qwen3.8-27B，接近 Flash-Next；也有人指出 3B 激活 vs Flash-Next 的 6B 激活，知识容量先天只有一半左右；（3）社区热议后续尺寸：提交记录中已出现 Qwen4-27B 与 Qwen4-4B 的提及，另有传闻中的 120B 版本未证实；（4）与竞品比较：同日发布的 MiniCPM5（15B 激活 2.5B）速度更快但基准较弱；MiMo V2.6 系列被多位用户认为性价比被低估。"
+ },
+ {
+  "c": "dev culture",
+  "site": "hanselman.com",
+  "url": "https://www.hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler",
+  "hn": "https://news.ycombinator.com/item?id=50755297",
+  "tag": "开发工具 · 职业随笔",
+  "score": "147 分 · 73 评论",
+  "title": "我到底是开发者，还是只是一个会用 Google 的人？（2013）",
+  "summary": "Scott Hanselman 2013 年的旧文，回应一位年轻读者的来信：「我到底是真正的开发者，还是只是一个会谷歌的人？」他给出五点建议：走出舒适区、刻意练习（Code Katas、Project Euler）、尝试几天不用搜索编程、深入思考问题本身、多参与技术社群。",
+  "take": "这篇 13 年前的文章在 AI 编程时代被重新翻出，恰恰因为问题本身升级了：当年的「谷歌」如今变成了「提示词」，冒名顶替综合征从搜索依赖延伸到了 AI 依赖。文章的价值不在技巧，而在它点破了一个永恒焦虑——工具越强大，开发者越怀疑自己的真实能力。它值得关注的不是答案，而是它提供了一个跨越时代的参照系：每一代开发者都会经历「我是真懂还是只会查资料」的自我怀疑。与第 27 条「软件的未来是开源」形成互文：当代码本身贬值，开发者的价值正向上迁移到判断与信任层。",
+  "fact": "原文发表于 2013 年，作者 Scott Hanselman（微软员工、前大学教授、前金融业首席架构师）；来信者是一位海外年轻人，原文引用其英文提问；文中建议包括 Code Katas、Project Euler、连续几天不用 Google 编程、阅读《Programming Pearls》与《Design Patterns》；2026-12-04 重新登上 HN 首页，获 147 分、73 条评论。",
+  "watch": "（1）记忆并非死记硬背：多位评论认为内化知识能建立心智模型、释放认知负荷，乘法表式的熟练是理解高层问题的前提；「谷歌效应」研究被引用为佐证；（2）争论焦点是内化应有多深：有人认为资深者只需掌握「去哪查、查什么」的地图感，LeetCode 式面试偏袒记忆型选手；另一方反驳称算法实现的细节才是可迁移的真本事，读摘要不能替代读书；（3）话题自然延伸到 LLM 时代：有人自嘲「现在只会写提示词」；有人指出 AI 让简单部分更简单，剩下的是更难的部分，管理层把需求生成外包给 ChatGPT 后，开发者反而要花大量时间做无聊的手动测试与「橡皮图章」式审核；（4）历史纵深：有人引苏格拉底/柏拉图关于「书写使人误以为有知识」的典故，指出这场争论自古有之。"
+ },
+ {
+  "c": "dev",
+  "site": "github.com",
+  "url": "https://github.com/pihedy/laravel-cobol",
+  "hn": "https://news.ycombinator.com/item?id=50748433",
+  "tag": "开发工具 · 框架梗作",
+  "score": "466 分 · 162 评论",
+  "title": "Laravel for COBOL",
+  "summary": "一个半开玩笑半认真的开源项目：把 PHP 框架 Laravel 的开发体验完整搬到 COBOL 上。路由、Eloquent 模型、控制器、中间件、Blade 模板、Artisan（改名 Cobtisan）一应俱全，基于 GnuCOBOL 3.1 与 lighttpd，用 Docker 一键运行，README 自称「非官方讽刺项目」。",
+  "take": "这个项目 2026 年 12 月 2 日才创建，两天内就冲上 HN 首页，笑点在于把两个极端并置：最时髦的 Web 框架与最「古老」的企业语言。但它不止是个梗——README 认真地论证了 AI 时代的逻辑：当 AI 智能体替人写代码，语言的啰嗦反而成了优势，因为数千行 COBOL 能给智能体更多上下文。它与 Taylor Otwell「语言正在变成实现细节」的论调遥相呼应，值得关注的是它折射出的行业情绪：框架之争正在让位于「平台 + 智能体」的新范式。",
+  "fact": "仓库 github.com/pihedy/laravel-cobol，创建于 2026-12-02，8 次提交，MIT 协议；抓取时 198 星、7 个 fork；自称「非官方讽刺项目」，与 Laravel 或 Laravel Holdings Inc. 无关联；技术栈：GnuCOBOL 3.1、lighttpd、Docker；默认数据存储为 GnuCOBOL 索引文件，IBM DB2 驱动「计划中」；自测性能（玩笑口径）：$5 VPS 上 80 请求/秒、p99 约 250ms，对比 Laravel（PHP）137 请求/秒、p99 约 700ms；一个控制器约 188 行代码，PHP 版约 15 行；同属「Laravel for Laravel Ports」系列合集（已有 Rust、Go、BASIC、Emoji 等移植版）。",
+  "watch": "（1）普遍反应是笑出声：多位评论称「很少在 HN 看标题就笑出来」；有人调侃「等了 20 年，终于来了」（另一人纠正：COBOL 都 65 年了）；（2）不少人认真讨论其论点：有人引用 Taylor Otwell 的推文，认为在 AI 编码时代语言确实日益成为实现细节，赢家将是集成平台；也有人反驳，语言提供的保证（类型、性能、失败模式）无法被 LLM 抹平，写好软件依然很难；（3）COBOL 老兵现身说法：有人自述职业生涯始于维护 COBOL 系统并做现代化改造，称「读代码能看懂 90%，剩下 10% 需要老法师讲故事」；也有人提醒 COBOL 已发展到 2023 标准，支持面向对象等现代特性；（4）细节梗被逐一点评：错误处理叫 ABEND、S0C7 数据异常、中间件「洋葱模型」、Cobtisan 的 make:controller 生成 58 行代码等。"
+ },
+ {
+  "c": "dev business",
+  "site": "bexx.io",
+  "url": "https://bexx.io/post/future-of-software-is-open-source/",
+  "hn": "https://news.ycombinator.com/item?id=50757204",
+  "tag": "开发工具 · 开源论",
+  "score": "182 分 · 143 评论",
+  "title": "软件的未来是开源",
+  "summary": "作者 bexx（bexx.io）发表于 2026-12-04 的长文，主张 AI 已让「写代码」不再是瓶颈，软件的边际复制成本趋近于零；闭源不再能防御竞争，反而把用户挡在门外。真正的稀缺品变成了信任、分发与生态引力，因此投资开源从意识形态变成了经济必需。",
+  "take": "文章的出发点是一个个人经历：作者去年想用 Rust 写 Kubernetes Gateway API 控制器时还是蓝海，一年后同类开源项目已有数十个。它把「代码不再稀缺」这个直觉系统化为商业论证——开源能降低获客成本、消除供应商脆弱性担忧、把社区变成分布式 QA 实验室、并成为事实标准（如 Kubernetes）。值得关注的是它与当天 HN 上第 25 条「开发者还是搜索者」形成互文：当代码本身贬值，开发者的价值与软件的价值都向上迁移到了判断、运营与信任层。",
+  "fact": "发表于 2026-12-04 06:03 UTC（当日更新于 06:33），作者 bexx.io；文中区分三类常被混淆的模式：免费试用专有软件、源码可见软件（Source-Available）、社区治理开源；文章只论证第三类；核心论断：「当任何人都能复制你构建的东西，保密源代码无法保护你免受竞争，只能让你远离用户。」；价值捕获转移后的稀缺品：大规模运营卓越性、可靠性、架构品味与集成、长期 stewardship（项目能否在热度后持续）；引用的理论工具包括 CAC（获客成本）与 Schelling 点（Kubernetes 与 Gateway API 胜出即因开放治理）。",
+  "watch": "（1）质疑声占上风：最高赞反驳认为未来更可能是「服务作为软件替代品」（SaaSS），大公司会把逻辑锁在服务端只给浏览器壳，AI 反而加剧锁定，GTA 6 的 AI 移植竞赛被当作例证反复讨论；（2）另一派认为文章前提有误：用户买的从来不是代码而是解决方案，几乎没人真的读源码；AI 生成的开源泛滥会让新项目更难建立声誉与信任，软件选择看的是口碑与可靠性；（3）支持者反驳「没人读源码」：源码的价值在于能定位 bug、能调试、能拿着对方自己的代码要求修复；没有源码就只能依赖把用户往外推的客服团队；（4）高风险软件的责任归属成焦点：税务、保险核保等场景下，AI 生成且无人验证的代码出了错由谁负责，尚无答案。"
+ },
+ {
+  "c": "ai",
+  "site": "openeurollm.eu",
+  "url": "https://openeurollm.eu/blog/prelude-announcement",
+  "hn": "https://news.ycombinator.com/item?id=50749376",
+  "tag": "AI · 欧洲主权模型",
+  "score": "940 分 · 258 评论",
+  "title": "Prelude 9B：开放的欧洲模型",
+  "summary": "OpenEuroLLM 联盟发布首个官方模型 Prelude 9B：90 亿参数的 dense 纯文本基座模型，号称「全程完全开放」——模型权重、训练数据、训练配置与代码、W&B 训练日志、评估结果全部以 Apache 2.0 协议公开，是欧洲主权 AI 模型家族的开篇之作。",
+  "take": "这是欧洲第一次拿出对标 Qwen、Llama 量级的「真·全开放」模型：不止放权重，连训练数据与完整训练日志都公开，在开放程度上超过了绝大多数所谓开源模型。其意义更多在地缘与制度层面——由欧盟数字欧洲计划资助（拨款协议 101195233）、在欧洲超算 Leonardo 上训练、35 种语言以欧洲语言为重心，回应的是欧洲对 AI 主权的焦虑。需要注意的是它目前只是未做指令微调的基座模型，离可用助手还有一段距离，真正的考验是指令版与后续更大规模型号能否跟上。",
+  "fact": "90 亿参数 dense decoder-only 基座模型，架构接近 Qwen 3（36 层、非绑定嵌入、RoPE、WSD 学习率调度）；在欧洲超算 Leonardo（CINECA）上用 1,024 块 GPU、约 10 万亿 token 训练；自研 256k SentencePiece BPE 词表（另有 128k 变体）；训练上下文 4K，后扩展至 256k；训练数据覆盖 35 种语言，来源包括 DCLM、Nemotron-CC、FinePDFs、HPLT 3.0 等；配比为 80% 英文、数学与代码，其余 20% 分布于其他语言；多语言基准（Belebele、Global MMLU、INCLUDE 等）上在同规模开放模型中名列前茅；另有德语、挪威语、芬兰语的深度评估；尚未指令微调、未对齐、无安全过滤、无拒答行为，知识截止于 2025 年底；指令版预计数周内发布；开箱支持 transformers、vLLM、SGLang。",
+  "watch": "讨论页未直读（浏览器服务限流 429，未重复请求），无社区观点可概括。"
+ },
+ {
+  "c": "dev",
+  "site": "daemonology.net",
+  "url": "https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html",
+  "hn": "https://news.ycombinator.com/item?id=50736311",
+  "tag": "开发工具 · 云成本套利",
+  "score": "240 分 · 65 评论",
+  "title": "发布 S3 Wormhole",
+  "summary": "AWS 资深工程师 Colin Percival（daemonology.net）发布「S3 Wormhole」：一种把跨可用区（AZ）流量经 S3 中转以规避跨 AZ 传输费的「网络技术」。原理是利用同一区域内 EC2 与 S3 间传输免费，把数据先写入 S3 再由目标 AZ 的端点取回注入 EC2 网络。实测 10 Gbps TCP 吞吐，号称成本比直连低 93%。",
+  "take": "这是一篇带着明显戏谑口吻的技术文章：FAQ 开篇即声明「这当然不是 AWS 官方服务」，还调侃「为什么不在 4 月 1 日发布——因为重要的 AWS 新基建传统上在网络星期一那周发布」。但玩笑外壳下是真实可行的套利思路与扎实的工程测算：跨 AZ 流量每 GB 双向各收 0.01 美元，对数据库复制、流处理等大流量场景确实积少成多，而 S3 中转把成本结构换成了廉价的 S3 请求费与 EC2 实例费。值得关注的是它同时坦承了代价——高延迟与抖动、需用 TCP BBR、安全组互引规则失效等，是一篇「思路真实、产品化程度存疑」的典型黑客式分享。作者称目前为 private preview，有意者可发邮件联系。",
+  "fact": "作者 Colin Percival，文章发表于 2026-12-02，发布于个人博客 daemonology.net；跨 AZ 传输费：每 GB 每个方向 0.01 美元；S3 Wormhole 实测 iperf3 在 128 并行流下达 10.2 Gbits/s（TCP），UDP 达 41.2 Gbps；成本对比（10 Gbps 场景）：直连跨 AZ 每小时 90 美元；S3 Wormhole 每小时 5.92 美元（S3 PUT 请求 1.973 美元 + GET 请求 0.155 美元 + 2 台 c8gn.8xlarge 按需实例 3.792 美元），低 93%；关键限制：流量以最大 16 MiB 的 S3 对象承载，单对象低于约 270 kB 时 S3 请求费反而超过跨 AZ 费；默认聚合等待不超过 25 ms，对应 86.4 Mbps 吞吐下限；必须走网关 VPC 端点（走 NAT 网关则每 GB 0.045 美元处理费，得不偿失）；仅限同一区域内 AZ 之间，跨区域无节省；测试硬件：Graviton4 的 c8gn.8xlarge 实例；端点本身是 EC2 实例，无论闲忙都有基础成本。",
+  "watch": "讨论页未直读（浏览器服务限流 429，未重复请求），无社区观点可概括。"
+ },
+ {
+  "c": "ai culture",
+  "site": "thedrive.com",
+  "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
+  "hn": "https://news.ycombinator.com/item?id=50736151",
+  "tag": "AI · 汽车改装",
+  "score": "265 分 · 136 评论",
+  "title": "有人把他 1994 年的 Jeep 切诺基接上了 ChatGPT",
+  "summary": "YouTuber Muhammad Zulali 把一辆 1994 年款 Jeep Cherokee 接入 ChatGPT/Claude：用 ESP32 微控制器与继电器板接入车辆电路，语音指令即可启动发动机、查油量、洗挡风玻璃、开大灯、降车窗，还实现了蓝牙接近自动落锁、系安全带自动启动等自动化。这是他继「用 AI 通过加州尾气检测」之后的又一个改装项目。",
+  "take": "这条新闻的趣味在于新旧反差：一辆 32 年车龄、连 OBD 智能化都没有的老车，被 AI 改造成了语音控制的「智能汽车」。上一个项目他用 Claude 研读 348 页原厂线路手册、复制原车电脑代码来通过尾气检测；这次则把 AI 当作车辆的「大脑」，ESP32 + 继电器是最朴素的执行层。它值得关注的不是技术难度，而是范式：AI 正在把改装车的门槛从「懂电路」降到「会描述需求」，老硬件 + 大模型 + 廉价单片机的组合，正在打开一个巨大的业余 tinkering 空间。",
+  "fact": "车主为 YouTuber Muhammad Zulali；报道发表于 2026-12-02 13:14 EST，作者 Jerry Perez，刊于 The Drive；硬件：ESP32 微控制器 + 继电器板，共接入 44 根线，控制车窗、后视镜、车灯、点火；另可通过手机与 aftermarket Apple CarPlay 控制空调、定速巡航与媒体；前置工作：用 AI 摘要了 348 页原厂线路手册；自动化功能包括蓝牙接近自动落锁、系上安全带即启动发动机；背景：此前 Zulali 的同一辆车曾因加州尾气检测不合格，他用 Claude 复制原车电脑代码、在外部电脑上用 Codex 调整后通过检测，并为此拍了视频。",
+  "watch": "讨论页未直读（浏览器服务限流 429，未重复请求），无社区观点可概括。"
+ }
+];
+function esc(s){return String(s).replace(/[&<>\"]/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]})}
+var toc=document.getElementById("toc"),mobileToc=document.getElementById("mobileToc"),stories=document.getElementById("stories");
+data.forEach(function(x,i){var n=String(i+1).padStart(2,"0");var li=document.createElement("li");li.innerHTML='<a href="#story-'+(i+1)+'"><span class="n">'+n+'</span><span>'+esc(x.title)+'</span></a>';toc.appendChild(li);var option=document.createElement("option");option.value="story-"+(i+1);option.textContent=n+" · "+x.title;mobileToc.appendChild(option);var a=document.createElement("article");a.className="story";a.id="story-"+(i+1);a.setAttribute("data-category",x.c);var source=x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.site)+' ↗</a>':'<span>'+esc(x.site)+'</span>';var discussion=x.hn?'<a class="source-link discussion" href="'+esc(x.hn)+'" target="_blank" rel="noopener noreferrer">HN 讨论 ↗</a>':'';a.innerHTML='<div class="rank">'+n+'</div><div class="story-main"><div class="meta"><span class="domain">'+source+'</span><span class="tag">'+esc(x.tag)+'</span>'+discussion+'<span class="score">'+esc(x.score)+'</span></div><h2>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</h2><p class="summary">'+esc(x.summary)+'</p><div class="take"><span class="take-label">简析 / WHY</span><p>'+esc(x.take)+'</p></div><div class="details"><button class="details-toggle" type="button" aria-expanded="false" aria-controls="detail-'+(i+1)+'">关键事实与社区观点</button><div class="details-panel" id="detail-'+(i+1)+'"><div class="detail-block"><h3>关键事实</h3><p>'+esc(x.fact)+'</p></div><div class="detail-block"><h3>社区观点</h3><p>'+esc(x.watch)+'</p></div></div></div></div>';stories.appendChild(a)});
+toc.addEventListener("click",function(event){var link=event.target.closest("a");if(!link)return;var target=document.querySelector(link.getAttribute("href"));if(target&&target.hidden){event.preventDefault();filters[0].click();target.scrollIntoView({behavior:"smooth",block:"start"})}});
+mobileToc.addEventListener("change",function(){if(!mobileToc.value)return;var target=document.getElementById(mobileToc.value);if(target&&target.hidden&&filters.length)filters[0].click();if(target)target.scrollIntoView({behavior:"smooth",block:"start"});mobileToc.value=""});
+var empty=document.createElement("div");empty.className="empty";empty.id="emptyState";empty.textContent="这个分类暂时没有话题。";stories.appendChild(empty);
+var filters=[].slice.call(document.querySelectorAll(".filter"));var cards=[].slice.call(document.querySelectorAll(".story"));var toggles=[].slice.call(document.querySelectorAll(".details-toggle"));var expandAll=document.getElementById("expandAll");var allOpen=false;
+filters.forEach(function(button){button.addEventListener("click",function(){var selected=button.getAttribute("data-filter"),visible=0;filters.forEach(function(item){item.setAttribute("aria-pressed",String(item===button))});cards.forEach(function(card){var show=selected==="all"||card.getAttribute("data-category").split(" ").indexOf(selected)!==-1;card.hidden=!show;if(show)visible++});empty.classList.toggle("show",visible===0)})});
+toggles.forEach(function(toggle){toggle.addEventListener("click",function(){var panel=document.getElementById(toggle.getAttribute("aria-controls"));var open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));panel.classList.toggle("open",!open)})});
+expandAll.addEventListener("click",function(){allOpen=!allOpen;toggles.forEach(function(toggle){var panel=document.getElementById(toggle.getAttribute("aria-controls"));toggle.setAttribute("aria-expanded",String(allOpen));panel.classList.toggle("open",allOpen)});expandAll.textContent=allOpen?"收起全部背景":"展开全部背景"});
+}());
+
+</script></body></html>
